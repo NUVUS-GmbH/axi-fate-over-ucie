@@ -1,0 +1,14 @@
+# Lost ACK for the response of transaction 0 and a dropped write-data flit of
+# transaction 1. Both are recovered by the UCIe retry mechanism.
+faults:
+  ack_loss_t0:
+    kind: ack_nak_loss
+    trigger: on_phase
+    transaction: 0
+    phase: response_transmitting
+  drop_wdata_t1:
+    kind: dropped_flit
+    trigger: on_phase
+    transaction: 1
+    phase: transmitting
+    role: write_data

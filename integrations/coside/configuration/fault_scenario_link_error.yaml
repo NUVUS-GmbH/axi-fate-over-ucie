@@ -1,0 +1,16 @@
+# NUVUS AXI-over-UCIe bridge fault scenario (format: README.md in this folder).
+# A CRC error on the first request (replayed by the link, invisible to AXI) and
+# a forced LinkError at the architectural commit of transaction 2: the target
+# applies the write, then the link goes down before the response returns.
+faults:
+  crc_on_first_request:
+    kind: single_bit_error
+    trigger: on_phase
+    transaction: 0
+    phase: transmitting
+    role: request
+  link_error_after_commit:
+    kind: forced_link_error
+    trigger: on_phase
+    transaction: 2
+    phase: architectural_commit

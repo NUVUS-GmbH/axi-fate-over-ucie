@@ -1,0 +1,35 @@
+# Optional BridgeConfig::model_yaml overlay in the standalone simulator's YAML
+# format (configs/*.yaml). Typed BridgeConfig fields are applied first; values
+# here override them. Structural requirements of the bridge (AoU 0.8 Basic
+# Profile path, CRC/retry on, no single in-flight slot) are enforced afterwards.
+#
+# Values below are study values, not normative UCIe numbers, except where the
+# key sits under spec:.
+clock_period_ns: 1.0
+trace: summary
+ucie:
+  tx_buffer_entries: 16
+  retry_buffer_entries: 32
+  rx_buffer_entries: 16
+  serialization_cycles: 4
+  propagation_cycles: 2
+  retrain_ns: 5000
+  link_reset_ns: 10000
+  reactivation_ns: 2000
+spec:
+  replay_timeout_flits: 375
+  link_error_residency_ns: 16000000
+  sideband_timeout_ns: 8000000
+policy:
+  recovery: local_slverr
+  replay_limit: 3
+fault_handling:
+  txn_watchdog_enabled: true
+  txn_watchdog_ns: 1000000
+target:
+  accept_cycles: 2
+  commit_cycles: 4
+  response_cycles: 2
+aou:
+  resource_planes: 1
+  capacity_granules: 64

@@ -63,7 +63,10 @@ double pct(std::vector<double> values, double p) {
   return values[lo] * (1.0 - w) + values[hi] * w;
 }
 
-void write_outputs(const World& world, const RunResult& result, const Verdict& verdict, const std::string& dir) {
+}  // namespace
+
+void write_run_outputs(const World& world, const RunResult& result, const Verdict& verdict,
+                       const std::string& dir) {
   if (dir.empty()) return;
   mkdir_p(dir);
   std::ofstream csv(dir + "/trace.csv");
@@ -561,24 +564,77 @@ void write_outputs(const World& world, const RunResult& result, const Verdict& v
   js << "]\n}\n";
 }
 
-}  // namespace
+ModelComponents::ModelComponents(World& world)
+    : hypervisor("hypervisor", world),
+      interconnect("interconnect", world),
+      axi("axi", world),
+      aou("aou_a", world),
+      adapter_a("adapter_a", world, 0),
+      adapter_b("adapter_b", world, 1),
+      link("link", world),
+      target("target", world),
+      lsm("lsm", world),
+      sideband("sideband", world),
+      safety("safety", world),
+      faults("faults", world),
+      txn_watchdog("txn_watchdog", world) {}
+
+void collect_run_result(const World& world, RunResult& result) {
+  result.aou08_activations = world.aou08.activations;
+  result.aou08_frames_tx = world.aou08.frames_tx;
+  result.experiment = world.run.name;
+  result.transactions = world.txns;
+  result.counter = world.target.counter;
+  result.atomic_value = world.target.atomic_value;
+  result.atomic_ops_applied = world.target.atomic_ops_applied;
+  result.axi5_commit_watermark = world.target.axi5_commit_watermark;
+  result.fifo_depth = static_cast<int>(world.target.fifo.size());
+  result.dma_starts = world.target.dma_starts;
+  result.converged = world.link.converged && world.link.state == LinkState::Active;
+  result.deadlock = world.deadlock;
+  result.crc_failures = world.link.crc_failures;
+  result.retrain_events = world.link.retrain_events;
+  result.linkreset_events = world.link.linkreset_events;
+  result.linkerror_events = world.link.linkerror_events;
+  result.transparent_retries = world.link.transparent_retries;
+  result.max_retry_occupancy = std::max(world.retry[0].max_occupancy(), world.retry[1].max_occupancy());
+  result.tx_waits = world.waits.per_transaction();
+  result.watched_guest_waits = world.waits.watched_total(world.txns);
+  result.resources = world.resources;
+  result.resources.retry_buffer_peak =
+      std::max(result.resources.retry_buffer_peak, result.max_retry_occupancy);
+  result.fault_time_ns = world.link.fault_time_ns;
+  result.detection_time_ns = world.link.detection_time_ns;
+  result.link_error_time_ns = world.link.link_error_time_ns;
+  result.recovery_time_ns = world.link.recovery_time_ns;
+  result.safe_notify_time_ns = world.safe_notify_ns;
+  result.safe_entry_time_ns = world.safe_entry_ns;
+  result.priority_sideband_ns = world.priority_sideband_ns;
+  result.normal_sideband_ns = world.normal_sideband_ns;
+  result.rate_scale = world.link.rate_scale;
+  result.credit_problems = world.credit_problems;
+  result.internal_errors = world.internal_errors;
+  result.sideband = world.sideband_log;
+  result.tx_peak = std::max(world.tx_peak[0], world.tx_peak[1]);
+  result.rx_peak = std::max(world.rx_peak[0], world.rx_peak[1]);
+  result.sideband_peak = world.sideband_peak;
+  result.sideband_max_latency_ns = world.sideband_max_latency_ns;
+  result.credits_consumed = world.credits_consumed[0] + world.credits_consumed[1];
+  if (world.cfg.aou08_basic) result.credits_consumed = world.aou08.granules_consumed;
+  result.credits_returned = world.credits_returned[0] + world.credits_returned[1];
+  if (world.cfg.aou08_basic) result.credits_returned = world.aou08.granules_released;
+  result.l1_events = world.l1_events;
+  result.error_log_entries = static_cast<int>(world.error_log.size());
+  axi_bridge_fill_result(world, result);
+  result.txn_watchdog_fires = world.txn_watchdog_fires;
+  result.late_responses_discarded = world.late_responses_discarded;
+  result.txn_watchdog_escalated = world.txn_watchdog_escalated;
+}
 
 ChipletSystem::ChipletSystem(sc_core::sc_module_name name, Config config, RunSpec run, std::string output)
     : sc_module(name),
       world_(config, std::move(run)),
-      hypervisor_("hypervisor", world_),
-      interconnect_("interconnect", world_),
-      axi_("axi", world_),
-      aou_("aou_a", world_),
-      adapter_a_("adapter_a", world_, 0),
-      adapter_b_("adapter_b", world_, 1),
-      link_("link", world_),
-      target_("target", world_),
-      lsm_("lsm", world_),
-      sideband_("sideband", world_),
-      safety_("safety", world_),
-      faults_("faults", world_),
-      txn_watchdog_("txn_watchdog", world_),
+      parts_(world_),
       output_(std::move(output)) {
   // @need-ids: SYSTEMC_PRC_001
   SC_THREAD(campaign);
@@ -642,63 +698,19 @@ void ChipletSystem::campaign() {
     world_.internal_errors.push_back("retry occupancy exceeded capacity");
   }
 
-  result_.aou08_activations = world_.aou08.activations;
-  result_.aou08_frames_tx = world_.aou08.frames_tx;
-  result_.experiment = world_.run.name;
-  result_.transactions = world_.txns;
-  result_.counter = world_.target.counter;
-  result_.atomic_value = world_.target.atomic_value;
-  result_.atomic_ops_applied = world_.target.atomic_ops_applied;
-  result_.axi5_commit_watermark = world_.target.axi5_commit_watermark;
-  result_.fifo_depth = static_cast<int>(world_.target.fifo.size());
-  result_.dma_starts = world_.target.dma_starts;
-  result_.converged = world_.link.converged && world_.link.state == LinkState::Active;
-  result_.deadlock = world_.deadlock;
-  result_.finished = true;
-  result_.crc_failures = world_.link.crc_failures;
-  result_.retrain_events = world_.link.retrain_events;
-  result_.linkreset_events = world_.link.linkreset_events;
-  result_.linkerror_events = world_.link.linkerror_events;
-  result_.transparent_retries = world_.link.transparent_retries;
-  result_.max_retry_occupancy = std::max(world_.retry[0].max_occupancy(), world_.retry[1].max_occupancy());
-  result_.tx_waits = world_.waits.per_transaction();
-  result_.watched_guest_waits = world_.waits.watched_total(world_.txns);
   world_.resources.retry_buffer_peak =
-      std::max(world_.resources.retry_buffer_peak, result_.max_retry_occupancy);
-  result_.resources = world_.resources;
-  result_.fault_time_ns = world_.link.fault_time_ns;
-  result_.detection_time_ns = world_.link.detection_time_ns;
-  result_.link_error_time_ns = world_.link.link_error_time_ns;
-  result_.recovery_time_ns = world_.link.recovery_time_ns;
-  result_.safe_notify_time_ns = world_.safe_notify_ns;
-  result_.safe_entry_time_ns = world_.safe_entry_ns;
-  result_.priority_sideband_ns = world_.priority_sideband_ns;
-  result_.normal_sideband_ns = world_.normal_sideband_ns;
-  result_.rate_scale = world_.link.rate_scale;
-  result_.credit_problems = world_.credit_problems;
-  result_.internal_errors = world_.internal_errors;
-  result_.sideband = world_.sideband_log;
-  result_.tx_peak = std::max(world_.tx_peak[0], world_.tx_peak[1]);
-  result_.rx_peak = std::max(world_.rx_peak[0], world_.rx_peak[1]);
-  result_.sideband_peak = world_.sideband_peak;
-  result_.sideband_max_latency_ns = world_.sideband_max_latency_ns;
-  result_.credits_consumed = world_.credits_consumed[0] + world_.credits_consumed[1];
-  if (world_.cfg.aou08_basic) result_.credits_consumed = world_.aou08.granules_consumed;
-  result_.credits_returned = world_.credits_returned[0] + world_.credits_returned[1];
-  if (world_.cfg.aou08_basic) result_.credits_returned = world_.aou08.granules_released;
-  result_.l1_events = world_.l1_events;
-  result_.error_log_entries = static_cast<int>(world_.error_log.size());
-  axi_bridge_fill_result(world_, result_);
-  result_.txn_watchdog_fires = world_.txn_watchdog_fires;
-  result_.late_responses_discarded = world_.late_responses_discarded;
-  result_.txn_watchdog_escalated = world_.txn_watchdog_escalated;
+      std::max(world_.resources.retry_buffer_peak,
+               std::max(world_.retry[0].max_occupancy(), world_.retry[1].max_occupancy()));
+  collect_run_result(world_, result_);
+  result_.finished = true;
   world_.finished = true;
-  // @need-ids: SYSTEMC_SIM_002
-  sc_core::sc_stop();
+  // The kernel belongs to the embedding application; signal completion only.
+  // src/main.cpp stops the standalone run on this event.
+  finished_ev_.notify();
 }
 
 void ChipletSystem::report(const RunResult& result, const Verdict& verdict) const {
-  write_outputs(world_, result, verdict, output_);
+  write_run_outputs(world_, result, verdict, output_);
 
   std::cout << "experiment: " << result.experiment << "\n";
   std::cout << "counter: " << result.counter << "\n";

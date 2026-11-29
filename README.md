@@ -27,6 +27,15 @@ There are two models of that question:
 
 Neither is a PHY or a cycle-accurate UCIe model.
 
+## Embedding the model in another SystemC simulation (COSIDE and others)
+
+`nuvus::aou::AxiOverUcieBridge` packages the timed model as an externally
+instantiable SystemC module with TLM-2.0 target and initiator sockets, typed
+configuration, fault-injection API and fate monitoring. The host keeps full
+control of the kernel. See [docs/integration/](docs/integration/README.md) and
+the COSIDE package in [integrations/coside/](integrations/coside/README.md)
+(COSIDE compatibility not yet verified in a real installation).
+
 ## Timed SystemC simulator (primary)
 
 `ucie_sim` is the timed model of the fate question. It is not a
@@ -75,9 +84,11 @@ brew install systemc cmake pkg-config
 pkg-config --modversion systemc
 ```
 
-The SystemC version used while writing this tree was 3.0.2. A 2.3.x library
-that provides pkg-config `systemc` should also work. No vendor simulator is
-required.
+The SystemC version used while writing this tree was 3.0.2. The modules use
+`SC_THREAD` without `SC_HAS_PROCESS`, so SystemC 3.0 or later is required
+(in SystemC 2.3.x `SC_THREAD` needs `SC_HAS_PROCESS`, so 2.3.x is not expected to compile them; not tested). No vendor simulator is required. SystemC is
+found via pkg-config by default; see docs/integration/build_and_compatibility.md
+for `NUVUS_AOU_SYSTEMC_ROOT` and other options.
 
 ```bash
 cmake -S . -B build

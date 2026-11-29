@@ -1,0 +1,16 @@
+# Time-triggered faults (absolute simulation time in ns). Independent of any
+# particular transaction.
+faults:
+  a_retrain_at_20us:
+    kind: forced_retrain
+    trigger: at_time
+    at_ns: 20000
+  b_throttle_at_40us:
+    kind: fast_throttle
+    trigger: at_time
+    at_ns: 40000
+    throttle_factor: 4
+  c_link_error_at_60us:
+    kind: forced_link_error
+    trigger: at_time
+    at_ns: 60000

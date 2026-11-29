@@ -32,6 +32,17 @@ void Hypervisor::run() {
       continue;
     }
     if (next < issues.size()) {
+      // Open workload: no new transaction is created while a destructive
+      // recovery (LinkError, LinkReset, emergency shutdown) is in progress.
+      // AxiMaster and AouEndpoint drop work that enters during that window
+      // without classifying it, and apply_policy() has already run, so it
+      // would stay open forever. Fixed workloads avoid the window with
+      // wait_for_previous; an embedding cannot. This is request-channel
+      // backpressure at the bridge input, not a protocol rule.
+      if (w_.run.open_workload && w_.link.destructive) {
+        sc_core::wait(w_.progress | w_.link.idle_ev);
+        continue;
+      }
       const auto& issue = issues[next];
       if (issue.wait_for_previous) {
         bool ready = !w_.link.busy && w_.reissue.empty();
@@ -89,8 +100,14 @@ void Hypervisor::run() {
       }
     }
     if (terminal) {
-      w_.quiescent.notify(sc_core::SC_ZERO_TIME);
-      return;
+      if (!w_.run.open_workload) {
+        w_.quiescent.notify(sc_core::SC_ZERO_TIME);
+        return;
+      }
+      // Open workload: the embedding appends to run.issues and notifies
+      // progress. The run is never declared quiescent from here.
+      sc_core::wait(w_.progress | w_.link.idle_ev);
+      continue;
     }
     // The grace is a time bound. Waiting only for another event never wakes
     // when the link is already idle, and the sim watchdog then looks like a

@@ -26,6 +26,44 @@ AouState state(aou08::State s) {
 }
 
 }
+std::string aou08_issue_error(const Config& cfg, const Issue& i) {
+  if (i.axis.enabled || i.axi5.enabled || i.axi5.form != Axi5AtomicForm::None ||
+      i.axi5.wpoison || i.axi5.awtrace || i.axi5.wtrace || i.axi5.exclusive ||
+      (i.op != OpKind::MemoryWrite && i.op != OpKind::MemoryRead) ||
+      i.burst_len < 1 || i.burst_len > 256 || i.aou.size > 7 ||
+      i.aou.rp >= static_cast<unsigned>(cfg.aou08_rps) ||
+      (i.aou.data_bytes != 32 && i.aou.data_bytes != 64 && i.aou.data_bytes != 128) ||
+      (1u << i.aou.size) > i.aou.data_bytes ||
+      ((i.address & 4095) / (1u << i.aou.size) + i.burst_len) * (1u << i.aou.size) > 4096 ||
+      i.axi_id > 1023)
+    return "AoU 0.8 binding requires Basic Profile memory requests: INCR, 1..256 beats, 4KiB boundary, legal width/RP/ID";
+  try {
+    aou08::Message probe; probe.rp=i.aou.rp; probe.size=i.aou.size; probe.user=i.aou.user;
+    probe.prot=i.aou.prot; probe.cache=i.aou.cache; probe.qos=i.aou.qos;
+    aou08::encode(probe);
+  } catch (const std::invalid_argument& error) {
+    return error.what();
+  }
+  if (!i.aou.writes.empty() && i.aou.writes.size() != static_cast<unsigned>(i.burst_len))
+    return "AoU write beat count must match AWLEN";
+  unsigned beat=0;
+  for (const auto& b : i.aou.writes) {
+    if (b.data.size()!=i.aou.data_bytes || b.strobes.size()!=i.aou.data_bytes/8 || b.user>65535)
+      return "AoU AXI write vector width mismatch";
+    const auto address=aou08::beat_address(i.address,i.aou.size,beat++);
+    const auto lane=address%i.aou.data_bytes;
+    const auto count=(1u<<i.aou.size)-address%(1u<<i.aou.size);
+    for(unsigned n=0;n<i.aou.data_bytes;++n)
+      if ((b.strobes[b.strobes.size()-1-n/8]>>(n%8)&1) && (n<lane || n>=lane+count))
+        return "AoU WSTRB outside transfer byte lanes";
+  }
+  aou08::Message data; data.type=aou08::Type::WriteData;
+  data.data.resize(i.aou.data_bytes); data.strobes.resize(i.aou.data_bytes/8);
+  if (cfg.aou08_capacity < static_cast<int>(aou08::granules(data)))
+    return "AoU receive capacity must hold a complete data message";
+  return {};
+}
+
 // @need-ids: AOU08_ACT_004, AOU08_PRO_002, AOU08_PRO_003
 AouRuntime::AouRuntime(World& w)
     : endpoints{aou08::Endpoint(protocol_config(w)), aou08::Endpoint(protocol_config(w))}, w_(w) {
@@ -40,38 +78,8 @@ AouRuntime::AouRuntime(World& w)
       !w.run.retrain_preserves_retry || w.run.tx_qos.virtual_channels)
     throw std::invalid_argument("AoU 0.8 binding requires Format 6, CRC/retry, capacity 8..65535, and no experimental bridge/slot mode");
   for (const auto& i : w.run.issues) {
-    if (i.axis.enabled || i.axi5.enabled || i.axi5.form != Axi5AtomicForm::None ||
-        i.axi5.wpoison || i.axi5.awtrace || i.axi5.wtrace || i.axi5.exclusive ||
-        (i.op != OpKind::MemoryWrite && i.op != OpKind::MemoryRead) ||
-        i.burst_len < 1 || i.burst_len > 256 || i.aou.size > 7 ||
-        i.aou.rp >= static_cast<unsigned>(w.cfg.aou08_rps) ||
-        (i.aou.data_bytes != 32 && i.aou.data_bytes != 64 && i.aou.data_bytes != 128) ||
-        (1u << i.aou.size) > i.aou.data_bytes ||
-        ((i.address & 4095) / (1u << i.aou.size) + i.burst_len) * (1u << i.aou.size) > 4096 ||
-        i.axi_id > 1023)
-      throw std::invalid_argument("AoU 0.8 binding requires Basic Profile memory requests: INCR, 1..256 beats, 4KiB boundary, legal width/RP/ID");
-  }
-  for (const auto& i : w.run.issues) {
-    aou08::Message probe; probe.rp=i.aou.rp; probe.size=i.aou.size; probe.user=i.aou.user;
-    probe.prot=i.aou.prot; probe.cache=i.aou.cache; probe.qos=i.aou.qos;
-    aou08::encode(probe);
-    if (!i.aou.writes.empty() && i.aou.writes.size() != static_cast<unsigned>(i.burst_len))
-      throw std::invalid_argument("AoU write beat count must match AWLEN");
-    unsigned beat=0;
-    for (const auto& b : i.aou.writes) {
-      if (b.data.size()!=i.aou.data_bytes || b.strobes.size()!=i.aou.data_bytes/8 || b.user>65535)
-        throw std::invalid_argument("AoU AXI write vector width mismatch");
-      const auto address=aou08::beat_address(i.address,i.aou.size,beat++);
-      const auto lane=address%i.aou.data_bytes;
-      const auto count=(1u<<i.aou.size)-address%(1u<<i.aou.size);
-      for(unsigned n=0;n<i.aou.data_bytes;++n)
-        if ((b.strobes[b.strobes.size()-1-n/8]>>(n%8)&1) && (n<lane || n>=lane+count))
-          throw std::invalid_argument("AoU WSTRB outside transfer byte lanes");
-    }
-    aou08::Message data; data.type=aou08::Type::WriteData;
-    data.data.resize(i.aou.data_bytes); data.strobes.resize(i.aou.data_bytes/8);
-    if (w.cfg.aou08_capacity < static_cast<int>(aou08::granules(data)))
-      throw std::invalid_argument("AoU receive capacity must hold a complete data message");
+    const std::string why = aou08_issue_error(w.cfg, i);
+    if (!why.empty()) throw std::invalid_argument(why);
   }
   aou08::validate_pair(endpoints[0].config(), endpoints[1].config());
 }
@@ -182,6 +190,7 @@ unsigned AouRuntime::key(const aou08::Message& m) const {
 }
 // @need-ids: AOU08_PRO_002
 std::string AouRuntime::commit(std::uint32_t slot) {
+  if (w_.external_target != nullptr) return commit_external(slot);
   auto& tx=w_.slot(slot); auto& a=tx.aou; const auto& req=a.received_request;
   auto& memory=memory_[req.rp];
   const unsigned monitor=req.rp*1024+req.id;
@@ -234,6 +243,42 @@ std::string AouRuntime::commit(std::uint32_t slot) {
   for (unsigned n=0;n<std::min<std::uint64_t>(4,(std::uint64_t{1}<<req.size)-begin%(std::uint64_t{1}<<req.size));++n) scalar|=std::uint32_t(memory[begin+n])<<(8*n);
   if (tx.is_write) w_.target.memory[begin]=static_cast<std::int32_t>(scalar);
   return tx.is_write ? (perform ? "AoU memory burst committed" : "AoU exclusive write failed") : "AoU memory burst read";
+}
+// Same commit point and response construction as commit(), with the access
+// performed by World::external_target from the request decoded off the wire.
+// Exclusive monitoring is the external target's responsibility.
+std::string AouRuntime::commit_external(std::uint32_t slot) {
+  auto& tx=w_.slot(slot);
+  const auto req=tx.aou.received_request;
+  const auto begin=req.address;
+  ExternalTargetOutcome outcome=w_.external_target->execute(tx);
+  // execute() may wait; the slot reference stays valid (the pool is reserved).
+  auto& a=tx.aou;
+  if (outcome.response>3) outcome.response=2;
+  if (outcome.performed) {
+    if (tx.is_write) ++w_.target.write_applications[begin];
+    else ++w_.target.read_applies;
+    ++tx.ground.architectural_commit_count;
+  }
+  a.target_responses.clear();
+  for (unsigned beat=0;beat<(tx.is_write?1:req.len+1);++beat) {
+    aou08::Message m; m.rp=req.rp; m.id=req.id; m.user=req.user; m.response=outcome.response;
+    m.type=tx.is_write?aou08::Type::WriteResp:aou08::Type::ReadData;
+    if (!tx.is_write) {
+      m.data.resize(aou08::read_data_bytes(req.size)); m.last=beat==req.len;
+      auto address=aou08::beat_address(begin,req.size,beat);
+      const auto count=(std::uint64_t{1}<<req.size)-(address%(std::uint64_t{1}<<req.size));
+      for (std::uint64_t n=0;n<count;++n) {
+        const auto at=address+n; const auto offset=at-begin;
+        m.data[m.data.size()-1-at%m.data.size()]=offset<outcome.read_bytes.size()?outcome.read_bytes[offset]:0;
+      }
+    }
+    a.target_responses.push_back(std::move(m));
+  }
+  std::string text=tx.is_write ? "external target write" : "external target read";
+  text+=" resp="+std::to_string(outcome.response)+(outcome.performed?" performed":" not performed");
+  if (!outcome.note.empty()) text+=" ("+outcome.note+")";
+  return text;
 }
 // @need-ids: AOU08_PRO_002, AOU08_PKG_002
 void AouRuntime::respond(std::uint32_t slot) {

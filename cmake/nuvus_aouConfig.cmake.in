@@ -1,0 +1,35 @@
+@PACKAGE_INIT@
+
+# NUVUS AXI-over-UCIe bridge package.
+#
+#   find_package(nuvus_aou REQUIRED)
+#   target_link_libraries(my_vp PRIVATE nuvus_aou::bridge)
+#
+# The package was built against one specific SystemC installation (recorded
+# below). The consumer must use the same SystemC library and the same C++
+# standard (SystemC checks this at link time via sc_api_version_*), otherwise
+# two incompatible SystemC runtimes would be linked.
+
+set(nuvus_aou_SYSTEMC_MODE "@NUVUS_AOU_SYSTEMC_MODE@")
+set(nuvus_aou_SYSTEMC_INCLUDE_DIR "@NUVUS_AOU_SYSTEMC_INCLUDE_DIR@")
+set(nuvus_aou_SYSTEMC_LIBRARY "@NUVUS_AOU_SYSTEMC_LIBRARY@")
+set(nuvus_aou_SYSTEMC_TARGET "@NUVUS_AOU_SYSTEMC_TARGET@")
+set(nuvus_aou_CXX_STANDARD "@CMAKE_CXX_STANDARD@")
+set(nuvus_aou_TLM_BUSWIDTH "@NUVUS_AOU_TLM_BUSWIDTH@")
+
+if(NOT TARGET nuvus_aou_systemc)
+  add_library(nuvus_aou_systemc INTERFACE IMPORTED)
+  if(nuvus_aou_SYSTEMC_MODE STREQUAL "target")
+    if(NOT TARGET ${nuvus_aou_SYSTEMC_TARGET})
+      include(CMakeFindDependencyMacro)
+      find_dependency(SystemCLanguage CONFIG)
+    endif()
+    set_property(TARGET nuvus_aou_systemc PROPERTY INTERFACE_LINK_LIBRARIES ${nuvus_aou_SYSTEMC_TARGET})
+  else()
+    set_property(TARGET nuvus_aou_systemc PROPERTY INTERFACE_INCLUDE_DIRECTORIES "${nuvus_aou_SYSTEMC_INCLUDE_DIR}")
+    set_property(TARGET nuvus_aou_systemc PROPERTY INTERFACE_LINK_LIBRARIES "${nuvus_aou_SYSTEMC_LIBRARY}")
+  endif()
+endif()
+
+include("${CMAKE_CURRENT_LIST_DIR}/nuvus_aouTargets.cmake")
+check_required_components(nuvus_aou)

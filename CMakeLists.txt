@@ -1,14 +1,35 @@
 cmake_minimum_required(VERSION 3.16)
-project(ucie_timed_sim LANGUAGES CXX)
+project(ucie_timed_sim VERSION 0.1.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+# ---------------------------------------------------------------------------
+# Options
+# ---------------------------------------------------------------------------
+# C++ standard: must match the standard the SystemC library was built with
+# (SystemC 3.x requires C++17 or later).
+set(NUVUS_AOU_CXX_STANDARD 17 CACHE STRING "C++ standard (must match the SystemC build)")
+option(NUVUS_AOU_BUILD_STANDALONE "Build the standalone simulator, experiments and studies" ON)
+option(NUVUS_AOU_BUILD_TESTS "Build and register the regression and integration tests" ON)
+option(NUVUS_AOU_BUILD_EXAMPLES "Build the COSIDE integration examples" ON)
+option(NUVUS_AOU_SHARED "Build the bridge library as a shared library" OFF)
+set(NUVUS_AOU_TLM_BUSWIDTH 32 CACHE STRING "BUSWIDTH template argument of the bridge's TLM sockets")
+
+if(NOT DEFINED CMAKE_CXX_STANDARD)
+  set(CMAKE_CXX_STANDARD ${NUVUS_AOU_CXX_STANDARD})
+endif()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(SYSTEMC REQUIRED IMPORTED_TARGET systemc)
+include(GNUInstallDirs)
+include(${PROJECT_SOURCE_DIR}/cmake/NuvusSystemC.cmake)
 
-add_library(ucie_core
+# Internal libraries are static and position independent so that a shared
+# bridge library can contain them.
+set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+
+# ---------------------------------------------------------------------------
+# Model libraries (no sc_main, no sc_start/sc_stop)
+# ---------------------------------------------------------------------------
+add_library(ucie_core STATIC
   src/common/classify.cpp
   src/aou08/protocol.cpp
   src/common/config.cpp
@@ -23,8 +44,55 @@ add_library(ucie_core
   src/ucie/retry_buffer.cpp
   src/ucie/credit_manager.cpp
 )
-target_include_directories(ucie_core PUBLIC ${CMAKE_SOURCE_DIR}/src)
+target_include_directories(ucie_core PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>)
+# The AoU wire codec and model headers use SystemC/TLM-free code only, but the
+# simulator library below needs SystemC.
 
+add_library(ucie_system STATIC
+  src/sim/world.cpp
+  src/sim/aou_runtime.cpp
+  src/sim/system.cpp
+  src/virtualization/hypervisor.cpp
+  src/axi/axi_master.cpp
+  src/axi/axi_interconnect.cpp
+  src/axi/axi_target.cpp
+  src/axi/txn_watchdog.cpp
+  src/aou/aou_endpoint.cpp
+  src/ucie/ucie_adapter.cpp
+  src/ucie/ucie_link.cpp
+  src/ucie/link_state_machine.cpp
+  src/ucie/sideband.cpp
+  src/sim/bridge_runtime.cpp
+  src/sim/wait_probe.cpp
+)
+target_include_directories(ucie_system PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>)
+target_link_libraries(ucie_system PUBLIC ucie_core nuvus_aou_systemc)
+
+# Reusable SystemC/TLM-2.0 bridge: AxiOverUcieBridge (include/nuvus/aou/).
+if(NUVUS_AOU_SHARED)
+  set(_nuvus_bridge_kind SHARED)
+else()
+  set(_nuvus_bridge_kind STATIC)
+endif()
+add_library(nuvus_aou_bridge ${_nuvus_bridge_kind}
+  src/bridge/bridge.cpp
+  src/bridge/axi_mapping.cpp
+  src/bridge/config.cpp
+  src/bridge/types.cpp
+)
+add_library(nuvus_aou::bridge ALIAS nuvus_aou_bridge)
+target_include_directories(nuvus_aou_bridge
+  PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include> $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
+  PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_compile_definitions(nuvus_aou_bridge PUBLIC NUVUS_AOU_TLM_BUSWIDTH=${NUVUS_AOU_TLM_BUSWIDTH})
+target_compile_features(nuvus_aou_bridge PUBLIC cxx_std_17)
+target_link_libraries(nuvus_aou_bridge PUBLIC nuvus_aou_systemc PRIVATE ucie_system)
+set_target_properties(nuvus_aou_bridge PROPERTIES OUTPUT_NAME nuvus_aou_bridge EXPORT_NAME bridge VERSION ${PROJECT_VERSION})
+
+# ---------------------------------------------------------------------------
+# Standalone simulator, experiments and studies (own sc_main)
+# ---------------------------------------------------------------------------
+if(NUVUS_AOU_BUILD_STANDALONE)
 # Experiment definitions and their evaluators. Depends on the protocol and
 # simulator code; nothing in ucie_core or the simulator depends on it.
 add_library(ucie_experiments
@@ -67,25 +135,6 @@ target_link_libraries(ucie_axi_bridge_review_study PRIVATE ucie_core)
 add_executable(ucie_axi_bridge_port_tests tests/test_axi_bridge_port.cpp)
 target_link_libraries(ucie_axi_bridge_port_tests PRIVATE ucie_core)
 
-add_library(ucie_system
-  src/sim/world.cpp
-  src/sim/aou_runtime.cpp
-  src/sim/system.cpp
-  src/virtualization/hypervisor.cpp
-  src/axi/axi_master.cpp
-  src/axi/axi_interconnect.cpp
-  src/axi/axi_target.cpp
-  src/axi/txn_watchdog.cpp
-  src/aou/aou_endpoint.cpp
-  src/ucie/ucie_adapter.cpp
-  src/ucie/ucie_link.cpp
-  src/ucie/link_state_machine.cpp
-  src/ucie/sideband.cpp
-  src/sim/bridge_runtime.cpp
-  src/sim/wait_probe.cpp
-)
-target_include_directories(ucie_system PUBLIC ${CMAKE_SOURCE_DIR}/src)
-target_link_libraries(ucie_system PUBLIC ucie_core PkgConfig::SYSTEMC)
 add_executable(ucie_sim src/main.cpp)
 target_link_libraries(ucie_sim PRIVATE ucie_experiments ucie_system)
 add_executable(aou08_binding_api_tests tests/test_aou08_binding_api.cpp)
@@ -94,12 +143,25 @@ target_link_libraries(aou08_binding_api_tests PRIVATE ucie_system)
 add_executable(aou08_protocol_tests tests/test_aou08.cpp)
 target_link_libraries(aou08_protocol_tests PRIVATE ucie_core)
 
+# Isolated OCA component profile: intentionally separate from legacy/V0.5 paths.
+add_executable(oca_profile_sim src/oca/main.cpp src/oca/reference_profile.cpp)
+target_include_directories(oca_profile_sim PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(oca_profile_sim PRIVATE nuvus_aou_systemc)
+add_executable(aou08_rtl_capture_check tests/aou08_rtl_capture.cpp)
+target_link_libraries(aou08_rtl_capture_check PRIVATE ucie_core)
+endif()
+
+# ---------------------------------------------------------------------------
+# Tests
+# ---------------------------------------------------------------------------
+if(NUVUS_AOU_BUILD_TESTS)
 enable_testing()
+if(NUVUS_AOU_BUILD_STANDALONE)
 add_test(NAME aou08_protocol COMMAND aou08_protocol_tests)
 add_test(NAME aou08_binding_api COMMAND aou08_binding_api_tests)
 # Only src/experiments and src/main.cpp may include experiment headers.
-add_test(NAME layering COMMAND ${CMAKE_COMMAND} -DSRC=${CMAKE_SOURCE_DIR}/src
-  -P ${CMAKE_SOURCE_DIR}/cmake/check_layering.cmake)
+add_test(NAME layering COMMAND ${CMAKE_COMMAND} -DSRC=${PROJECT_SOURCE_DIR}/src
+  -P ${PROJECT_SOURCE_DIR}/cmake/check_layering.cmake)
 add_test(NAME core COMMAND ucie_core_tests)
 add_test(NAME axi_bridge_transport_study COMMAND ucie_axi_bridge_transport_study)
 add_test(NAME axi_bridge_record_codec_study COMMAND ucie_axi_bridge_record_codec_study)
@@ -108,11 +170,11 @@ add_test(NAME axi_bridge_manager_policy_study COMMAND ucie_axi_bridge_manager_po
 add_test(NAME axi_bridge_review_study COMMAND ucie_axi_bridge_review_study)
 add_test(NAME axi_bridge_port COMMAND ucie_axi_bridge_port_tests)
 
-set(SIM_CFG ${CMAKE_SOURCE_DIR}/configs/automotive.yaml)
+set(SIM_CFG ${PROJECT_SOURCE_DIR}/configs/automotive.yaml)
 function(add_sim_test name experiment)
   add_test(
     NAME ${name}
-    COMMAND ucie_sim --experiment ${experiment} --config ${SIM_CFG} --output ${CMAKE_BINARY_DIR}/results/${experiment}
+    COMMAND ucie_sim --experiment ${experiment} --config ${SIM_CFG} --output ${PROJECT_BINARY_DIR}/results/${experiment}
   )
 endfunction()
 
@@ -169,13 +231,9 @@ add_sim_test(ax5_parity_propagate ax5_parity_propagate)
 add_sim_test(ax5_backpressure ax5_backpressure)
 add_sim_test(ax5_reset_partial ax5_reset_partial)
 
-# Isolated OCA component profile: intentionally separate from legacy/V0.5 paths.
-add_executable(oca_profile_sim src/oca/main.cpp src/oca/reference_profile.cpp)
-target_include_directories(oca_profile_sim PRIVATE ${CMAKE_SOURCE_DIR}/src)
-target_link_libraries(oca_profile_sim PRIVATE PkgConfig::SYSTEMC)
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 add_test(NAME oca_profile_contracts COMMAND ${Python3_EXECUTABLE}
-  ${CMAKE_SOURCE_DIR}/simulation/experiments/oca_rtl_probe/test_model.py
+  ${PROJECT_SOURCE_DIR}/simulation/experiments/oca_rtl_probe/test_model.py
   $<TARGET_FILE:oca_profile_sim>)
 
 foreach(case clean credits replay duplicate ack_loss wrap recovery retrain extended narrow exclusive shutdown fragmented strobes same_ids address64 auto_ids)
@@ -183,9 +241,40 @@ foreach(case clean credits replay duplicate ack_loss wrap recovery retrain exten
 endforeach()
 
 add_test(NAME aou08_binding_guards COMMAND ${Python3_EXECUTABLE}
-  ${CMAKE_SOURCE_DIR}/tests/test_aou08_binding.py $<TARGET_FILE:ucie_sim>)
+  ${PROJECT_SOURCE_DIR}/tests/test_aou08_binding.py $<TARGET_FILE:ucie_sim>)
 
-add_executable(aou08_rtl_capture_check tests/aou08_rtl_capture.cpp)
-target_link_libraries(aou08_rtl_capture_check PRIVATE ucie_core)
 add_test(NAME aou08_rtl_rejection_fixture COMMAND ${Python3_EXECUTABLE}
-  ${CMAKE_SOURCE_DIR}/tests/test_aou08_rtl_fixture.py $<TARGET_FILE:aou08_rtl_capture_check>)
+  ${PROJECT_SOURCE_DIR}/tests/test_aou08_rtl_fixture.py $<TARGET_FILE:aou08_rtl_capture_check>)
+endif()  # NUVUS_AOU_BUILD_STANDALONE
+
+include(${PROJECT_SOURCE_DIR}/tests/bridge/tests.cmake)
+endif()  # NUVUS_AOU_BUILD_TESTS
+
+# ---------------------------------------------------------------------------
+# COSIDE integration examples
+# ---------------------------------------------------------------------------
+if(NUVUS_AOU_BUILD_EXAMPLES)
+  add_subdirectory(integrations/coside/examples)
+endif()
+
+# ---------------------------------------------------------------------------
+# Install: public headers, libraries, CMake package
+# ---------------------------------------------------------------------------
+include(CMakePackageConfigHelpers)
+install(DIRECTORY include/nuvus DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(TARGETS nuvus_aou_bridge ucie_system ucie_core
+  EXPORT nuvus_aouTargets
+  ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(EXPORT nuvus_aouTargets NAMESPACE nuvus_aou:: DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/nuvus_aou)
+configure_package_config_file(cmake/nuvus_aouConfig.cmake.in
+  ${PROJECT_BINARY_DIR}/nuvus_aouConfig.cmake
+  INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/nuvus_aou)
+write_basic_package_version_file(${PROJECT_BINARY_DIR}/nuvus_aouConfigVersion.cmake
+  VERSION ${PROJECT_VERSION} COMPATIBILITY SameMinorVersion)
+install(FILES ${PROJECT_BINARY_DIR}/nuvus_aouConfig.cmake ${PROJECT_BINARY_DIR}/nuvus_aouConfigVersion.cmake
+  DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/nuvus_aou)
+install(FILES LICENSE README.md DESTINATION ${CMAKE_INSTALL_DOCDIR})
+install(DIRECTORY docs/integration DESTINATION ${CMAKE_INSTALL_DOCDIR})
+install(DIRECTORY integrations/coside DESTINATION ${CMAKE_INSTALL_DATADIR}/nuvus_aou)

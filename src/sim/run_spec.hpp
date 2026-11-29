@@ -135,6 +135,15 @@ struct RunSpec {
   std::vector<int> guest_weight{1, 1, 1};
   std::vector<int> guest_outstanding{8, 4, 4};
   bool random_faults = false;
+  // Embedded (open-workload) operation. When set, the workload is not a fixed
+  // list: an external component appends to `issues` while the simulation runs,
+  // and the hypervisor never declares the run quiescent. Standalone
+  // experiments leave this false.
+  bool open_workload = false;
+  // Minimum number of transaction records reserved up front. Records are kept
+  // for the whole run (fate analysis needs the history) and the pool cannot
+  // grow while modules hold references into it. 0 keeps the historical size.
+  std::size_t transaction_capacity = 0;
   AxiBridgeStimulus axi_bridge_stimulus;
   GuestRoles roles;
   TxQos tx_qos;

@@ -8,6 +8,12 @@
 
 namespace ucie {
 struct World;
+struct Config;
+struct Issue;
+// Why `issue` cannot be carried by the AoU 0.8 Basic Profile binding under
+// `cfg`, or an empty string when it can. The binding constructor applies it
+// to the fixed workload; an embedding applies it to each runtime issue.
+std::string aou08_issue_error(const Config& cfg, const Issue& issue);
 // Basic Profile memory binding: 1..4 RPs, 256/512/1024-bit data, INCR bursts,
 // per-ID/channel ordering, USER/attributes, strobes and exclusive accesses.
 // Flit slices are diagnostic annotations only; RX consumes aou08_wire.
@@ -22,6 +28,8 @@ class AouRuntime {
   std::uint64_t fdi_tx_beats=0, fdi_rx_beats=0, fdi_cancels=0;
   std::uint64_t deactivations=0;
   std::string commit(std::uint32_t slot);
+  // commit() when World::external_target is set.
+  std::string commit_external(std::uint32_t slot);
   bool transport_active() const;
   void fail(const std::string& reason);
   void flush();

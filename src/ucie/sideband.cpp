@@ -96,32 +96,19 @@ FaultInjector::FaultInjector(sc_core::sc_module_name name, World& world) : sc_mo
 }
 
 void FaultInjector::run() {
-  std::vector<FaultSpec*> timed;
-  for (auto& spec : w_.run.faults) {
-    if (spec.trigger == Trigger::AbsoluteTime) timed.push_back(&spec);
+  // Indices, not pointers: an embedding may append phase-triggered faults to
+  // run.faults while this process waits, which can reallocate the vector.
+  std::vector<std::size_t> timed;
+  for (std::size_t i = 0; i < w_.run.faults.size(); ++i) {
+    if (w_.run.faults[i].trigger == Trigger::AbsoluteTime) timed.push_back(i);
   }
   if (timed.empty()) return;
   sc_core::wait(w_.up_ev);
-  for (auto* spec : timed) {
-    if (spec->fired) continue;
-    const double due = w_.origin_ns + spec->at_ns;
+  for (const std::size_t index : timed) {
+    if (w_.run.faults[index].fired) continue;
+    const double due = w_.origin_ns + w_.run.faults[index].at_ns;
     if (w_.now_ns() < due) sc_core::wait(due - w_.now_ns(), sc_core::SC_NS);
-    spec->fired = true;
-    if (!w_.link.fault_time_set) {
-      w_.link.fault_time_set = true;
-      w_.link.fault_time_ns = w_.now_ns();
-    }
-    w_.log(TraceLevel::Transactions, "fault_time", "Injector", nullptr, "absolute-time fault");
-    if (spec->kind == FaultKind::ForcedLinkError) w_.request(RecoveryCmd::LinkError);
-    else if (spec->kind == FaultKind::EmergencyShutdown) w_.request(RecoveryCmd::EmergencyShutdown);
-    else if (spec->kind == FaultKind::ForcedRetrain) w_.request(RecoveryCmd::Retrain);
-    else if (spec->kind == FaultKind::ForcedLinkReset) w_.request(RecoveryCmd::LinkReset);
-    else if (spec->kind == FaultKind::EnterL1) w_.request(RecoveryCmd::EnterL1);
-    else if (spec->kind == FaultKind::ExitL1) w_.request(RecoveryCmd::ExitL1);
-    else if (spec->kind == FaultKind::FastThrottle) w_.link.rate_scale *= spec->throttle_factor;
-    else if (spec->kind == FaultKind::RateReduction && spec->bandwidth_factor > 0) {
-      w_.link.rate_scale /= spec->bandwidth_factor;
-    }
+    w_.apply_timed_fault(w_.run.faults[index]);
   }
 }
 

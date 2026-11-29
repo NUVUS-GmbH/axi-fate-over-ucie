@@ -11,6 +11,24 @@
 
 namespace {
 
+// Ends the standalone run when the experiment is finished. The simulation
+// library never stops the kernel; the executable that owns sc_main does.
+class StopWhenFinished : public sc_core::sc_module {
+ public:
+  StopWhenFinished(sc_core::sc_module_name name, const ucie::ChipletSystem& system)
+      : sc_module(name), system_(system) {
+    SC_THREAD(run);
+  }
+
+ private:
+  void run() {
+    if (!system_.finished()) sc_core::wait(system_.finished_event());
+    // @need-ids: SYSTEMC_SIM_002
+    sc_core::sc_stop();
+  }
+  const ucie::ChipletSystem& system_;
+};
+
 void usage() {
   std::cerr << "usage: ucie_sim --experiment <name> [--config file] [--seed N] [--output dir]\n"
             << "experiments:\n";
@@ -74,6 +92,7 @@ int sc_main(int argc, char* argv[]) {
   // receives the RunSpec part of the scenario.
   const ucie::Scenario scenario = ucie::make_scenario(*experiment, config);
   ucie::ChipletSystem system("ucie", config, static_cast<const ucie::RunSpec&>(scenario), output);
+  StopWhenFinished stopper("stop_when_finished", system);
   // @need-ids: SYSTEMC_SIM_001
   sc_core::sc_start();
   const ucie::Verdict verdict = ucie::evaluate(scenario, system.result());

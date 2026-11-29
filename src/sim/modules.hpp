@@ -150,31 +150,59 @@ class TxnWatchdog : public sc_core::sc_module {
   World& w_;
 };
 
+// The complete set of SystemC processes of one initiator chiplet, one link and
+// one target chiplet, all operating on one World. A plain aggregate, not a
+// module: its members become children of the module whose constructor builds
+// it, so ChipletSystem keeps its historical hierarchy names
+// (ucie.hypervisor, ucie.adapter_a, ...). Shared by the standalone
+// ChipletSystem and the embeddable AxiOverUcieBridge.
+struct ModelComponents {
+  explicit ModelComponents(World& world);
+  Hypervisor hypervisor;
+  AxiInterconnect interconnect;
+  AxiMaster axi;
+  AouEndpoint aou;
+  UcieAdapter adapter_a;
+  UcieAdapter adapter_b;
+  UcieLink link;
+  AxiTarget target;
+  LinkStateMachine lsm;
+  Sideband sideband;
+  SafetyManager safety;
+  FaultInjector faults;
+  TxnWatchdog txn_watchdog;
+};
+
+// Copy the observable outcome of a World into a RunResult. Pure read of the
+// World; usable at any time (the standalone campaign calls it once at the end,
+// an embedding may call it for snapshots).
+void collect_run_result(const World& world, RunResult& result);
+
+// Write trace.csv, trace.txt, occupancy.csv, link_state.csv, result.json (and
+// aou08_wire.csv for the Basic Profile) into `dir`. No-op for an empty dir.
+void write_run_outputs(const World& world, const RunResult& result, const Verdict& verdict,
+                       const std::string& dir);
+
+// Standalone experiment run: fixed workload from the RunSpec. It never stops the
+// SystemC kernel itself. When the run is finished it notifies finished_event();
+// the executable (src/main.cpp) owns the kernel and decides to call sc_stop().
 class ChipletSystem : public sc_core::sc_module {
  public:
   ChipletSystem(sc_core::sc_module_name name, Config config, RunSpec run, std::string output);
-  // Valid once sc_start() returns.
+  // Valid once finished() is true.
   const RunResult& result() const { return result_; }
+  bool finished() const { return result_.finished; }
+  // Notified (immediately) when result() becomes valid.
+  const sc_core::sc_event& finished_event() const { return finished_ev_; }
   // Write result.json, traces and the console summary, with the experiment's verdict.
   void report(const RunResult& result, const Verdict& verdict) const;
 
  private:
   World world_;
-  Hypervisor hypervisor_;
-  AxiInterconnect interconnect_;
-  AxiMaster axi_;
-  AouEndpoint aou_;
-  UcieAdapter adapter_a_;
-  UcieAdapter adapter_b_;
-  UcieLink link_;
-  AxiTarget target_;
-  LinkStateMachine lsm_;
-  Sideband sideband_;
-  SafetyManager safety_;
-  FaultInjector faults_;
-  TxnWatchdog txn_watchdog_;
+  ModelComponents parts_;
   RunResult result_;
   std::string output_;
+  sc_core::sc_event finished_ev_;
   void campaign();
   void watchdog();
 };

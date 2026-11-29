@@ -19,6 +19,7 @@
 #include <systemc>
 
 #include <deque>
+#include <functional>
 #include <map>
 #include <random>
 #include <set>
@@ -165,6 +166,29 @@ struct AxiBridgeState {
   std::string tie_applied;
 };
 
+// Optional far-side target for the AoU 0.8 Basic Profile binding. When a World
+// has one, the architectural commit point hands the request exactly as it was
+// decoded from the wire (tx.aou.received_request / received_writes) to this
+// object instead of the built-in memory model. Used by the embedded TLM bridge.
+struct ExternalTargetOutcome {
+  // The target applied the access (ground truth). False for an error response
+  // or a failed exclusive write; the commit counter is then not advanced.
+  bool performed = false;
+  // AXI response code: 0 OKAY, 1 EXOKAY, 2 SLVERR, 3 DECERR.
+  unsigned response = 0;
+  // Reads: bytes of the burst span [first byte address, last byte address],
+  // in address order. Ignored for writes.
+  std::vector<std::uint8_t> read_bytes;
+  std::string note;
+};
+
+class ExternalTarget {
+ public:
+  virtual ~ExternalTarget() = default;
+  // Called from the AxiTarget SC_THREAD; may wait().
+  virtual ExternalTargetOutcome execute(Transaction& tx) = 0;
+};
+
 struct World {
   Config cfg;
   RunSpec run;
@@ -253,6 +277,17 @@ struct World {
   int outstanding_by_guest[3] = {0, 0, 0};
 
   World(const Config& config, RunSpec run_in);
+
+  // Embedding hooks. All are empty in standalone runs, which keeps their
+  // behaviour and outputs unchanged.
+  ExternalTarget* external_target = nullptr;
+  // Called each time a transaction receives its fate labels (classify_now).
+  std::function<void(Transaction&)> on_classified;
+  // Called for every World::log() event, independent of cfg.trace.
+  std::function<void(const TraceEvent&, const Transaction*)> on_event;
+  // Execute an AbsoluteTime fault action now (shared by FaultInjector and the
+  // embedded bridge's runtime fault scheduler).
+  void apply_timed_fault(FaultSpec& spec);
 
   double now_ns() const;
   sc_core::sc_time cycles(int n) const;

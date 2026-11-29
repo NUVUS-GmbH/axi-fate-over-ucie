@@ -27,8 +27,9 @@ World::World(const Config& config, RunSpec run_in)
       run(std::move(run_in)),
       waits(run.roles.protected_guest, run.roles.interfering_guest),
       rng(static_cast<std::mt19937::result_type>(config.seed)), aou08(*this) {
-  txns.reserve(std::max<std::size_t>(1024,run.issues.size()));
-  partial.reserve(std::max<std::size_t>(1024,run.issues.size()));
+  const std::size_t pool = std::max({std::size_t{1024}, run.issues.size(), run.transaction_capacity});
+  txns.reserve(pool);
+  partial.reserve(pool);
   arbiter.set_policy(run.arbitration);
   link.preserve_retry = run.retrain_preserves_retry;
   target.counter = run.counter_start;
@@ -111,7 +112,8 @@ void World::sample(const std::string& name, std::size_t occ) {
 
 void World::log(TraceLevel need, const char* event, const char* component, const Transaction* tx,
                 const std::string& details) {
-  if (cfg.trace < need) return;
+  const bool keep = cfg.trace >= need;
+  if (!keep && !on_event) return;
   TraceEvent row;
   row.time_ns = now_ns();
   row.event = event;
@@ -123,7 +125,8 @@ void World::log(TraceLevel need, const char* event, const char* component, const
     row.guest_id = tx->guest_id;
     row.state = std::string(to_string(tx->phase));
   }
-  trace.push_back(std::move(row));
+  if (on_event) on_event(row, tx);
+  if (keep) trace.push_back(std::move(row));
 }
 
 void World::set_state(LinkState state) {
@@ -259,6 +262,7 @@ void World::classify_now(Transaction& tx) {
     record_observer_event(tx, std::string("DISP:fate_d=") + std::string(to_string(tx.visible.fate_d)) +
                                   ",fate_d_no_diag=" + std::string(to_string(tx.visible.fate_d_without_diag)));
   }
+  if (on_classified) on_classified(tx);
 }
 
 void World::complete_resp(Transaction& tx, AxiResp resp, RespSource source) {
@@ -1462,6 +1466,25 @@ void World::stamp_format_times(Transaction& tx, const char* which) {
   tx.axis.t_integrity_ns = tx.t_integrity_ns;
   tx.axis.t_remote_deliver_ns = tx.t_remote_deliver_ns;
   tx.axis.transport_flits = tx.transport_flits;
+}
+
+void World::apply_timed_fault(FaultSpec& spec) {
+  spec.fired = true;
+  if (!link.fault_time_set) {
+    link.fault_time_set = true;
+    link.fault_time_ns = now_ns();
+  }
+  log(TraceLevel::Transactions, "fault_time", "Injector", nullptr, "absolute-time fault");
+  if (spec.kind == FaultKind::ForcedLinkError) request(RecoveryCmd::LinkError);
+  else if (spec.kind == FaultKind::EmergencyShutdown) request(RecoveryCmd::EmergencyShutdown);
+  else if (spec.kind == FaultKind::ForcedRetrain) request(RecoveryCmd::Retrain);
+  else if (spec.kind == FaultKind::ForcedLinkReset) request(RecoveryCmd::LinkReset);
+  else if (spec.kind == FaultKind::EnterL1) request(RecoveryCmd::EnterL1);
+  else if (spec.kind == FaultKind::ExitL1) request(RecoveryCmd::ExitL1);
+  else if (spec.kind == FaultKind::FastThrottle) link.rate_scale *= spec.throttle_factor;
+  else if (spec.kind == FaultKind::RateReduction && spec.bandwidth_factor > 0) {
+    link.rate_scale /= spec.bandwidth_factor;
+  }
 }
 
 }  // namespace ucie
