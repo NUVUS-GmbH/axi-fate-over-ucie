@@ -1,0 +1,11 @@
+item,status,why
+slverr_scoreboard_exemption,unresolved,No accepted BRESP or RRESP was SLVERR. The exemption was not entered and was not forced.
+crc_detect,blocked,UCIe CRC. oca_fdi_wire_v1 has no CRC checker. pl_flit_cancel stays 0.
+replay_retry,blocked,UCIe replay / mainband retry. No replay buffer. A discarded beat is not replayed.
+flit_cancel,blocked,FDI flit cancel lifecycle. pl_flit_cancel is tied 0. Not a cancellation test.
+stallreq,blocked,pl_stallreq. pl_stallreq is tied 0. pl_trdy low is a different stall.
+resp_slverr,blocked,AXI SLVERR injection. The target drives OKAY. A forced SLVERR would not be a DUT response. The scoreboard exemption stays unexercised.
+l1_disabled_pm,blocked,"L1, Disabled, PM entry, LinkDisable. Not driven on this profile."
+rtl_outstanding_32,not_measured,A full pipe or a refused AW is this profile's buffer wall. It is not a measurement that 32 RTL slots were occupied.
+rx_fifo_44_600,not_measured,Default 1x512-sp64. Occupancy of those FIFOs was not read.
+random_count,not_a_reliability_estimate,A seeded sequence length is the number of operations in that sequence.

@@ -1,0 +1,10 @@
+experiment: v05_integrated_same_id_order
+counter: 7
+link_error_events: 0
+retrain_events: 0
+crc_failures: 0
+T1 guest 0 commit 1 A COMPLETED D COMPLETED resp OKAY/TARGET offered OKAY proto COMPLETED_OK
+T2 guest 0 commit 1 A COMPLETED D COMPLETED resp OKAY/TARGET offered OKAY proto COMPLETED_OK
+PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

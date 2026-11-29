@@ -1,0 +1,17 @@
+# Fails if protocol or simulator code includes an experiment header.
+# Usage: cmake -DSRC=<repo>/src -P check_layering.cmake
+file(GLOB_RECURSE sources RELATIVE ${SRC} ${SRC}/*.cpp ${SRC}/*.hpp)
+set(bad "")
+foreach(f IN LISTS sources)
+  if(f MATCHES "^experiments/" OR f STREQUAL "main.cpp")
+    continue()
+  endif()
+  file(STRINGS ${SRC}/${f} hits REGEX "#include[ \t]+\"experiments/")
+  if(hits)
+    list(APPEND bad "${f}")
+  endif()
+endforeach()
+if(bad)
+  list(JOIN bad "\n  " lines)
+  message(FATAL_ERROR "experiment headers included outside src/experiments:\n  ${lines}")
+endif()

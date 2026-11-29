@@ -1,0 +1,27 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+/build/
+/timed_results/
+# Project draft may contain vendor placeholders; keep out of accidental public publish paths.
+# The file may still exist locally for analysis; do not copy into docs/.
+simulation/results/fault_handling_draft_extract.txt
+# Verilator --Mdir output. Rebuild with the phase scripts.
+simulation/results/**/obj/
+
+# Routine compiler output is reproducible; keep scenario and CTest evidence logs.
+simulation/results/**/build.log
+simulation/results/**/build_*.log
+simulation/results/**/*_build.log
+
+# CTest scratch output at the repository root.
+/Testing/
+
+# Sphinx build products and local documentation environment.
+/.venv-docs/
+/docs/_build/
+/docs/source/_generated/
+/docs/source/_static/coverage/
+
+# Specification PDFs are kept locally only; never publish them through Git.
+*.pdf

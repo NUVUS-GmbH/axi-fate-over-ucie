@@ -1,0 +1,25 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+F5_FAIR ready returns, the link is Active, a compliant reset abandons both agents on the software-reset edge, and the wait bound is 20000 core cycles. A ready that stays low is a stall, not a progress proof.
+F5_ABSENT crc=1 replay=1 flit_cancel=1 stallreq=1
+F5_RAND seed=1 n=6 cut=6 early=00000000
+F5_RAND_NOTE count is the length of this seeded sequence, not a reliability estimate
+F5_CFG die=0 reg28=00004000
+F5_CFG die=1 reg28=00004000
+F5_OP i=0 kind=0 id=2 slot=1 stall=3
+F5_OP i=1 kind=0 id=3 slot=2 stall=2
+F5_OP i=2 kind=2 id=2 slot=1 stall=2
+F5_OP i=3 kind=0 id=0 slot=1 stall=1
+F5_OP i=4 kind=2 id=3 slot=1 stall=4
+F5_OP i=5 kind=1 id=2 slot=3 stall=1
+F5_SLVERR b=0/0 r=0/0 exemption=unresolved
+F5_SPLIT local_b=4/4 effect=7/7 bytes=448/448 observer_b=563/566 observer_eff=519/522
+F5_PINS cancel=0/0 stallreq=0/0 sideband_nz=0 occ_max=1 chk=0/0
+F5_SUM scn=f_random judge=complete contract=compliant timing=none pre=ok progress=held verdict=HELD bad=0 delta=0/0 old_b=0/0 new_b=0/0 late=0/0 effect=7/7 wbeat=7/7 b_hs=4/4 int_wdt=0/0 int_early=0/0 slverr_b=0/0 slverr_r=0/0 chk=0/0 sideband_nz=0
+F5_DONE
+- ./simulation/oca_integration/phase3/tb/pair_phase5_seq.svh:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 704ns; walltime 0.036 s; speed 19.443 us/s
+- Verilator: cpu 0.036 s on 1 threads; allocated 8 MB

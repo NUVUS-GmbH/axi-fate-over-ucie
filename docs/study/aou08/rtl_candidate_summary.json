@@ -1,0 +1,149 @@
+{
+  "pin": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "candidate_patch_sha256": "a9872de8de65f43b88ed1756d772c261b09df3ad72cc9004f72f41e2c8414eed",
+  "results": [
+    {
+      "case": "rw",
+      "rtl": {
+        "scn": "rw",
+        "cyc": "451",
+        "err": "0",
+        "early": "0",
+        "max_ost": "8",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 202 flits, 26 messages, 20 AXI messages\n"
+    },
+    {
+      "case": "multi",
+      "rtl": {
+        "scn": "multi",
+        "cyc": "423",
+        "err": "0",
+        "early": "0",
+        "max_ost": "4",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 188 flits, 28 messages, 22 AXI messages\n"
+    },
+    {
+      "case": "ids",
+      "rtl": {
+        "scn": "ids",
+        "cyc": "524",
+        "err": "0",
+        "early": "0",
+        "max_ost": "10",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 238 flits, 31 messages, 25 AXI messages\n"
+    },
+    {
+      "case": "bp_b",
+      "rtl": {
+        "scn": "bp_b",
+        "cyc": "551",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 252 flits, 16 messages, 10 AXI messages\n"
+    },
+    {
+      "case": "bp_r",
+      "rtl": {
+        "scn": "bp_r",
+        "cyc": "551",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 252 flits, 16 messages, 10 AXI messages\n"
+    },
+    {
+      "case": "bp_trdy",
+      "rtl": {
+        "scn": "bp_trdy",
+        "cyc": "488",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 201 flits, 16 messages, 10 AXI messages\n"
+    },
+    {
+      "case": "bp_w",
+      "rtl": {
+        "scn": "bp_w",
+        "cyc": "495",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 224 flits, 16 messages, 10 AXI messages\n"
+    },
+    {
+      "case": "buf",
+      "rtl": {
+        "scn": "buf",
+        "cyc": "937",
+        "err": "0",
+        "early": "0",
+        "max_ost": "16",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 445 flits, 86 messages, 80 AXI messages\n"
+    },
+    {
+      "case": "early0",
+      "rtl": {
+        "scn": "early0",
+        "cyc": "411",
+        "err": "0",
+        "early": "0",
+        "max_ost": "4",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 182 flits, 16 messages, 10 AXI messages\n"
+    },
+    {
+      "case": "early1",
+      "rtl": {
+        "scn": "early1",
+        "cyc": "551",
+        "err": "0",
+        "early": "1",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 182 flits, 16 messages, 10 AXI messages\n"
+    },
+    {
+      "case": "gap",
+      "rtl": {
+        "scn": "gap",
+        "cyc": "420",
+        "err": "0",
+        "early": "0",
+        "max_ost": "4",
+        "verdict": "PASS"
+      },
+      "decode_exit": 0,
+      "decode": "RTL capture accepted: 186 flits, 28 messages, 22 AXI messages\n"
+    }
+  ]
+}

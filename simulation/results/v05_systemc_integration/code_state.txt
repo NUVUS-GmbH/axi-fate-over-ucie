@@ -1,0 +1,20 @@
+base_commit: 2d8e6f8c890bfc4d915d40ddcce1849854e87d23
+working_tree: dirty, integration uncommitted
+profile: v05_systemc_integrated
+encoding: v05_axi4_mm_record_p2
+optional_bytes: zero
+delivery: full
+integration_level: integrated only when a request was pushed to the UCIe path
+timed_master_no_transport: partial_write_link
+not_rerun: simulation/results/v05_final and earlier phase trees
+ctest: 59/59 passed from build/ after the integration build
+python: python3 -m unittest discover -s simulation/tests -> 26 tests OK
+campaign: python3 simulation/experiments/v05_systemc_integration.py -> failed 0, 44 cells
+binary: build/ucie_sim --experiment v05_integrated
+experimental_not_project_defaults:
+  link_error_residency_ns 2000 in most cells, 80000 in retry_link_down
+  retry_delay_ns 100, 250 or 1000 only where a cell enables a region
+  region 0x1000-0x1fff only where a cell sets region_enable
+  consec_max 1 only in quiesce_drops_retry; other cells keep draft start 3
+  experiment_wdt_ns 200 or 1000000 only in named watchdog cells
+  commit_at is same SystemC timestamp with no added wait, not physical simultaneity

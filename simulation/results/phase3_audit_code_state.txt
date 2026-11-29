@@ -1,0 +1,65 @@
+CODE_SHA=cd9feee23ecc5faeb60859470e9e4cb3bd2c4139 dirty_files=63
+ M .gitignore
+ M CMakeLists.txt
+ M README.md
+ M src/aou/aou_endpoint.cpp
+ M src/axi/axi_master.cpp
+ M src/axi/axi_target.cpp
+ M src/axi/target_model.cpp
+ M src/axi/target_model.hpp
+ M src/common/classify.cpp
+ M src/common/config.cpp
+ M src/common/config.hpp
+ M src/common/enums.hpp
+ M src/common/transaction.hpp
+ M src/experiments/scenario.hpp
+ M src/experiments/scenarios.cpp
+ M src/main.cpp
+ M src/sim/modules.hpp
+ M src/sim/system.cpp
+ M src/sim/world.cpp
+ M src/sim/world.hpp
+ M src/ucie/flit.hpp
+ M src/ucie/link_state_machine.cpp
+ M src/ucie/ucie_adapter.cpp
+ M src/virtualization/hypervisor.cpp
+ M tests/test_core.cpp
+?? UCIe-S_AXI_Fehlerspezifikation.pdf
+?? docs/specs/
+?? docs/study/
+?? simulation/experiments/axi5_mm_p1_campaign.py
+?? simulation/experiments/axis_campaign.py
+?? simulation/experiments/fault_handling_campaign.py
+?? simulation/results/_baseline_archive_phase1/
+?? simulation/results/axi5_mm_p1_coverage_matrix.md
+?? simulation/results/axi5_mm_p1_effective_configs/
+?? simulation/results/axi5_mm_p1_reference_runs/
+?? simulation/results/axi5_mm_p1_reference_summary.json
+?? simulation/results/axi5_mm_p1_reference_summary.md
+?? simulation/results/axi5_mm_p1_report.md
+?? simulation/results/axi5_mm_p1_runs/
+?? simulation/results/axi5_mm_p1_summary.json
+?? simulation/results/axi5_mm_p1_summary.md
+?? simulation/results/axis_p1_coverage_matrix.md
+?? simulation/results/axis_p1_effective_configs/
+?? simulation/results/axis_p1_observer_diff.json
+?? simulation/results/axis_p1_reference_runs/
+?? simulation/results/axis_p1_reference_summary.json
+?? simulation/results/axis_p1_reference_summary.md
+?? simulation/results/axis_p1_report.md
+?? simulation/results/axis_p1_runs/
+?? simulation/results/axis_p1_summary.json
+?? simulation/results/axis_p1_summary.md
+?? simulation/results/fault_handling_coverage_matrix.md
+?? simulation/results/fault_handling_observer_diff.json
+?? simulation/results/fault_handling_reference_runs/
+?? simulation/results/fault_handling_reference_summary.json
+?? simulation/results/fault_handling_reference_summary.md
+?? simulation/results/fault_handling_report.md
+?? simulation/results/fault_handling_runs/
+?? simulation/results/fault_handling_summary.json
+?? simulation/results/fault_handling_summary.md
+?? simulation/results/phase3_audit_code_state.txt
+?? src/axi/axi5_types.hpp
+?? src/axi/axis_types.hpp
+?? src/axi/txn_watchdog.cpp

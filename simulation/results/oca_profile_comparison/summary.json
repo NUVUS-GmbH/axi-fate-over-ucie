@@ -1,0 +1,754 @@
+{
+  "profile": "oca_reference_components_v1",
+  "upstream_commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "scope": "component behavioral comparison; not full bridge or cycle equivalence",
+  "experimental_clock_ns": 10,
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "sha256": {
+    "AOU_WRITE_TRANS_WDT.sv": "47b44789905d622abc6014dbb35b0ec1ad5c1eb31c37957c9d76a856a32e9846",
+    "AOU_EARLY_BRESP_CTRL_AWCACHE.sv": "41940a62b58fb31e425b94aa8475f1098e212505089b538f1d71b7b0167579d9",
+    "AOU_EARLY_TABLE.sv": "57dea8a54030c420f3be80505f52df3348c8bd140236764d39d8323ec9ed809f",
+    "AOU_SYNC_FIFO_REG.v": "d70905a2351d909cf63ec51b57f975269dfbe34dd78aac427c037445b95cc245",
+    "scenario_tb.sv": "83b02fa4d7a51fdc8cce2093c2460feafb9da0fc78a6f829c9827cbf1ecf7c1c",
+    "oca_profile_sim": "522dbe981990f682f8ffc0f86f26b266ebfe1e7f908d0039db05e41d445cc1a1",
+    "compare.py": "5f49291000e2d8b9461aec59ed8d55eb8d5414f61350a14c4c10ae1829061f8c",
+    "reference_profile.cpp": "f7c7d1c182082a605c0d9aa49295cc07a424a048ac480859caff3c94457d6a98",
+    "reference_profile.hpp": "ec7373552d94fc68293ab326cdc642d9057f5e18542982e49dc1b7bd88f7d6a3"
+  },
+  "cases": [
+    {
+      "name": "early_then_remote_slverr",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "early_disabled",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "nonbufferable",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "exclusive_even_with_always",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            1
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 1
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 1
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "always_nonbufferable",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            3
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "early_backpressure",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 22,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 22,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "two_same_id",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "two_ids_remote_reversed",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            2,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "same_id_waits_for_nonbufferable",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          },
+          {
+            "cycle": 36,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          },
+          {
+            "cycle": 36,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_before_local_response",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [],
+        "systemc": []
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_after_early_okay",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_pending_after_early",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_disabled_pending",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 0
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_aw_progress",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_remote_progress",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_reset_rearms",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 2,
+        "DONE": 0
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 43,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 43,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "different_id_passes_blocked_id",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "wait_for_final_write_beat",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 21,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 21,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_while_b_backpressured",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "response_timing": {
+        "rtl": [],
+        "systemc": []
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_without_early_no_synthetic_b",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "response_timing": {
+        "rtl": [],
+        "systemc": []
+      },
+      "timed_B_equal": true
+    }
+  ],
+  "passed": 20,
+  "total": 20
+}

@@ -1,0 +1,216 @@
+{
+  "generated": "2026-11-08",
+  "phase": "ucie_transport_candidate_review",
+  "executed": false,
+  "protocol_changes": false,
+  "recommendation": "C",
+  "recommendation_text": "Neither integration of an inspected executable nor a new specification-based reference model is justified. The opened adapters do not implement this AOU_TOP FDI contract together with UCIe half-flit CRC, replay, Ack/Nak, and pl_flit_cancel. UCIe §3.8 incorporates the PCIe Flit Mode retry procedure, and that PCIe text is not local. Agreement with a self-built model would not establish a commercial controller and would not prove the model.",
+  "note": "Candidates were cloned under /tmp/ucie-candidates for reading and were not vendored. crc_gen.vs was extracted to /tmp for identification and was not copied into this tree. No simulator was run. Existing study trees were not modified.",
+  "aou_pin": {
+    "repository": "tenstorrent/tt-oca-harness-aou",
+    "url": "https://github.com/tenstorrent/tt-oca-harness-aou",
+    "commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+    "committed": "2026-11-06T16:25:16Z",
+    "subject": "sdc update for cdc path and reset path (#144)",
+    "local_checkout": "/tmp/tt-oca-harness-aou",
+    "clean": true,
+    "code_license": "Apache-2.0",
+    "docs_license": "CC-BY-4.0 (LICENSE-DOCS, DOC/)",
+    "agents_read": [
+      "AGENTS.md",
+      "hw/ip/aou/dv/AGENTS.md"
+    ],
+    "contract_files": [
+      "RTL/AOU_TOP.sv",
+      "RTL/AOU_FDI_BRINGUP_CTRL.sv",
+      "RTL/AOU_TX_FDI_IF.sv",
+      "RTL/AOU_RX_FDI_IF.sv",
+      "RTL/AOU_TX_CORE.sv",
+      "RTL/AOU_RX_CORE.sv",
+      "RTL/packet_def_pkg.sv",
+      "DOC/integration_guide/integrator.adoc",
+      "hw/ip/aou/dv/uvm/env/fdi/aou_fdi_pkg.sv",
+      "hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_pl_driver.svh",
+      "hw/ip/aou/dv/uvm/env/fdi/l1/aou_flit_item.svh",
+      "hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh"
+    ]
+  },
+  "pair_profile": {
+    "name": "oca_aou_pair_1x512_sp64",
+    "transport": "oca_fdi_wire_v1",
+    "sources": [
+      "simulation/oca_integration/phase3/rtl/oca_fdi_wire.sv",
+      "simulation/oca_integration/phase3/tb/tb_aou_pair.sv"
+    ],
+    "prior_records_left_in_place": [
+      "docs/study/oca_integration/03_topology_and_transport.md",
+      "docs/study/oca_integration/06_final_review.md",
+      "docs/study/v05/source_register.md",
+      "docs/study/v05/07_systemc_integration.md"
+    ],
+    "fdi_config": 1,
+    "datapath_bits": 512,
+    "core_clock": "1 ns, shared",
+    "apb_clock": "10 ns, shared"
+  },
+  "specifications": [
+    {
+      "name": "UCIe",
+      "revision": "2.0",
+      "version": "1.0",
+      "date": "2024-08-06",
+      "pages": 516,
+      "local_file": "UCIe_Specification_rev2p0_ver1p0_final_2024Aug06_public_clean.pdf",
+      "sha256": "164e67913d0e206d97e3dc93aa3cc0a4f451ca219865d748a8f91934106361fa",
+      "embedded_files": 0,
+      "used": [
+        "§3.3.4 and Table 3-5, printed pp. 79-80",
+        "§3.7 CRC, printed p. 91",
+        "§3.8 Retry, printed pp. 92-93",
+        "§10.2.5 pl_flit_cancel, printed pp. 483-484",
+        "§10.2.6 Figure 10-19, printed p. 484",
+        "§10.2.7 rx-active handshake, printed p. 485",
+        "§10.3.1 Figure 10-26, printed p. 492",
+        "§10.3.2 stall, printed p. 495",
+        "§10.3.3.1 Reset exit, printed p. 497",
+        "RDI pl_state_sts and lp_state_req encodings, printed p. 454"
+      ],
+      "gap": "Page 91 says crc_gen.vs is attached. This PDF has no embedded file."
+    },
+    {
+      "name": "UCIe",
+      "revision": "3.0",
+      "version": "1.0",
+      "date": "2025-08-05",
+      "pages": 587,
+      "local_file": "UCIe_Specification_rev3p0_ver1p0_final_2025Aug05_public_clean [website requests].pdf",
+      "sha256": "bdd661db28d99d1f7c0446b086558b5c6d24af68c9f247333e03dc3b8b905d85",
+      "embedded_files": [
+        {
+          "name": "crc_gen.vs",
+          "bytes": 4871,
+          "lines": 24,
+          "sha256": "046c635ed251018bf842979f0b377bd4f49ea433e97c336ebc8d47f0a18e01c4",
+          "role": "Combinational 1024-bit to 16-bit CRC function. Not an adapter."
+        }
+      ],
+      "used": [
+        "§3.8 opening, printed p. 93, still incorporates PCIe Flit Mode retry",
+        "TOC places FDI at §10.2, printed p. 539",
+        "embedded crc_gen.vs"
+      ],
+      "not_done": "No line-by-line diff of chapter 10 against revision 2.0."
+    }
+  ],
+  "missing": [
+    {
+      "item": "PCI Express Base Specification, Flit Sequence Number and Retry Mechanism",
+      "searched": [
+        "this repository",
+        "Desktop, Documents, and Downloads PDF names matching pcie, pci-express, UCIe 1.1, and UCIe r1"
+      ],
+      "found": "Unrelated PCIe device models under other trees. No Base Specification PDF.",
+      "blocks": "Duplicate detection, rollover, replay scheduling, and the FLIT_REPLAY_NUM integer. UCIe §3.8 states the differences and points at this section for the rules it modifies."
+    },
+    {
+      "item": "UCIe revision 1.1, chapter 8",
+      "searched": "the same local PDF search",
+      "found": "No r1.1 PDF.",
+      "blocks": "The section numbers cited by AOU_FDI_BRINGUP_CTRL and the UVM FDI sources. Not a substitute for the 2.0 text that is local."
+    },
+    {
+      "item": "AoU v0.7 and v0.8 specification text",
+      "blocks": "A claim that the header constant or the granule map is the AoU specification, beyond the RTL that was read."
+    }
+  ],
+  "candidates": [
+    {
+      "name": "ucb-bar/ucie",
+      "url": "https://github.com/ucb-bar/ucie",
+      "commit": "ed92e2098ad9780544258a7a46e6dc9b029e09e4",
+      "committed": "2026-11-02T15:39:14-0800",
+      "subject": "Fix issues with resets and update documentation (#210)",
+      "license_observed": "README assigns contributions to BSD-3-Clause. No LICENSE file at this commit.",
+      "dependencies_named": ["Scala", "mill", "Chisel", "Verilator or VCS or Xcelium", "Rust and Xcelium for the analog benches"],
+      "files_read": [
+        "README.md",
+        "scala/src/uciedigital/interfaces/FDIInterfaceBundle.scala",
+        "scala/src/uciedigital/d2dadapter/D2DAdapter.scala",
+        "scala/src/uciedigital/d2dadapter/D2DMainbandModule.scala",
+        "scala/test/src/uciedigital/d2dadapter/D2DMainbandModuleTest.scala",
+        "scala/test/src/uciedigital/protocol/ProtocolLayerTest.scala"
+      ],
+      "layer": "Full stack. D2DAdapter is the adapter layer and is a one-beat raw forwarder. ProtocolLayer is another protocol layer.",
+      "tests_inspected": "D2DMainbandModuleTest covers the one-beat buffer and stall drain. Not executed.",
+      "disposition": "not suitable"
+    },
+    {
+      "name": "junwang-1115/ucie_chiplet_soc",
+      "url": "https://github.com/junwang-1115/ucie_chiplet_soc",
+      "commit": "d4486adbba5cc74e7aa034c7a5fdc61e17fbde88",
+      "committed": "2026-03-29T03:39:54-0700",
+      "subject": "Embed DV waveform screenshot in README",
+      "license_observed": "No LICENSE, SPDX, or copyright notice in the README or the adapter RTL that was read.",
+      "files_read": [
+        "README.md",
+        "chiplet_extension/rtl/d2d_adapter/flit_packetizer.sv",
+        "chiplet_extension/rtl/d2d_adapter/retry_ctrl.sv",
+        "chiplet_extension/rtl/d2d_adapter/ucie_tx.sv",
+        "chiplet_extension/rtl/d2d_adapter/link_fsm.sv",
+        "chiplet_extension/sim/checkers/retry_checker.sv"
+      ],
+      "layer": "Behavioral custom link. 256-bit flit, CRC-8, one-flit resend.",
+      "tests_inspected": "retry_checker.sv and the two chiplet benches. Not executed.",
+      "disposition": "not suitable"
+    },
+    {
+      "name": "wenxiaoyong/UCIe-Controller",
+      "url": "https://github.com/wenxiaoyong/UCIe-Controller",
+      "commit": "7ec47ce8ac5492675c56ac197af4c471ce61b2a2",
+      "committed": "2025-08-30T14:02:47-0700",
+      "subject": "feat: Enhanced UCIe Controller RTL Implementation with Advanced Features",
+      "license_observed": "README: proprietary.",
+      "files_read": [
+        "README.md",
+        "rtl/ucie_pkg.sv",
+        "rtl/d2d_adapter/ucie_crc_retry_engine.sv",
+        "rtl/d2d_adapter/ucie_d2d_adapter.sv",
+        "rtl/tb/ucie_controller_tb_minimal.sv"
+      ],
+      "layer": "Custom controller. 256-bit flit, CRC-32, ad hoc ack bits.",
+      "tests_inspected": "Minimal bench header only. Not executed.",
+      "disposition": "not suitable"
+    },
+    {
+      "name": "wiowiztechnologies/ucie-d2d",
+      "url": "https://gitlab.com/wiowiztechnologies/ucie-d2d",
+      "commit": "a7d5b5423b52d1d19acbe86c63e9a37dd23c04e8",
+      "committed": "2026-01-15T08:36:09+0530",
+      "subject": "Update README - clarify reference implementation",
+      "license_observed": "README: proprietary. Retry/recovery listed as not included.",
+      "files_read": [
+        "README.md",
+        "rtl/ucie_pkg.sv",
+        "rtl/d2d/ucie_mainband_crc.sv",
+        "if/ucie_if.sv",
+        "rtl/adapters/axi_ucie_adapter.sv"
+      ],
+      "layer": "D2D block with CRC-32 on a 512-bit word, plus AXI, CXL, and TileLink protocol adapters. Those adapters are other bridges.",
+      "tests_inspected": "File names under tb/ and sim/Makefile_crc. Not executed. CRC-fail still presents the beat in ucie_mainband_crc.sv.",
+      "disposition": "not suitable",
+      "not_used_as_evidence": "The product page that describes a replay buffer. The cloned RTL has no replay buffer."
+    },
+    {
+      "name": "ucie-simulation UcieAdapter",
+      "path": "src/ucie",
+      "layer": "This repository's SystemC model. No AOU FDI ports.",
+      "prior_record": "docs/study/v05/07_systemc_integration.md",
+      "disposition": "not an independent adapter; not a source of normative retry rules"
+    }
+  ],
+  "descriptions_not_used_as_implementations": [
+    "https://www.vlsimentor.com/ucie/ucie-link-architecture",
+    "https://www.vlsimentor.com/ucie/retry-mechanisms",
+    "https://www.wiowiz.ai/ucie.html"
+  ]
+}

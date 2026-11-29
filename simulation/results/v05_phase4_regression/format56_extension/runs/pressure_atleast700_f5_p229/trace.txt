@@ -1,0 +1,55 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 INCREMENT_COUNTER
+2000.000 ns  Guest A creates T2 INCREMENT_COUNTER
+2000.000 ns  Guest A creates T3 INCREMENT_COUNTER
+2000.000 ns  Guest A creates T4 INCREMENT_COUNTER
+2002.000 ns  AXI accepts T1
+2003.000 ns  AXI accepts T2
+2004.000 ns  AoU packet ready
+2004.000 ns  AXI accepts T3
+2004.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2005.000 ns  AXI accepts T4
+2006.000 ns  AoU packet ready
+2008.000 ns  AoU packet ready
+2009.000 ns  remote endpoint receives the request
+2010.000 ns  AoU packet ready
+2016.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2075.000 ns  target accepts T1
+2079.000 ns  ARCHITECTURAL COMMIT
+2079.000 ns  counter 7 -> 8
+2081.000 ns  response created
+2083.000 ns  response queued
+2083.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2088.000 ns  response received by the initiating AoU
+2089.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0
+2105.000 ns  remote endpoint receives the request
+2122.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2170.000 ns  target accepts T2
+2174.000 ns  ARCHITECTURAL COMMIT
+2174.000 ns  counter 8 -> 9
+2176.000 ns  response created
+2178.000 ns  response queued
+2178.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2183.000 ns  response received by the initiating AoU
+2184.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0
+2200.000 ns  remote endpoint receives the request
+2217.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2265.000 ns  target accepts T3
+2269.000 ns  ARCHITECTURAL COMMIT
+2269.000 ns  counter 9 -> 10
+2271.000 ns  response created
+2273.000 ns  response queued
+2273.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2278.000 ns  response received by the initiating AoU
+2279.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0
+2295.000 ns  remote endpoint receives the request
+2360.000 ns  target accepts T4
+2364.000 ns  ARCHITECTURAL COMMIT
+2364.000 ns  counter 10 -> 11
+2366.000 ns  response created
+2368.000 ns  response queued
+2368.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2373.000 ns  response received by the initiating AoU
+2374.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0

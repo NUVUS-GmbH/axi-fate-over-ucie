@@ -1,0 +1,5 @@
+time_ns,event,component,transaction_id,guest_id,state,details
+0.000,link_state,Link,0,0,RESET,"RESET"
+2000.000,link_state,Link,0,0,ACTIVE,"ACTIVE"
+2000.000,up,Link,0,0,ACTIVE,"link is Active"
+2000.000,budget_refused,UCIe,0,0,ACTIVE,"buffer budget cannot hold one required transport unit; no slot allocated"

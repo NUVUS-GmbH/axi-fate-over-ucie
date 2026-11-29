@@ -1,0 +1,30 @@
+{
+  "profile": "v05_str_experimental",
+  "encoding": "v05_str_record_p3",
+  "fails": 0,
+  "scenarios": [
+    {"name": "each_user_bit_roundtrip", "pass": true, "poison_byte": 1, "user_bits": 8, "axi5_poison_bits": 8, "tuser_bits": 64, "size_matches_p2": true, "full_link_ps": 4000, "half_unresolved_ps": 2000, "half_executed": false, "fdi_retrain_requests": 0},
+    {"name": "inconsistent_user_rejected", "pass": true, "map": true, "encode_reason": "inconsistent_user_bits"},
+    {"name": "partial_granule_padding", "pass": true, "application": 3, "poison_bytes": 1, "record_bytes": 23, "accepted": 236, "pad": 213, "optional_ignored": 14},
+    {"name": "sparse_wstrb_and_negative_controls", "pass": true, "position_tkeep": 1, "position_tstrb": 0, "drop_reason": "poison_missing", "position_alter_detected": true},
+    {"name": "narrow_and_unaligned", "pass": true, "narrow_lane": 1, "unaligned_first_kept": 3, "unaligned_second_kept": 4},
+    {"name": "width_conversion", "pass": true, "reason": "", "null_lanes_dropped": true},
+    {"name": "poison_on_null_rejected", "pass": true, "reason": "poison_on_null_byte"},
+    {"name": "ordering", "pass": true, "same_id_reorder_detected": true, "write_interleave_rejected": true, "read_interleave_preserved": true},
+    {"name": "one_burst_per_packet", "pass": true, "w_tlast_count": 1, "aw_stream_beats": 1, "aw_kept_bytes": 0, "address_packet": "bridge_choice.empty_stream_packet"},
+    {"name": "backpressure_reset_replay", "pass": true, "held_during_backpressure": true, "tvalid_low_in_reset": true, "replay_accepted": true},
+    {"name": "tuser_continuous_tid", "pass": true, "missing_tuser": "insufficient_tuser", "continuous": "position_byte_forbidden_when_continuous", "tid": "tid_exceeds_8_bits"},
+    {"name": "direct_fdi_distinct", "pass": true, "fdi_protocol": "UCIe Streaming", "called_amba_axi_stream": false},
+    {"name": "channel_correlation", "pass": true, "correlated": true, "aw_matches_p2": true, "b_record_bytes": 23, "b_p2_record_bytes": 22, "bresp_placement": "bridge_choice.packet_resp_prefix_byte"},
+    {"name": "poison_before_forwarding", "pass": true, "buffer_writes": 0, "eager_writes": 0, "interrupt_raised": false},
+    {"name": "shared_granule_later_beat", "pass": true, "encode_reason": "inconsistent_user_bits", "buffer_peak_beats": 8, "buffer_peak_bytes": 8, "max_close_delay_beats": 7, "eager_wrote_early_byte": true, "buffer_wrote_early_byte": false, "delay_unit": "beats_not_nanoseconds"},
+    {"name": "reset_does_not_undo_eager_effect", "pass": true, "reset_clears_partial": true, "eager_bytes_remain": true, "replay_writes_again": true},
+    {"name": "clean_and_poisoned_regions", "pass": true, "bresp": 2, "clean_written": true, "poisoned_written": false, "initiator_knows_memory": false, "initiator_saw_poison_metadata": false},
+    {"name": "accept_marked_hides_mark_from_initiator", "pass": true, "bresp": 0, "target_mark": true, "initiator_knows_mark": false},
+    {"name": "wstrb_zero_contract", "pass": true, "project_writes_position": false, "counterexample_writes_position": true, "ucie_violation": false},
+    {"name": "read_poison_observer", "pass": true, "draft_rresp": 2, "ruser_poison_above_resp": true, "okay_with_ruser_is_not_the_draft_policy": true, "initiator_knows_target_mark": false},
+    {"name": "fragment_poison_tail", "pass": true, "fragments": 2, "cut_through_wrote_last": true, "reassembly_wrote_last": false, "withheld_tail_link_ps": 4000, "full_link_ps": 8000, "cut_bresp": 2, "reassembly_bresp": 2, "half_executed": false, "fdi_duration_status": "unresolved_no_clock_no_handshake", "aligned_matches_p2": true, "p2_one_flit": 174, "p3_aligned_one_flit": 174, "p3_unaligned_one_flit": 174, "p3_aligned_first_half": 80, "p3_unaligned_first_half": 80, "p3_read_aligned_one_flit": 192},
+    {"name": "fixed_repeat_recalculates_poison", "pass": true, "application": 16, "p3_poison": 1, "p2_poison": 2, "p3_record": 37, "p2_record": 38},
+    {"name": "capacity", "pass": true, "rows": [{"profile": "v05_format6_zero_optional", "p2_one_flit": 174, "p3_aligned_one_flit": 174, "p3_unaligned_one_flit": 174, "p2_first_half": 80, "p3_aligned_first_half": 80, "p3_unaligned_first_half": 80, "p3_read_aligned_one_flit": 192, "aligned_write_matches_p2": true}, {"profile": "study_format6_use_capacity", "p2_one_flit": 184, "p3_aligned_one_flit": 184, "p3_unaligned_one_flit": 184, "p2_first_half": 84, "p3_aligned_first_half": 84, "p3_unaligned_first_half": 84, "p3_read_aligned_one_flit": 205, "aligned_write_matches_p2": true}, {"profile": "study_format5_compare", "p2_one_flit": 174, "p3_aligned_one_flit": 174, "p3_unaligned_one_flit": 174, "p2_first_half": 80, "p3_aligned_first_half": 80, "p3_unaligned_first_half": 80, "p3_read_aligned_one_flit": 192, "aligned_write_matches_p2": true}], "unaligned_16_poison": 3, "p2_16_poison": 2, "unaligned_16_record": 39, "p2_16_record": 38}
+  ]
+}

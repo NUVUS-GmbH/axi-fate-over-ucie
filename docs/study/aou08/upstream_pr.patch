@@ -1,0 +1,55 @@
+From 580f9b357b614ab14d2d0faefe4e6e3f92b6fcca Mon Sep 17 00:00:00 2001
+From: nuvus-agent <361526579+nuvus-agent@users.noreply.github.com>
+Date: Sun, 29 Nov 2026 21:23:15 +0100
+Subject: [PATCH] rtl: isolate activation until its flit drains
+
+The activation FIFO can become empty while its message is still in the packing pipeline. Gating other inputs only with activation FIFO valid lets a credit grant or AXI message enter the same flit, violating AoU 0.8 section 4.4.
+
+Keep non-activation inputs blocked while r_act_in_flight is set. This preserves isolation until the final chunk drains.
+---
+ RTL/AOU_TX_CORE.sv | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/RTL/AOU_TX_CORE.sv b/RTL/AOU_TX_CORE.sv
+index 56543d8..81c814d 100644
+--- a/RTL/AOU_TX_CORE.sv
++++ b/RTL/AOU_TX_CORE.sv
+@@ -425,6 +425,7 @@ assign  w_aou_tx_axi_hs = ((|w_aou_tx_aw_hs) || (|w_aou_tx_w_hs) || (|w_aou_tx_b
+                         (|w_aou_tx_b_1024_hs) || (|w_aou_tx_ar_hs) || (|w_aou_tx_r_hs));
+ 
+ logic       r_tx_activation_valid;
++logic       r_act_in_flight;
+ 
+ //4 stage for FDI_32B/64B & 2 stage for FDI_128B
+ typedef logic [FLIT_PACK_STATE_W-1:0] flit_packing_state_t;
+@@ -540,13 +541,13 @@ logic w_lp_engaged;
+ // engaged mode).
+ wire w_pop_ok = w_flit_fifo_ready || (w_lp_engaged && !w_flit_fifo_valid);
+ 
+-assign w_aou_fifo_awready           = w_ring_buffer_ready && (!w_misc_activation_valid) && w_pop_ok && I_TX_REQ_CREDIT_BLOCKn;
+-assign w_aou_fifo_wready            = w_ring_buffer_ready && (!w_misc_activation_valid) && w_pop_ok && I_TX_REQ_CREDIT_BLOCKn;
+-assign w_aou_fifo_bready            = w_ring_buffer_ready && (!w_misc_activation_valid) && w_pop_ok && I_TX_RSP_CREDIT_BLOCKn;
+-assign w_aou_fifo_arready           = w_ring_buffer_ready && (!w_misc_activation_valid) && w_pop_ok && I_TX_REQ_CREDIT_BLOCKn;
+-assign w_aou_fifo_rready            = w_ring_buffer_ready && (!w_misc_activation_valid) && w_pop_ok && I_TX_RSP_CREDIT_BLOCKn;
++assign w_aou_fifo_awready           = w_ring_buffer_ready && (!w_misc_activation_valid) && (!r_act_in_flight) && w_pop_ok && I_TX_REQ_CREDIT_BLOCKn;
++assign w_aou_fifo_wready            = w_ring_buffer_ready && (!w_misc_activation_valid) && (!r_act_in_flight) && w_pop_ok && I_TX_REQ_CREDIT_BLOCKn;
++assign w_aou_fifo_bready            = w_ring_buffer_ready && (!w_misc_activation_valid) && (!r_act_in_flight) && w_pop_ok && I_TX_RSP_CREDIT_BLOCKn;
++assign w_aou_fifo_arready           = w_ring_buffer_ready && (!w_misc_activation_valid) && (!r_act_in_flight) && w_pop_ok && I_TX_REQ_CREDIT_BLOCKn;
++assign w_aou_fifo_rready            = w_ring_buffer_ready && (!w_misc_activation_valid) && (!r_act_in_flight) && w_pop_ok && I_TX_RSP_CREDIT_BLOCKn;
+ 
+-assign w_misc_crdtgrant_fifo_ready  = w_ring_buffer_ready && (!w_misc_activation_valid) && w_pop_ok;
++assign w_misc_crdtgrant_fifo_ready  = w_ring_buffer_ready && (!w_misc_activation_valid) && (!r_act_in_flight) && w_pop_ok;
+ 
+ // w_misc_activation_ready uses w_lp_engaged (declared/forward-declared above)
+ // and is assigned here after r_flit_packing_state etc. are visible.
+@@ -1070,7 +1071,6 @@ assign w_flit_fifo_valid_out_valid = (w_flit_fifo_valid_timeout == I_AOU_TX_LP_M
+ // heartbeat keeps emitting flits and the activation messages flow naturally.
+ // Note: protocol allows only 1 activate message per flit; this is preserved
+ // by w_misc_activation_ready in both engaged and non-engaged branches.
+-logic r_act_in_flight;
+ wire  w_flit_pack_completed = w_flit_fifo_valid && w_flit_fifo_ready
+                               && (r_flit_packing_state == FLIT_LAST_PACK_STATE);
+ 
+-- 
+2.39.5 (Apple Git-154)
+

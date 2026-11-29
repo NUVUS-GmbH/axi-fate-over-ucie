@@ -1,0 +1,21 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+PAIR activation cycles 191 221 early 0
+PRECONDITION OK beat in the pipe and both dies still enabled
+WIRE side 1 Retrain at cycle 288
+WIRE side 0 Retrain at cycle 288
+RST_RETRAIN fsm=b/b link=00 act=11 occ=9/9 discard=0/0 cyc=294
+RST_RETRAIN_KEEP occ_at_cmd=7/7 occ_now=9/9
+WIRE side 1 Retrain exit at cycle 295
+WIRE side 0 Retrain exit at cycle 295
+RST_RETRAIN_EXIT fsm=1/1 link=11 act=11 occ=14/14 cyc=301
+RST_EFFECT bytes_pre=0/0 bytes_post=64/64 peek0=4a peek1=da effect_cyc=320/317
+RST_RESP d0_b=1,0,0,0 d1_b=1,0,0,0 d0_r=0,0,0,0 d1_r=0,0,0,0
+RST_SUM scn=a_retrain class=A contract=compliant seq=retrain pre=ok progress=held verdict=RECORDED chk=0/0 b_before=0/0 b_offer_before=0/0 pulse_hs=0/0 seq_hs=0/0 old_b=1/1 new_b=0/0 late=0/0 discard_w=0/0 mgr_b=0/0 mem_b=0/0
+RST_DONE
+- ./simulation/oca_integration/phase3/tb/pair_phase4_seq.svh:354: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 407ns; walltime 0.021 s; speed 19.159 us/s
+- Verilator: cpu 0.021 s on 1 threads; allocated 7 MB

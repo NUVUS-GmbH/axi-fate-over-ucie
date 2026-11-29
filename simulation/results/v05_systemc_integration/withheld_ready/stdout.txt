@@ -1,0 +1,10 @@
+experiment: v05_integrated_withheld_ready
+counter: 7
+link_error_events: 0
+retrain_events: 0
+crc_failures: 0
+T1 guest 0 commit 1 A UNKNOWN D UNKNOWN resp OKAY/NONE proto OUTSTANDING
+T2 guest 0 commit 1 A UNKNOWN D UNKNOWN resp OKAY/NONE proto OUTSTANDING
+PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

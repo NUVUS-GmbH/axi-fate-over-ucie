@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "cases": 28,
+  "events": 160,
+  "python_model_sha256": "df8068ec9bbd86f8d938fbea1d07a0649743b52f59369e7c12abe9029b26894c",
+  "limitation": "Shared monitor semantics; this is a cross-language consistency check, not independent standards validation."
+}

@@ -1,0 +1,9 @@
+{
+  "base_pin": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "patch": "docs/study/aou08/activation_isolation.patch",
+  "patch_sha256": "a9872de8de65f43b88ed1756d772c261b09df3ad72cc9004f72f41e2c8414eed",
+  "capture_sha256": "e4fde1d518aa3540069dd4f46bfc54cd4c41ed2fce457e364b96a0512abc21c2",
+  "scenario": "rw",
+  "frames": 202,
+  "axi_messages": 20
+}

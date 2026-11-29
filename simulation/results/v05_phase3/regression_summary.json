@@ -1,0 +1,12 @@
+{
+  "stream_tests": 0,
+  "phase2_transport_tests": 0,
+  "ctest": 0,
+  "python_unittest": 0,
+  "fault_handling": 0,
+  "axis_p1": 0,
+  "axi5_mm_p1": 0,
+  "format56": 0,
+  "phase2_result_tree": "preserved",
+  "regression_tree": "simulation/results/v05_phase3_regression"
+}

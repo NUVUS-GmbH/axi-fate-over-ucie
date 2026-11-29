@@ -1,0 +1,12 @@
+clock_period_ns: 1
+cycle_mode: true
+sim_timeout_ns: 800000
+v05:
+  integrated: true
+  cell: clean_read
+  retry_delay_ns: -1
+  region_enable: false
+  experiment_wdt_ns: -1
+  wr_retry_max: 0
+  rd_retry_max: 2
+  consec_max: 3

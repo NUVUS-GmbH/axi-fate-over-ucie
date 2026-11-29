@@ -1,0 +1,278 @@
+{
+  "generated": "2026-11-08",
+  "phase": "oca_integration_scope",
+  "executed": false,
+  "protocol_changes": false,
+  "note": "Pins for the open AoU bridge and its UVM environment. No test was built or run. The harness vendor pin is older than the AoU HEAD used by the component study; those snapshots are not combined.",
+  "repositories": [
+    {
+      "name": "tenstorrent/tt-oca-harness-aou",
+      "url": "https://github.com/tenstorrent/tt-oca-harness-aou",
+      "default_branch": "main",
+      "commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+      "committed": "2026-11-06T16:25:16Z",
+      "subject": "sdc update for cdc path and reset path (#144)",
+      "license_github": "Apache-2.0",
+      "docs_license": "CC-BY-4.0 (LICENSE-DOCS, DOC/)",
+      "role": "AoU RTL, integration guide, MAS, and the standalone UVM bench. Same commit as the component study. Still HEAD."
+    },
+    {
+      "name": "tenstorrent/tt-oca-harness",
+      "url": "https://github.com/tenstorrent/tt-oca-harness",
+      "default_branch": "main",
+      "commit": "bcdd4ddd116910fac585d2174371cc0f18acc5fd",
+      "committed": "2026-11-08T06:11:00Z",
+      "subject": "dv/sep: Grade the reset synchronizer, override and watchdog contracts the reset, clock and timer leaves left open (#3745)",
+      "license_github": "Apache-2.0",
+      "role": "Harness HEAD inspected for the vendor pin and runner status. Not the library pin and not the AoU RTL pin."
+    },
+    {
+      "name": "ucie-simulation",
+      "commit": "cefb3ba5749d198a7f7b2586fba2261a8e8f834d",
+      "subject": "Add OCA RTL and SystemC component comparison with boundary probes",
+      "role": "Local component-evidence commit. Unrelated working-tree changes were left untouched."
+    }
+  ],
+  "previous_component_reference": {
+    "repository": "tenstorrent/tt-oca-harness-aou",
+    "commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+    "preserved": true,
+    "head_moved": false,
+    "local_records": [
+      "docs/study/oca_reference/01_reference_review.md",
+      "docs/study/oca_reference/02_systemc_comparison.md",
+      "docs/study/oca_reference/03_boundary_review.md",
+      "simulation/results/oca_boundary_review/summary.json",
+      "simulation/experiments/oca_rtl_probe/compare.py"
+    ],
+    "scope": "Early-response controller and write watchdog. 27 scenario evaluations, 26 stimulus sequences. Not AOU_TOP, FDI, or the reset sequence."
+  },
+  "not_combined": {
+    "reason": "Harness Bender.yml vendors aou and aou-dv at an older AoU commit. The standalone bench says the harness runner has not been accepted.",
+    "harness_commit": "bcdd4ddd116910fac585d2174371cc0f18acc5fd",
+    "vendor_packages": [
+      {
+        "name": "aou",
+        "git": "https://github.com/tenstorrent/tt-oca-harness-aou.git",
+        "rev": "080724cadbed25fccf24a61ed893d40d7d6ab97c",
+        "includes": ["RTL", "csr", "DOC/MAS", "DOC/integration_guide"]
+      },
+      {
+        "name": "aou-dv",
+        "git": "https://github.com/tenstorrent/tt-oca-harness-aou.git",
+        "rev": "080724cadbed25fccf24a61ed893d40d7d6ab97c",
+        "includes": ["hw/ip/aou/dv"]
+      }
+    ],
+    "commits_ahead_of_vendor_pin": 22,
+    "delta_080724c_to_701208f": [
+      "701208f sdc update for cdc path and reset path (#144)",
+      "cf06ff1 verif: coverage closure round 2, and a random asymmetric RP mapping in every T1 test (#152)",
+      "81ca5c9 doc: early-table allocation and merged BRESP match the RTL (#153)",
+      "0d301ee doc: AOU_TPSRAM may be flip-flops or a compiled SRAM (#151)",
+      "7a0959f doc: FDI bring-up outputs in each state and their timing (#150)",
+      "8a28dca docs: READMEs for the 256 B FDI, FLEX as AXI USER and the latency measurement (#149)",
+      "cfc2f49 ci: bump Verible pin v0.0-4296-g0f262651 to v0.0-4298-g085eef05 (#141)",
+      "f177ebe ci: bump Verilator pin 5.052 to 5.054 (#140)",
+      "d57a0eb RX half-flit decode and granule stores, FLEX as AXI USER both directions, 256 B FDI (#147)",
+      "dde5134 verif: close AXI4 port and FDI stimulus coverage holes (#145)",
+      "37ea0a9 ASYMMETRIC RP MAPPING RELEASE (#124)",
+      "180e754 verif: coverage and verification plan clean-up, with bench fixes (#142)",
+      "1e0ad7e verif: UCIe-side checker on two-PHY builds; credits may cross the final DeactivateAck (#134)",
+      "88f78ae verif: perf windows under ideal stimulus, coverage stimulus and checker follow-ups (#133)",
+      "2130f62 rtl: keep a started TX flit contiguous when LP mode engages (#135)",
+      "e0ecd30 doc: remove AOU_CON0.AXI_SPLIT_TR_EN; the splitter is always active (#130)",
+      "ea6d367 verif: the Adapter answers LinkError, and out-of-protocol activation messages (#129)",
+      "bbbed6d verif: an Activation message may share its flit with the company AoU 4.4 will permit (#128)",
+      "7f775bf verif: new TX checks, link-failure stimulus, coverage holes closed, and make regress (#125)",
+      "6e0fd5c rtl: hold activation off after a LinkReset request until AOU_SW_RESET (#126)",
+      "4b29b41 rtl: remove CREDIT_MANAGE; deactivation follows AoU v0.8 (#122)",
+      "7e0a427 DFT scan mode holds the software reset inactive (#123)"
+    ]
+  },
+  "dv_fetch_pins": [
+    {
+      "name": "uvm-core",
+      "git": "https://github.com/accellera-official/uvm-core.git",
+      "commit": "78c06547a2a0a29b3dc9dcafae62b75b2ff61544",
+      "committed": "2024-09-03T14:37:45Z",
+      "subject": "Merge pull request #18 from jrefice/official_release_3_1",
+      "bench_label": "uvm-core 2020.3.1",
+      "script": "hw/ip/aou/dv/scripts/get_uvm_core.sh",
+      "required_for_smallest_test": true
+    },
+    {
+      "name": "ocah_lib",
+      "git": "https://github.com/tenstorrent/tt-oca-harness.git",
+      "commit": "1391eb24074976e694660372281e4d84c5483a7f",
+      "committed": "2026-10-15T16:13:47Z",
+      "subject": "dv/sep: Grade the CPU store-bus-error NMI and fuse-sense done across JTAG resets (#3122)",
+      "sparse_paths": [
+        "hw/common/dv/vip/ocah_lib/uvm",
+        "hw/common/dv/vip/ocah_checker/uvm"
+      ],
+      "behind_harness_head": 350,
+      "script": "hw/ip/aou/dv/scripts/get_ocah_lib.sh",
+      "required_for_smallest_test": true,
+      "note": "Ancestor of harness HEAD bcdd4ddd. CI uses this pin, not harness HEAD."
+    },
+    {
+      "name": "z3-solver",
+      "package_version": "4.15.3.0",
+      "z3_version": "4.15.3",
+      "script": "hw/ip/aou/dv/scripts/get_z3.sh",
+      "required_for_smallest_test": true,
+      "note": "Verilator randomize() needs the solver at run time."
+    },
+    {
+      "name": "pywellen",
+      "version": "0.25.6",
+      "script": "hw/ip/aou/dv/scripts/get_pywellen.sh",
+      "required_for_smallest_test": false,
+      "note": "Wave tools. The script describes it as BSD-3."
+    },
+    {
+      "name": "peakrdl",
+      "source": "requirements.txt",
+      "versions": {
+        "peakrdl": "1.5.0",
+        "peakrdl-cheader": "1.1.0",
+        "peakrdl-cli": "1.5.0",
+        "peakrdl-html": "2.12.2",
+        "peakrdl-ipxact": "3.5.0",
+        "peakrdl-regblock": "1.3.1",
+        "peakrdl-systemrdl": "1.0.1",
+        "peakrdl-uvm": "2.4.0",
+        "peakrdl_markdown": "1.0.3",
+        "peakrdl_python_simple": "0.2.14"
+      },
+      "also": ["lxml", "PyYAML"],
+      "script": "hw/ip/aou/dv/scripts/get_peakrdl.sh",
+      "required_for_smallest_test": true,
+      "note": "setup installs the peakrdl, peakrdl-cli, and peakrdl-uvm lines. The committed RAL is already in the tree; setup still installs PeakRDL."
+    }
+  ],
+  "tools": {
+    "ci_pins": {
+      "verilator": "5.054",
+      "verible": "v0.0-4298-g085eef05",
+      "source": ".github/tool-versions.env",
+      "python_in_uvm_smoke": "3.12",
+      "runner": "ubuntu-24.04"
+    },
+    "stated_minimums": {
+      "python": "3.9",
+      "verilator": "5.052 with --timing",
+      "other": ["GNU Make", "Git", "C++ compiler"]
+    },
+    "simulators": {
+      "flow_of_record": "standalone hw/ip/aou/dv/Makefile",
+      "development": "VCS when vcs is on PATH",
+      "open_and_ci": "Verilator",
+      "untested_paths": ["Xcelium", "Questa"],
+      "commercial_vip": false
+    },
+    "optional": [
+      {
+        "name": "Arm AXI4 protocol checker BP063",
+        "required": false,
+        "license": "Arm download license. Not redistributed. Absent unless the user supplies a tarball."
+      },
+      {
+        "name": "LSF bsub",
+        "required": false,
+        "note": "Without bsub, or with LSF=0, build and run stay on the current host."
+      },
+      {
+        "name": "nonfree/ companion of tt-oca-harness",
+        "required": false,
+        "note": "Not part of the open harness. The standalone AoU bench does not use it."
+      }
+    ],
+    "host_observation": {
+      "used_to_run": false,
+      "verilator": "5.054 2026-11-01",
+      "python": "3.14.7",
+      "vcs": "absent",
+      "bsub": "absent",
+      "verible": "absent",
+      "python_note": "3.14 meets the stated 3.9 minimum and is not the CI 3.12 interpreter."
+    }
+  },
+  "smallest_test": {
+    "name": "aou_sanity_test",
+    "seed": 1,
+    "tb": "t1",
+    "config": "1x512-sp64",
+    "top": "AOU_TOP",
+    "command": "make setup && make test SIM=verilator LSF=0",
+    "working_directory": "hw/ip/aou/dv",
+    "checkout": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+    "sequence": ["link_up", "activate random side and order", "100 transactions each direction", "drain"],
+    "includes_reset_recovery": false,
+    "reset_scenarios_not_this_test": [
+      "aou_reset_test",
+      "aou_link_event_test.event-link_reset",
+      "aou_link_event_test.event-linkerror"
+    ],
+    "bring_up_group_smoke": [
+      "aou_sanity_test",
+      "aou_t1_slice_test",
+      "aou_t1_deact_test",
+      "aou_fdi_t1_bringup_test"
+    ]
+  },
+  "bounded_profile": {
+    "id": "oca_aou_t1_1x512_sp64",
+    "experimental_parameters": [],
+    "config": "1x512-sp64",
+    "defines": [
+      "AOU_RP_COUNT=1",
+      "AOU_RP_DATA_W=512",
+      "AOU_RP0_DATA_W=512",
+      "AOU_RP1_DATA_W=512",
+      "AOU_RP2_DATA_W=512",
+      "AOU_RP3_DATA_W=512",
+      "AOU_FDI_CONFIG=1"
+    ],
+    "fdi": "FDI_CFG_SP_64B",
+    "phys": 1,
+    "rp_count": 1,
+    "axi_data_bits": 512,
+    "axi_addr_bits": 64,
+    "axi_id_bits": 10,
+    "bursts": "INCR on S ports",
+    "outstanding": {"s_read": 32, "s_write": 32, "m_read": 32, "m_write": 32},
+    "rx_fifo": {"aw_ar_b": 44, "w_r_granules": 600, "register_slices": 1},
+    "tx_nxt_packing_en": 0,
+    "early_bresp_en": 0,
+    "wdt_en": 0,
+    "wdt_threshold_reset": "0xC3500",
+    "clocks": {"I_CLK": "1.000 ns", "I_PCLK": "10.000 ns"},
+    "reset_domains": ["I_RESETN", "I_PRESETN", "AOU_SW_RESET"],
+    "rtl_fdi_parameter_default_not_used": "FDI_CFG_SP_32B",
+    "seed_dependent_stimulus_not_a_parameter": "randomize_knobs() on aou_sanity_test"
+  },
+  "missing_sources": [
+    {
+      "source": "AoU specification v0.7 and v0.8",
+      "blocks": "AoU conformance of bench rules or of a future passing run."
+    },
+    {
+      "source": "UCIe r1.1 chapter 8 and Table 8-2",
+      "blocks": "Treating the FDI model, the README UCIe 3.0 wording, and the local UCIe 2.0/3.0 transport as one contract."
+    },
+    {
+      "source": "An execution of aou_sanity_test and of the reset and link-event scenarios",
+      "blocks": "Any pass, fail, coverage, or timing claim for the integrated bridge."
+    },
+    {
+      "source": "Decision D18 open item on link-down the IP did not request",
+      "blocks": "A closed recovery contract for that case, including a flit already in the TX path."
+    },
+    {
+      "source": "Resolved reading of integration guide 3.1.1 versus the scoreboard SLVERR comment",
+      "blocks": "Whether AOU_TOP drives an error response on AOU_SW_RESET."
+    }
+  ]
+}

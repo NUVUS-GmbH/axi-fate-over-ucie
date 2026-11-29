@@ -1,0 +1,27 @@
+# Historical control. Undifferentiated 8-byte header, Format 6 capacity used.
+# model_assumption.bridge_header_bytes=8. Not a project fact.
+
+format:
+  profile: opaque_format6_use
+  executable: true
+  number: 6
+  optional_bytes: use
+  bridge_encoding: opaque_header
+  bridge_header_bytes: 8
+  delivery: full
+  mapping: separate
+  kind: mm_write
+  fdi_width_bits: 512
+  link_width: 16
+  speed_gts: 32
+  buffer_mode: flit_slots
+  buffer_flits: 8
+  outstanding: 1
+  single_inflight: false
+  fault: none
+  data_bytes: 16
+
+provenance:
+  role: historical-control
+  bridge_header_bytes: model-assumption
+  optional_bytes_use: model-assumption

@@ -1,0 +1,41 @@
+# V0.5 Phase 2 project profile. Version: v05-phase2.
+# AXI4 memory-mapped endpoints. UCIe Streaming Format 6.
+# Optional bytes are transmitted as zero and ignored at reception.
+# This file does not replace study_format6_use_capacity or Format 5.
+
+format:
+  profile: v05_format6_zero_optional
+  executable: true
+  number: 6
+  optional_bytes: zero
+  bridge_encoding: v05_axi4_mm_record_p2
+  # Historical opaque header is not used by this encoding.
+  bridge_header_bytes: 0
+  delivery: full
+  mapping: separate
+  kind: mm_write
+  # Experimental FDI width. No clock is defined, so FDI transfers have no duration.
+  fdi_width_bits: 512
+  link_width: 16
+  speed_gts: 32
+  buffer_mode: flit_slots
+  buffer_flits: 8
+  outstanding: 1
+  single_inflight: false
+  fault: none
+  data_bytes: 16
+
+# Parameter origins. The simulator ignores this map.
+provenance:
+  endpoints: project-defined
+  format_number: specification-derived
+  optional_bytes_zero: project-defined
+  fdi_width_bits: experimental-assumption
+  fdi_clock: unresolved
+  bridge_encoding: project-defined
+  opaque_header: not-used
+  delivery_full: project-defined
+  credit_model: model-assumption
+  early_credit_return: unresolved
+  retimer_present: experimental-assumption
+  half_flit_cancel: unresolved

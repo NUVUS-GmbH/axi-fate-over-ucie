@@ -1,0 +1,3 @@
+/* Extend the theme's need types using its light/dark brand tokens. */
+table.need.needs_type_evidence { --nv-need-accent: var(--success); }
+table.need.needs_type_claim { --nv-need-accent: var(--warning); }

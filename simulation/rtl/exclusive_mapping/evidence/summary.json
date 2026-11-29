@@ -1,0 +1,87 @@
+{
+  "tool": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "source_sha256": {
+    "exclusive_id_mapper.sv": "74b542f09dd20b69cc26205904d76fa7f09e6cc63c7456bb305c7e2ef06190fa",
+    "exclusive_target_model.sv": "d3717208490bd617b4df1218d2dd3c7ad2b032b5bbbf1e6fd7cda57a80ebdd31",
+    "tb_exclusive_mapping.sv": "9946878a7e968e07589605d2b0eb15df023939b5c552bd4a9c90968a3c4c8285"
+  },
+  "scope": "Abstract transaction interface, not AXI/UCIe or commercial-IP conformance",
+  "runs": [
+    {
+      "entries": 4,
+      "retain": 0,
+      "cases": [
+        "clean_pair",
+        "changed_mapping",
+        "reservation_replaced",
+        "false_success",
+        "interference",
+        "unsupported_target",
+        "multiple_outstanding",
+        "same_edge_retirement",
+        "counter_saturation",
+        "target_backpressure",
+        "stalled_offer_survives_retirement",
+        "abandoned_sequences"
+      ],
+      "status": "PASS"
+    },
+    {
+      "entries": 4,
+      "retain": 1,
+      "cases": [
+        "clean_pair",
+        "changed_mapping",
+        "reservation_replaced",
+        "false_success",
+        "interference",
+        "unsupported_target",
+        "multiple_outstanding",
+        "same_edge_retirement",
+        "counter_saturation",
+        "target_backpressure",
+        "stalled_offer_survives_retirement",
+        "abandoned_sequences"
+      ],
+      "status": "PASS"
+    },
+    {
+      "entries": 256,
+      "retain": 0,
+      "cases": [
+        "clean_pair",
+        "changed_mapping",
+        "reservation_replaced",
+        "false_success",
+        "interference",
+        "unsupported_target",
+        "multiple_outstanding",
+        "same_edge_retirement",
+        "counter_saturation",
+        "target_backpressure",
+        "stalled_offer_survives_retirement",
+        "abandoned_sequences"
+      ],
+      "status": "PASS"
+    },
+    {
+      "entries": 256,
+      "retain": 1,
+      "cases": [
+        "clean_pair",
+        "changed_mapping",
+        "reservation_replaced",
+        "false_success",
+        "interference",
+        "unsupported_target",
+        "multiple_outstanding",
+        "same_edge_retirement",
+        "counter_saturation",
+        "target_backpressure",
+        "stalled_offer_survives_retirement",
+        "abandoned_sequences"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

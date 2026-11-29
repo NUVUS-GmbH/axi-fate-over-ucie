@@ -1,0 +1,30 @@
+# Exploratory control. Format 6 with Optional Bytes accepted as payload.
+# Same project bridge encoding as v05_format6_zero_optional so the comparison
+# is the optional-byte policy. Not a project fallback and not the historical
+# 8-byte opaque header.
+
+format:
+  profile: study_format6_use_capacity
+  executable: true
+  number: 6
+  optional_bytes: use
+  bridge_encoding: v05_axi4_mm_record_p2
+  bridge_header_bytes: 0
+  delivery: full
+  mapping: separate
+  kind: mm_write
+  fdi_width_bits: 512
+  link_width: 16
+  speed_gts: 32
+  buffer_mode: flit_slots
+  buffer_flits: 8
+  outstanding: 1
+  single_inflight: false
+  fault: none
+  data_bytes: 16
+
+provenance:
+  role: exploratory-control
+  optional_bytes_use: model-assumption
+  bridge_encoding: project-defined
+  historical_opaque_header: separate-series

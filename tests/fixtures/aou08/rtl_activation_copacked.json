@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/tenstorrent/tt-oca-harness-aou",
+  "commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "scenario": "rw",
+  "capture_line": 3,
+  "sha256": "8a9a9325389ede4fb492c550a89e3e611da0b6d9bf501291ce6ac2b3c3fceda6",
+  "expected_rejection": "activation is not isolated at G0",
+  "normative_source": "AoU 0.8 section 4.4, physical PDF page 14",
+  "msgstart": "0x1001",
+  "messages": {
+    "G0": "ActivateAck",
+    "G12": "CrdtGrant"
+  }
+}

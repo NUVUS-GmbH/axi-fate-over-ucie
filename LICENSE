@@ -1,0 +1,81 @@
+NONCOMMERCIAL USE — NO REDISTRIBUTION LICENSE
+Version 1.0
+
+Copyright (c) 2026 nuvus GmbH.
+All rights reserved except as expressly granted below.
+
+1. Scope
+
+This license applies to the original software, documentation, models, reports,
+and other materials in this repository (the "Materials") to the extent that
+nuvus GmbH (the "Licensor") is entitled to license them under these terms.
+"You" means the individual or entity exercising the permissions below.
+
+2. Limited permission
+
+Subject to these terms, You may download, make private copies of, inspect,
+execute, and privately modify the Materials solely for noncommercial study,
+education, research, or personal experimentation. Preserve this license and
+all copyright and attribution notices in permitted copies and modifications.
+No other permission is granted by this license.
+
+3. No commercial use
+
+You may not use the Materials or modifications of them for commercial purposes,
+including paid work, consulting, commercial product or service development,
+commercial evaluation, business operations, or activities intended to produce
+revenue or commercial advantage, whether directly or indirectly. Providing
+access without charge does not make an otherwise commercial use permissible.
+Commercial use requires separate prior written permission from nuvus GmbH.
+
+4. No redistribution
+
+You may not distribute, publish, sell, rent, lend, sublicense, transfer, or
+otherwise provide the Materials or modifications of them to any third party,
+whether in source, binary, document, or other form, and whether or not a fee
+is charged. This includes public forks, mirrors, repackaged copies, inclusion
+in another distributed work, and providing third parties hosted access to the
+Materials or their functionality. Redistribution requires separate prior
+written permission from nuvus GmbH. You may share a
+link to nuvus GmbH's original repository without copying Materials.
+
+5. Third-party materials and other rights
+
+Third-party specifications, fonts, libraries, and other third-party materials
+remain subject to their own licenses and notices. This license neither
+relicenses them nor expands or restricts permissions granted by their owners.
+No trademark rights are granted. Rights that cannot lawfully be restricted,
+and rights independently granted under other applicable agreements, are
+unaffected by this license.
+
+6. No warranty or support
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE MATERIALS ARE SUPPLIED
+AS IS AND AS AVAILABLE, WITH ALL FAULTS AND WITHOUT ANY WARRANTY OR GUARANTEE,
+WHETHER EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE. THE LICENSOR AND
+CONTRIBUTORS DISCLAIM ALL WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, COMPLETENESS,
+RELIABILITY, SAFETY, AND CONFORMANCE TO ANY STANDARD OR SPECIFICATION.
+SIMULATION RESULTS DO NOT GUARANTEE THE BEHAVIOR OF ANY HARDWARE OR SYSTEM.
+YOU ASSUME ALL RISK ARISING FROM USE OF OR RELIANCE ON THE MATERIALS.
+NO MAINTENANCE, UPDATES, CORRECTIONS, OR SUPPORT ARE PROMISED.
+
+7. Limitation of liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR AND
+CONTRIBUTORS SHALL HAVE NO LIABILITY FOR ANY LOSS, DAMAGE, CLAIM, OR EXPENSE
+ARISING FROM THE MATERIALS, THEIR USE, INABILITY TO USE THEM, OR RELIANCE ON
+THEM. THIS EXCLUSION APPLIES TO DIRECT AND INDIRECT DAMAGES, LOST PROFITS,
+LOST DATA, BUSINESS INTERRUPTION, AND INCIDENTAL, SPECIAL, CONSEQUENTIAL,
+OR PUNITIVE DAMAGES, UNDER CONTRACT, TORT, OR ANY OTHER THEORY, EVEN IF THE
+POSSIBILITY OF SUCH HARM WAS KNOWN. NOTHING HERE EXCLUDES OR LIMITS LIABILITY
+THAT APPLICABLE LAW DOES NOT PERMIT TO BE EXCLUDED OR LIMITED.
+
+8. Termination
+
+The permissions granted by this license terminate automatically if You breach
+its terms. Upon termination, cease using the Materials and delete copies and
+modifications in Your possession or control, except copies required by law.
+The restrictions, warranty disclaimer, and liability limitations survive
+termination. Permissions beyond this license must be obtained in writing
+from nuvus GmbH.

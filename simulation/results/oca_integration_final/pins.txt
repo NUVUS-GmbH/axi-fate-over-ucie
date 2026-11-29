@@ -1,0 +1,38 @@
+Phase 6 evidence audit. Pins and tool versions recorded on 2026-11-08.
+
+AoU checkout
+  path:     /tmp/tt-oca-harness-aou
+  commit:   701208f6d66b265f5bfae185c542e22a4d449ed7
+  date:     2026-11-06 09:25:16 -0700
+  subject:  sdc update for cdc path and reset path (#144)
+  status:   clean (0 porcelain lines)
+  distance: 080724cadbed25fccf24a61ed893d40d7d6ab97c is 22 commits behind this pin and was not used
+
+Dependencies at that checkout
+  uvm-core:  78c06547a2a0a29b3dc9dcafae62b75b2ff61544
+  ocah_lib:  1391eb24074976e694660372281e4d84c5483a7f
+  z3:        4.15.3
+  PeakRDL:   recorded as 1.5.0 in docs/study/oca_integration/01_dependency_manifest.json; not re-invoked in phase 6
+
+Tools
+  Verilator: 5.054 2026-11-01
+  GNU Make:  4.4.1
+  host Python: 3.14.7
+  CI Python recorded for uvm-smoke: 3.12
+  The phase 6 sanity rerun and the pair binaries did not invoke Python.
+
+Local repository
+  HEAD: cefb3ba5749d198a7f7b2586fba2261a8e8f834d
+  porcelain lines: 116, plus untracked study trees
+  untracked: docs/study/oca_integration/, simulation/oca_integration/, simulation/results/oca_integration_final/
+  The AoU pin above is a separate tree. Local working-tree changes outside that pin are not AoU evidence.
+  Phase 6 did not commit, push, or file issues.
+
+Binaries
+  T1 sanity: existing build under hw/ip/aou/dv/build/verilator-t1-1x512-sp64/Vtb_top
+             rerun RID=phase6, log copied to reproduce/aou_sanity_test.phase6.seed1.sim.log
+  Pair reproduction: simulation/results/oca_integration_phase5/obj/Vtb_aou_pair
+             built before the phase 6 monitor overlays
+  Checker probes: simulation/results/oca_integration_final/obj/Vtb_aou_pair
+             built from the current pair testbench plus AoU 701208f
+             Verilator elaborated in the workspace; the archive step needed a link outside the sandbox (xargs sysconf failed inside it)

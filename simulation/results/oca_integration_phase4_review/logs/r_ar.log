@@ -1,0 +1,45 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+PAIR activation cycles 191 221 early 0
+PRECONDITION OK AR accepted, R not offered, target queue holds the read
+REV_AR ar=1/1 rq=1/1 rvalid=00
+WIRE discard src 0 beats 1 at cycle 359 cmd 1 head=00000000
+WIRE discard src 1 beats 1 at cycle 359 cmd 1 head=000000c0
+WIRE side 1 LinkReset at cycle 359
+WIRE side 0 LinkReset at cycle 359
+RST_DOWN seq=linkreset fsm=9/9 bvalid=00 occ=0/0 discard=1/1 int_down=11 lp_valid=11 pl_trdy=00 cyc=367
+RST_INIT die=0 before_sw=00001108
+REV_FDI die=0 pre lpv=1 irdy=1 trdy=0 plv=0 st=9 acc=0 edge lpv=0 irdy=1 trdy=0 plv=0 st=9 acc=0 post lpv=0 irdy=1 trdy=0 plv=0 st=9 acc=0 edge_cyc=441 post_cyc=442
+RST_INIT die=1 before_sw=00001108
+REV_FDI die=1 pre lpv=1 irdy=1 trdy=0 plv=0 st=9 acc=0 edge lpv=0 irdy=1 trdy=0 plv=0 st=9 acc=0 post lpv=0 irdy=1 trdy=0 plv=0 st=9 acc=0 edge_cyc=551 post_cyc=552
+RST_PULSE sw=11 cyc=551/441 bvalid=00 bready=11 bresp=0/0 bid=0/0 rvalid=00 rready=11 rresp=0/0 b_hs=0/0 r_hs=0/0 b_offer=0/0
+REV_EDGE cyc=551/441 pulse=551/441 delta=0/0
+RST_ABANDON cyc=441 after_pulse=0 mgr_b=0/0 mgr_r=1/1 mem_b=0/0 mem_r=1/1
+REV_GAP aw=0/0 w=0/0 ar=0/0 b_hs=0/0 r_hs=0/0 b_off=0/0 r_off=0/0
+WIRE side 1 ToReset at cycle 585
+WIRE side 0 ToReset at cycle 585
+RST_PLRESET fsm=0/0 occ=0/0 discard=1/1 cyc=587
+RST_CFG die=0 con0=00004000
+RST_CFG die=1 con0=00004000
+WIRE side 1 restart at cycle 802
+WIRE side 0 restart at cycle 802
+WIRE side 1 Active at cycle 829
+WIRE side 0 Active at cycle 829
+RST_RESTART link=11 fsm=1/1 cyc=831 wait=0
+RST_ACT en=11 dis=00 cyc=1031/1001
+RST_POST b_delta=1/1 r_delta=1/1 old_b=0/0 new_b=1/1 late=0/0 n_err_delta=0 m_aw=2/2 m_bvalid=00 tgt_bq=0/0 tgt_wlast=2/2
+REV_FATE die=0 B last=none action=absent delivered=0 mgr_b=0 mem_b=0 R last=target_queue action=flushed seq_r_hs=0 mgr_r=1 mem_r=1 r_before=0 rlast_before=0
+REV_FATE die=1 B last=none action=absent delivered=0 mgr_b=0 mem_b=0 R last=target_queue action=flushed seq_r_hs=0 mgr_r=1 mem_r=1 r_before=0 rlast_before=0
+REV_SLVERR b=0/0 r=0/0
+REV_PULSE_R valid=00 ready=11 rid=0/0 rresp=0/0 rlast=00 hs=0/0
+REV_SUM scn=r_ar timing=same_edge contract=same_event pre=ok progress=held probe=na slverr_b=0/0 slverr_r=0/0
+RST_EFFECT bytes_pre=0/0 bytes_post=128/128 peek0=4a peek1=da effect_cyc=1110/1107
+RST_RESP d0_b=2,0,0,0 d1_b=2,0,0,0 d0_r=1,0,0,0 d1_r=1,0,0,0
+RST_SUM scn=r_ar class=A contract=same_event seq=linkreset pre=ok progress=held verdict=RECORDED chk=0/0 b_before=0/0 b_offer_before=0/0 pulse_hs=0/0 seq_hs=0/0 old_b=0/0 new_b=1/1 late=0/0 discard_w=1/1 mgr_b=0/0 mem_b=0/0
+RST_DONE
+- ./simulation/oca_integration/phase3/tb/pair_phase4_seq.svh:366: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1us; walltime 0.054 s; speed 23.057 us/s
+- Verilator: cpu 0.053 s on 1 threads; allocated 8 MB

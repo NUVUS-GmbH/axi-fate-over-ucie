@@ -1,0 +1,8 @@
+scn,timing,contract,pre,progress,probe,slverr_b,slverr_r,verdict,chk
+r_edge,same_edge,same_event,ok,held,na,0/0,0/0,RECORDED,0/0
+r_delay,delayed,delayed,ok,held,na,0/0,0/0,RECORDED,0/0
+r_ar,same_edge,same_event,ok,held,na,0/0,0/0,RECORDED,0/0
+r_rheld,same_edge,same_event,ok,held,na,0/0,0/0,RECORDED,0/0
+r_rpart,same_edge,same_event,ok,held,na,0/0,0/0,RECORDED,0/0
+r_keep,same_edge,violates,ok,fail,still_blocked,0/0,0/0,PROGRESS_FAIL,0/0
+r_uni,same_edge,violates,ok,fail,still_blocked,0/0,0/0,PROGRESS_FAIL,0/10051

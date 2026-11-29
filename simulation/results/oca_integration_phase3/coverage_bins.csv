@@ -1,0 +1,16 @@
+bin,scenario,verdict,note
+direction,rw,PASS,both dies issue reads and writes
+single_beat,rw,PASS,"AWLEN 0, SIZE 6"
+multi_beat,multi,PASS,"AWLEN 3, four data beats, RLAST checked"
+same_id,ids,PASS,two id 7 writes then reads at different addresses
+multi_id,ids,PASS,id 1 and id 3 issued with BREADY low; die 1 uses id 2
+bready_backpressure,bp_b,PASS,"BVALID, BID, and BRESP held 40 cycles"
+rready_backpressure,bp_r,PASS,"RVALID, RID, RDATA, RLAST, and RRESP held 40 cycles"
+pl_trdy_backpressure,bp_trdy,PASS,pl_trdy held low 40 cycles; blocked-cycle count is in the log
+wready_backpressure,bp_w,PASS,target WREADY low for 40 cycles after the first WVALID
+buffer_pressure,buf,PASS,"8 writes per direction with BREADY low; high-water is observed, not a full 32-deep claim"
+early_disabled,early0,PASS,local B after the peer target WLAST
+early_enabled,early1,PASS,"early_bresp_en and always_en set, wdt_en left 0; slot 0 ties local B to remote WLAST"
+gapless_r,gap,PASS,"four R beats, one rise, three gapless offers, payload stable"
+fdi_checker,rw,PASS,AOU_FDI_CHECKER enabled; not AoU or UCIe conformance
+reset_during_response,none,not_run,not in this list; Phase 4 a_b_held held BVALID and recorded the pulse

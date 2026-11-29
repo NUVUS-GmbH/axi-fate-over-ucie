@@ -1,0 +1,24 @@
+recorded: 2026-11-08
+host: darwin, Apple clang 17.0.0 (clang-1700.0.13.5)
+
+aou: 701208f6d66b265f5bfae185c542e22a4d449ed7
+aou_subject: sdc update for cdc path and reset path (#144)
+checkout: /tmp/tt-oca-harness-aou
+
+uvm-core: 78c06547a2a0a29b3dc9dcafae62b75b2ff61544
+ocah_lib: 1391eb24074976e694660372281e4d84c5483a7f
+z3: 4.15.3
+peakrdl: 1.5.0
+pywellen: 0.25.6
+
+verilator: 5.054 2026-11-01 rev vUNKNOWN-built20261101
+gmake: GNU Make 4.4.1
+python: Python 3.12.12 (/opt/homebrew/bin/python3.12)
+
+vcs: absent
+bsub: absent
+axi4pc: absent; get_axi4pc.sh leaves the bench AXI checks in place
+harness_vendored_aou_080724cadbed25fccf24a61ed893d40d7d6ab97c: not checked out and not combined with this tree
+
+Stock GNU Make 3.81 cannot expand this Makefile's $(file) function.
+make setup completed under Make 3.81. Build and run used gmake 4.4.1.

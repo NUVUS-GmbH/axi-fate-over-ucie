@@ -1,0 +1,17 @@
+recorded: 2026-11-08
+host: darwin
+
+aou: 701208f6d66b265f5bfae185c542e22a4d449ed7
+checkout: /tmp/tt-oca-harness-aou
+forbidden_snapshot_not_used: 080724cadbed25fccf24a61ed893d40d7d6ab97c
+
+verilator: 5.054 2026-11-01 rev vUNKNOWN-built20261101
+python: Python 3.12.12
+
+profile: oca_aou_pair_1x512_sp64
+transport: oca_fdi_wire_v1
+target: oca_pair_mem_v1
+
+The AoU checkout was not modified. VCS and AXI4PC were not used.
+The Verilator object tree is simulation/results/oca_integration_phase3/obj/
+and is rebuilt by simulation/experiments/oca_phase3_pair.py.

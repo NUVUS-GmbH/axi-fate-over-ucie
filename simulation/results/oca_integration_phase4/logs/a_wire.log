@@ -1,0 +1,35 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+PAIR activation cycles 191 221 early 0
+PRECONDITION OK beat retained in the wire, target has not accepted AW
+WIRE discard src 0 beats 8 at cycle 288 cmd 1 head=00000000
+WIRE discard src 1 beats 8 at cycle 288 cmd 1 head=00000000
+WIRE side 1 LinkReset at cycle 288
+WIRE side 0 LinkReset at cycle 288
+RST_DOWN seq=linkreset fsm=9/9 bvalid=00 occ=0/0 discard=8/8 int_down=11 lp_valid=11 pl_trdy=00 cyc=296
+RST_INIT die=0 before_sw=00001508
+RST_INIT die=1 before_sw=00001508
+RST_PULSE sw=11 cyc=481/371 bvalid=00 bready=11 bresp=0/0 bid=0/0 rvalid=00 rready=11 rresp=0/0 b_hs=0/0 r_hs=0/0 b_offer=0/0
+RST_ABANDON cyc=515 after_pulse=144 mgr_b=1/1 mgr_r=0/0 mem_b=0/0 mem_r=0/0
+WIRE side 1 ToReset at cycle 517
+WIRE side 0 ToReset at cycle 517
+RST_PLRESET fsm=0/0 occ=0/0 discard=8/8 cyc=519
+RST_CFG die=0 con0=00004000
+RST_CFG die=1 con0=00004000
+WIRE side 1 restart at cycle 732
+WIRE side 0 restart at cycle 732
+WIRE side 1 Active at cycle 759
+WIRE side 0 Active at cycle 759
+RST_RESTART link=11 fsm=1/1 cyc=761 wait=0
+RST_ACT en=11 dis=00 cyc=961/931
+RST_POST b_delta=1/1 r_delta=1/1 old_b=0/0 new_b=1/1 late=0/0 n_err_delta=0 m_aw=1/1 m_bvalid=00 tgt_bq=0/0 tgt_wlast=1/1
+RST_EFFECT bytes_pre=0/0 bytes_post=64/64 peek0=00 peek1=00 effect_cyc=1040/1037
+RST_RESP d0_b=1,0,0,0 d1_b=1,0,0,0 d0_r=1,0,0,0 d1_r=1,0,0,0
+RST_SUM scn=a_wire class=A contract=compliant seq=linkreset pre=ok progress=held verdict=RECORDED chk=0/0 b_before=0/0 b_offer_before=0/0 pulse_hs=0/0 seq_hs=0/0 old_b=0/0 new_b=1/1 late=0/0 discard_w=8/8 mgr_b=1/1 mem_b=0/0
+RST_DONE
+- ./simulation/oca_integration/phase3/tb/pair_phase4_seq.svh:354: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 1us; walltime 0.054 s; speed 21.887 us/s
+- Verilator: cpu 0.053 s on 1 threads; allocated 7 MB

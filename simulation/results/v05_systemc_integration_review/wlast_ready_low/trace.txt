@@ -1,0 +1,35 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 MEMORY_WRITE
+2001.000 ns  AW_VALID
+2002.000 ns  AW_HS
+2002.000 ns  v05 address handshake T1
+2002.000 ns  W_VALID_0
+2002.000 ns  W_LAST_OFFERED
+2002.000 ns  W_READY_LOW
+2002.000 ns  STALL_UnresolvedMasterData
+2002.000 ns  master progress assumption violated; internal_deadlock=false terminal=UnresolvedMasterData
+2002.000 ns  no AXI completion, observer A UNKNOWN, observer D NOT_COMPLETED
+2020.000 ns  Guest A creates T2 MEMORY_WRITE
+2021.000 ns  AW_VALID
+2022.000 ns  AW_HS
+2022.000 ns  v05 address handshake T2
+2022.000 ns  W_VALID_0
+2022.000 ns  W_LAST_OFFERED
+2023.000 ns  W_HS_0
+2023.000 ns  W_LAST
+2025.000 ns  AoU packet ready
+2025.000 ns  format transport TX begins v05_logical=1 v05_attempt=1 attempt_generation=2 bridge_generation=2 axi_id=92 sysc_id=2
+2032.000 ns  remote endpoint receives the request
+2038.000 ns  target accepts T2
+2042.000 ns  v05_logical=1 v05_attempt=1 attempt_generation=2 axi_id=92 sysc_id=2
+2042.000 ns  ARCHITECTURAL COMMIT
+2042.000 ns  memory write
+2044.000 ns  response created
+2046.000 ns  response queued
+2046.000 ns  format response TX begins v05_logical=1 v05_attempt=1 attempt_generation=2 bridge_generation=2 axi_id=92 sysc_id=2
+2053.000 ns  response received by the initiating AoU
+2053.000 ns  B_VALID
+2054.000 ns  B_HS
+2054.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 1

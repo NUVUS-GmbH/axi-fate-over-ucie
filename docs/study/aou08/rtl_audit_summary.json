@@ -1,0 +1,148 @@
+{
+  "pin": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "results": [
+    {
+      "case": "rw",
+      "rtl": {
+        "scn": "rw",
+        "cyc": "451",
+        "err": "0",
+        "early": "0",
+        "max_ost": "8",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "multi",
+      "rtl": {
+        "scn": "multi",
+        "cyc": "423",
+        "err": "0",
+        "early": "0",
+        "max_ost": "4",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "ids",
+      "rtl": {
+        "scn": "ids",
+        "cyc": "524",
+        "err": "0",
+        "early": "0",
+        "max_ost": "10",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "bp_b",
+      "rtl": {
+        "scn": "bp_b",
+        "cyc": "551",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "bp_r",
+      "rtl": {
+        "scn": "bp_r",
+        "cyc": "551",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "bp_trdy",
+      "rtl": {
+        "scn": "bp_trdy",
+        "cyc": "488",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "bp_w",
+      "rtl": {
+        "scn": "bp_w",
+        "cyc": "495",
+        "err": "0",
+        "early": "0",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "buf",
+      "rtl": {
+        "scn": "buf",
+        "cyc": "937",
+        "err": "0",
+        "early": "0",
+        "max_ost": "16",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "early0",
+      "rtl": {
+        "scn": "early0",
+        "cyc": "411",
+        "err": "0",
+        "early": "0",
+        "max_ost": "4",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "early1",
+      "rtl": {
+        "scn": "early1",
+        "cyc": "551",
+        "err": "0",
+        "early": "1",
+        "max_ost": "2",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    },
+    {
+      "case": "gap",
+      "rtl": {
+        "scn": "gap",
+        "cyc": "420",
+        "err": "0",
+        "early": "0",
+        "max_ost": "4",
+        "verdict": "PASS"
+      },
+      "decode_exit": 1,
+      "decode": "activation is not isolated at G0\n"
+    }
+  ]
+}

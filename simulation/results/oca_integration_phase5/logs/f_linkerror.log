@@ -1,0 +1,49 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+F5_FAIR ready returns, the link is Active, a compliant reset abandons both agents on the software-reset edge, and the wait bound is 20000 core cycles. A ready that stays low is a stall, not a progress proof.
+F5_ABSENT crc=1 replay=1 flit_cancel=1 stallreq=1
+F5_CFG die=0 reg28=00004000
+F5_CFG die=1 reg28=00004000
+PRECONDITION OK beat held in the pipe before the target accepts AW
+WIRE side 1 LinkError at cycle 508
+WIRE side 0 LinkError at cycle 508
+RST_DOWN seq=linkerror fsm=a/a bvalid=00 occ=9/9 discard=0/0 int_down=11 lp_valid=11 pl_trdy=00 cyc=516
+RST_INIT die=0 before_sw=00001508
+REV_FDI die=0 pre lpv=1 irdy=1 trdy=0 plv=0 st=a acc=0 edge lpv=0 irdy=1 trdy=0 plv=0 st=a acc=0 post lpv=0 irdy=1 trdy=0 plv=0 st=a acc=0 edge_cyc=591 post_cyc=592
+RST_INIT die=1 before_sw=00001508
+REV_FDI die=1 pre lpv=1 irdy=1 trdy=0 plv=0 st=a acc=0 edge lpv=0 irdy=1 trdy=0 plv=0 st=a acc=0 post lpv=0 irdy=1 trdy=0 plv=0 st=a acc=0 edge_cyc=701 post_cyc=702
+RST_PULSE sw=11 cyc=701/591 bvalid=00 bready=11 bresp=0/0 bid=0/0 rvalid=00 rready=11 rresp=0/0 b_hs=0/0 r_hs=0/0 b_offer=0/0
+RST_HOLD fsm_after_sw=a/a occ=9/9 discard=0/0
+REV_EDGE cyc=701/591 pulse=701/591 delta=0/0
+RST_ABANDON cyc=591 after_pulse=0 mgr_b=1/1 mgr_r=0/0 mem_b=0/0 mem_r=0/0
+REV_GAP aw=0/0 w=0/0 ar=0/0 b_hs=0/0 r_hs=0/0 b_off=0/0 r_off=0/0
+WIRE discard src 0 beats 9 at cycle 735 cmd 4 head=00000000
+WIRE discard src 1 beats 9 at cycle 735 cmd 4 head=00000000
+WIRE side 1 ToReset at cycle 735
+WIRE side 0 ToReset at cycle 735
+RST_PLRESET fsm=0/0 occ=0/0 discard=9/9 cyc=737
+F5_CFG die=0 reg28=00004000
+RST_CFG die=0 con0=00004000
+F5_CFG die=1 reg28=00004000
+RST_CFG die=1 con0=00004000
+WIRE side 1 restart at cycle 1192
+WIRE side 0 restart at cycle 1192
+WIRE side 1 Active at cycle 1219
+WIRE side 0 Active at cycle 1219
+RST_RESTART link=11 fsm=1/1 cyc=1221 wait=0
+RST_ACT en=11 dis=00 cyc=1421/1391
+RST_POST b_delta=1/1 r_delta=1/1 old_b=0/0 new_b=1/1 late=0/0 n_err_delta=0 m_aw=1/1 m_bvalid=00 tgt_bq=0/0 tgt_wlast=1/1
+F5_SLVERR b=0/0 r=0/0 exemption=unresolved
+F5_SPLIT local_b=1/1 effect=1/1 bytes=64/64 observer_b=-1/-1 observer_eff=-1/-1
+F5_PINS cancel=0/0 stallreq=0/0 sideband_nz=0 occ_max=9 chk=0/0
+F5_SUM scn=f_linkerror judge=complete contract=compliant timing=same_edge pre=ok progress=held verdict=HELD bad=0 delta=0/0 old_b=0/0 new_b=1/1 late=0/0 effect=1/1 wbeat=1/1 b_hs=1/1 int_wdt=0/0 int_early=0/0 slverr_b=0/0 slverr_r=0/0 chk=0/0 sideband_nz=0
+RST_EFFECT bytes_pre=0/0 bytes_post=64/64 peek0=00 peek1=00 effect_cyc=1500/1497
+RST_RESP d0_b=1,0,0,0 d1_b=1,0,0,0 d0_r=1,0,0,0 d1_r=1,0,0,0
+RST_SUM scn=f_linkerror class=A contract=compliant seq=linkerror pre=ok progress=held verdict=RECORDED chk=0/0 b_before=0/0 b_offer_before=0/0 pulse_hs=0/0 seq_hs=0/0 old_b=0/0 new_b=1/1 late=0/0 discard_w=9/9 mgr_b=1/1 mem_b=0/0
+RST_DONE
+- ./simulation/oca_integration/phase3/tb/pair_phase4_seq.svh:378: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 2us; walltime 0.088 s; speed 18.670 us/s
+- Verilator: cpu 0.087 s on 1 threads; allocated 8 MB

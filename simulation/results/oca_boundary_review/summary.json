@@ -1,0 +1,1173 @@
+{
+  "profile": "oca_reference_components_v2",
+  "upstream_commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "scope": "component behavioral comparison; not full bridge or cycle equivalence",
+  "experimental_clock_ns": 10,
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "sha256": {
+    "AOU_WRITE_TRANS_WDT.sv": "47b44789905d622abc6014dbb35b0ec1ad5c1eb31c37957c9d76a856a32e9846",
+    "AOU_EARLY_BRESP_CTRL_AWCACHE.sv": "41940a62b58fb31e425b94aa8475f1098e212505089b538f1d71b7b0167579d9",
+    "AOU_EARLY_TABLE.sv": "57dea8a54030c420f3be80505f52df3348c8bd140236764d39d8323ec9ed809f",
+    "AOU_SYNC_FIFO_REG.v": "d70905a2351d909cf63ec51b57f975269dfbe34dd78aac427c037445b95cc245",
+    "scenario_tb.sv": "644e9ff9ee7f0b17d0b491736634284e7dd62644782e9a87c950a73942935403",
+    "oca_profile_sim": "5e02bbbec21196349405aa1145f43950b24d8155aef09adc58b6ebba1dbe603d",
+    "compare.py": "94113a04c0e56cf4fc795b2b49465514f6a35d84b49a078e983d8d85b86e36c1",
+    "reference_profile.cpp": "bcc9d61fece5b3067515dcea90b6a7b13aaa4ff23ccecb38f85a19581f27106f",
+    "reference_profile.hpp": "a01c9490c306d47327ce11953e49928620855fc4b91316fbc632b966c7ba699c"
+  },
+  "cases": [
+    {
+      "name": "early_then_remote_slverr",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "9503bb6b7521724e97fcc1c72a301d33a724461f2985da596c7bdc06f1fb408d",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "early_disabled",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "11e2b2d00d2525d339a39e3db66b9be4c877b8a47716e215aeb2504a9bbd596c",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "nonbufferable",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "9f3dd22eef245862322ea5b123cbb18f2377509b1200a343bf3756af26f6e47e",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "exclusive_even_with_always",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            1
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "703d9c3d44d28ef7da563cd0285cef0bd334c1d7f0391bc1072bdc9dfda7437a",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 1
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 30,
+            "id": 1,
+            "response": 1
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "always_nonbufferable",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            3
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "c966b79b5d6bd2d9b64b42fd4c324e507859727d0c9cbf5527160a2e6f55a49d",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "early_backpressure",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "c322d58cc5770b2eae48f99561cbfd88139b7479ae0332389aa1d6e3acf87f13",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 22,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 22,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "two_same_id",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "e3ea3afb2bf50a8efd803b311a06f6e160fc25f2f56233f82bb3f8047390ecc8",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "two_ids_remote_reversed",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            2,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "a097fa60bbfb9fc69f1b0163ebd57d4a4439fdd2ebcc6571256bc77ed2e52667",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "same_id_waits_for_nonbufferable",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "a7137632b117cd2d4613317a39b212854779d963607b98c791c58d2a71c19010",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          },
+          {
+            "cycle": 36,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          },
+          {
+            "cycle": 36,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_before_local_response",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "100b690fc728bf684d707558f05ecbd195bf60d6c2abed1409540432641583e2",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [],
+        "systemc": []
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_after_early_okay",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "acf57e276713864344e490361afac0aed69cff533a973135b111b9eef7b4994b",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_pending_after_early",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "stimulus_sha256": "d9506d6028657112279c9fe5f95ea3f669285607c3e121122ffc8380c80e5aec",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_disabled_pending",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 0
+      },
+      "stimulus_sha256": "2792b447f68c3cdfa3fb3e9af3bfc62bab8995f55139f8e44060041f336ba814",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_aw_progress",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "stimulus_sha256": "4f08c5dd5732256c77916c531e496ddf09978fa616933b1b527b5e11f2b000b2",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_remote_progress",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "stimulus_sha256": "b65566f9f47733ce8053caf0560f533b6098bafaf06f33bd2b9286d86a6a7b3b",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 14,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_reset_rearms",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 2,
+        "DONE": 0
+      },
+      "stimulus_sha256": "22f563d918b0ad4c5612649d9bc19941c14ee465cd0e559d48399b25f17eb78a",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 43,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 43,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "different_id_passes_blocked_id",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "c1a9e1631f57682ec7b71574bb2972ec83264585080a79ee7a6003784df7d2eb",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 18,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "wait_for_final_write_beat",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "7a10fc4d8bbf899dbb7ac4d94b279b05fccdcba86b84f33d5a7489cc8be1c6ba",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 21,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 21,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_while_b_backpressured",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "df5cb8a30de4b0098d427c8058ee668d744c70647c84f1181b608adde48636fc",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [],
+        "systemc": []
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "watchdog_without_early_no_synthetic_b",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [],
+        "ERROR": [],
+        "TIMEOUT": 1,
+        "DONE": 0
+      },
+      "stimulus_sha256": "2f38305fdb7d4d016a04539492100a408654f906270da76d25abcac73858fc74",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [],
+        "systemc": []
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "remote_held_against_early_backpressure",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ]
+        ],
+        "ERROR": [
+          [
+            1,
+            2
+          ]
+        ],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "9bd26504ebe217d79b2c94356e5960f28f7c728ef0bd536b9d2463fe0b907684",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 20,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 21,
+            "id": 2,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 20,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 21,
+            "id": 2,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "remote_passthrough_backpressure",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "5fa04cf4003fb6fc72e5aa3659caa1b04170b7814fb9d2ff485725940a7a7cef",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "four_slots_full_then_release",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "4bfebe590a26b1c1ae0e3b2a432f9ab20051340d17d47732d2543af459305d63",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 13,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 3,
+            "response": 0
+          },
+          {
+            "cycle": 23,
+            "id": 4,
+            "response": 0
+          },
+          {
+            "cycle": 41,
+            "id": 5,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 8,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 13,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 18,
+            "id": 3,
+            "response": 0
+          },
+          {
+            "cycle": 23,
+            "id": 4,
+            "response": 0
+          },
+          {
+            "cycle": 41,
+            "id": 5,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "aw_fifo_full_then_data",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "104d7e89a422585b2d36c47a215e1fa4af55efdfb64e5767c582505a5e485fe8",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 23,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 31,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 35,
+            "id": 3,
+            "response": 0
+          },
+          {
+            "cycle": 39,
+            "id": 4,
+            "response": 0
+          },
+          {
+            "cycle": 43,
+            "id": 5,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 23,
+            "id": 1,
+            "response": 0
+          },
+          {
+            "cycle": 31,
+            "id": 2,
+            "response": 0
+          },
+          {
+            "cycle": 35,
+            "id": 3,
+            "response": 0
+          },
+          {
+            "cycle": 39,
+            "id": 4,
+            "response": 0
+          },
+          {
+            "cycle": 43,
+            "id": 5,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "four_beat_write",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            0
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "4557d014a9379c302b6fad53b00b9a4c5573e50e4813353171966f6d747d7056",
+      "provenance": "normal scenario",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 17,
+            "id": 1,
+            "response": 0
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 17,
+            "id": 1,
+            "response": 0
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_reused_id_fresh_response",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "5eba664def5910273dd9da199f83c7d5a233928226569c7fd403031e3c69057e",
+      "provenance": "new post-reset operation (control)",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    },
+    {
+      "name": "reset_reused_id_stale_injected",
+      "passed": true,
+      "issues": [],
+      "expected": {
+        "B": [
+          [
+            1,
+            2
+          ]
+        ],
+        "ERROR": [],
+        "TIMEOUT": 0,
+        "DONE": 1
+      },
+      "stimulus_sha256": "5eba664def5910273dd9da199f83c7d5a233928226569c7fd403031e3c69057e",
+      "provenance": "old pre-reset operation (fault injection)",
+      "response_timing": {
+        "rtl": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ],
+        "systemc": [
+          {
+            "cycle": 35,
+            "id": 1,
+            "response": 2
+          }
+        ]
+      },
+      "timed_B_equal": true
+    }
+  ],
+  "reset_pair_identical_inputs": true,
+  "reset_pair_identical_component_observations": true,
+  "distinct_stimuli": 26,
+  "passed": 27,
+  "total": 27
+}

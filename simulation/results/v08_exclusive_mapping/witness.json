@@ -1,0 +1,588 @@
+{
+  "smallest_table": {
+    "role": "boundary",
+    "variant": "B",
+    "scenario": "B_remap",
+    "claim": "exclusive_pair",
+    "additional": false,
+    "note": "After the exclusive read completes, one other source holds the former TID if the allocator released it.",
+    "policy": "outstanding_only",
+    "strategy": "lowest_free",
+    "monitor_mode": "per_id",
+    "table_size": 2,
+    "exclusive_support": true,
+    "assertions_passed": true,
+    "assertions": [
+      {
+        "id": "no_silent_drop",
+        "passed": true,
+        "detail": "accepted=3 responded=3 backpressured=0"
+      },
+      {
+        "id": "response_source_id",
+        "passed": true,
+        "detail": "restored source ID matches the accepted operation"
+      },
+      {
+        "id": "same_channel_response_order",
+        "passed": true,
+        "detail": "R and W ordered separately per source ID"
+      },
+      {
+        "id": "binding_lifetime_policy",
+        "passed": true,
+        "detail": "outstanding_only"
+      },
+      {
+        "id": "no_conflicting_alloc_while_bound",
+        "passed": true,
+        "detail": "one live binding per source and TID"
+      },
+      {
+        "id": "monitor_contract_replay",
+        "passed": true,
+        "detail": "target-visible replay matches recorded responses"
+      },
+      {
+        "id": "exclusive_memory_effect",
+        "passed": true,
+        "detail": "exclusive memory rules"
+      }
+    ],
+    "exclusive_result": "not_held",
+    "counterexample": true,
+    "counterexample_class": "avoidable_failure",
+    "progress_limited": false,
+    "primary": {
+      "outcome_class": "avoidable_failure",
+      "subtype": "endpoint_changed_and_tid_reused",
+      "endpoint_ids_equal": false,
+      "tid_used_by_other_source": true,
+      "response": "OKAY",
+      "updated": false,
+      "read_tid": 0,
+      "write_tid": 1,
+      "read_outstanding_after": 0,
+      "memory_before": 286331153,
+      "memory_after": 286331153,
+      "oracle_response": "EXOKAY",
+      "oracle_updated": true,
+      "read_response": "EXOKAY",
+      "source_id": 4097,
+      "addr": 4096,
+      "op_id": "aw"
+    },
+    "exclusive_writes": [
+      {
+        "outcome_class": "avoidable_failure",
+        "subtype": "endpoint_changed_and_tid_reused",
+        "endpoint_ids_equal": false,
+        "tid_used_by_other_source": true,
+        "response": "OKAY",
+        "updated": false,
+        "read_tid": 0,
+        "write_tid": 1,
+        "read_outstanding_after": 0,
+        "memory_before": 286331153,
+        "memory_after": 286331153,
+        "oracle_response": "EXOKAY",
+        "oracle_updated": true,
+        "read_response": "EXOKAY",
+        "source_id": 4097,
+        "addr": 4096,
+        "op_id": "aw"
+      }
+    ],
+    "accepted_count": 3,
+    "backpressure_count": 0,
+    "backpressured_ops": [],
+    "write_effects": 0,
+    "occupancy_end": 0,
+    "abandoned_reads": null,
+    "allocation_history": [
+      {
+        "index": 1,
+        "kind": "map_alloc",
+        "op_id": "ar",
+        "source_id": 4097,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 1
+      },
+      {
+        "index": 5,
+        "kind": "map_release",
+        "op_id": "ar",
+        "source_id": 4097,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 0
+      },
+      {
+        "index": 6,
+        "kind": "map_alloc",
+        "op_id": "hold",
+        "source_id": 4098,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 1
+      },
+      {
+        "index": 8,
+        "kind": "map_alloc",
+        "op_id": "aw",
+        "source_id": 4097,
+        "target_id": 1,
+        "outstanding": 0,
+        "occupancy": 2
+      },
+      {
+        "index": 12,
+        "kind": "map_release",
+        "op_id": "aw",
+        "source_id": 4097,
+        "target_id": 1,
+        "outstanding": 0,
+        "occupancy": 1
+      },
+      {
+        "index": 14,
+        "kind": "map_release",
+        "op_id": "hold",
+        "source_id": 4098,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 0
+      }
+    ]
+  },
+  "smallest_events": [
+    {
+      "index": 0,
+      "kind": "memory_init",
+      "variant": "B",
+      "addr": 4096,
+      "value": 286331153,
+      "source_id": null,
+      "target_id": null
+    },
+    {
+      "index": 1,
+      "kind": "map_alloc",
+      "variant": "B",
+      "op_id": "ar",
+      "source_id": 4097,
+      "target_id": 0,
+      "outstanding": 0,
+      "occupancy": 1,
+      "channel": "R",
+      "exclusive": true,
+      "addr": 4096
+    },
+    {
+      "index": 2,
+      "kind": "monitor_set",
+      "variant": "B",
+      "op_id": "ar",
+      "source_id": 4097,
+      "target_id": 0,
+      "addr": 4096,
+      "detail": {
+        "kind": "monitor_set",
+        "target_id": 0,
+        "addr": 4096,
+        "previous_addr": null
+      }
+    },
+    {
+      "index": 3,
+      "kind": "request_accepted",
+      "variant": "B",
+      "op_id": "ar",
+      "source_id": 4097,
+      "target_id": 0,
+      "channel": "R",
+      "kind_op": "read",
+      "exclusive": true,
+      "addr": 4096,
+      "data": null,
+      "size_bytes": 4,
+      "beats": 1,
+      "burst": "INCR",
+      "cache": 0,
+      "response_at_target": "EXOKAY",
+      "updated": false,
+      "memory_before": 286331153,
+      "memory_after": 286331153,
+      "read_data": 286331153,
+      "outstanding": 1,
+      "occupancy": 1,
+      "monitor_after": [
+        {
+          "target_id": 0,
+          "addr": 4096,
+          "nbytes": 4
+        }
+      ],
+      "oracle_response": "EXOKAY",
+      "oracle_updated": false,
+      "oracle_memory_after": 286331153
+    },
+    {
+      "index": 4,
+      "kind": "response_accepted",
+      "variant": "B",
+      "op_id": "ar",
+      "source_id": 4097,
+      "restored_source_id": 4097,
+      "target_id": 0,
+      "channel": "R",
+      "exclusive": true,
+      "addr": 4096,
+      "response": "EXOKAY",
+      "updated": false,
+      "memory_before": 286331153,
+      "memory_after": 286331153,
+      "outstanding_after": 0,
+      "released": true,
+      "binding_retained": false,
+      "occupancy": 0
+    },
+    {
+      "index": 5,
+      "kind": "map_release",
+      "variant": "B",
+      "op_id": "ar",
+      "source_id": 4097,
+      "target_id": 0,
+      "outstanding_after": 0,
+      "occupancy": 0
+    },
+    {
+      "index": 6,
+      "kind": "map_alloc",
+      "variant": "B",
+      "op_id": "hold",
+      "source_id": 4098,
+      "target_id": 0,
+      "outstanding": 0,
+      "occupancy": 1,
+      "channel": "R",
+      "exclusive": false,
+      "addr": 12288
+    },
+    {
+      "index": 7,
+      "kind": "request_accepted",
+      "variant": "B",
+      "op_id": "hold",
+      "source_id": 4098,
+      "target_id": 0,
+      "channel": "R",
+      "kind_op": "read",
+      "exclusive": false,
+      "addr": 12288,
+      "data": null,
+      "size_bytes": 4,
+      "beats": 1,
+      "burst": "INCR",
+      "cache": 0,
+      "response_at_target": "OKAY",
+      "updated": false,
+      "memory_before": 0,
+      "memory_after": 0,
+      "read_data": 0,
+      "outstanding": 1,
+      "occupancy": 1,
+      "monitor_after": [
+        {
+          "target_id": 0,
+          "addr": 4096,
+          "nbytes": 4
+        }
+      ],
+      "oracle_response": "OKAY",
+      "oracle_updated": false,
+      "oracle_memory_after": 0
+    },
+    {
+      "index": 8,
+      "kind": "map_alloc",
+      "variant": "B",
+      "op_id": "aw",
+      "source_id": 4097,
+      "target_id": 1,
+      "outstanding": 0,
+      "occupancy": 2,
+      "channel": "W",
+      "exclusive": true,
+      "addr": 4096
+    },
+    {
+      "index": 9,
+      "kind": "exclusive_fail",
+      "variant": "B",
+      "op_id": "aw",
+      "source_id": 4097,
+      "target_id": 1,
+      "addr": 4096,
+      "detail": {
+        "kind": "exclusive_fail",
+        "target_id": 1,
+        "addr": 4096,
+        "monitored": null
+      }
+    },
+    {
+      "index": 10,
+      "kind": "request_accepted",
+      "variant": "B",
+      "op_id": "aw",
+      "source_id": 4097,
+      "target_id": 1,
+      "channel": "W",
+      "kind_op": "write",
+      "exclusive": true,
+      "addr": 4096,
+      "data": 572662306,
+      "size_bytes": 4,
+      "beats": 1,
+      "burst": "INCR",
+      "cache": 0,
+      "response_at_target": "OKAY",
+      "updated": false,
+      "memory_before": 286331153,
+      "memory_after": 286331153,
+      "read_data": null,
+      "outstanding": 1,
+      "occupancy": 2,
+      "monitor_after": [
+        {
+          "target_id": 0,
+          "addr": 4096,
+          "nbytes": 4
+        }
+      ],
+      "oracle_response": "EXOKAY",
+      "oracle_updated": true,
+      "oracle_memory_after": 572662306
+    },
+    {
+      "index": 11,
+      "kind": "response_accepted",
+      "variant": "B",
+      "op_id": "aw",
+      "source_id": 4097,
+      "restored_source_id": 4097,
+      "target_id": 1,
+      "channel": "W",
+      "exclusive": true,
+      "addr": 4096,
+      "response": "OKAY",
+      "updated": false,
+      "memory_before": 286331153,
+      "memory_after": 286331153,
+      "outstanding_after": 0,
+      "released": true,
+      "binding_retained": false,
+      "occupancy": 1
+    },
+    {
+      "index": 12,
+      "kind": "map_release",
+      "variant": "B",
+      "op_id": "aw",
+      "source_id": 4097,
+      "target_id": 1,
+      "outstanding_after": 0,
+      "occupancy": 1
+    },
+    {
+      "index": 13,
+      "kind": "response_accepted",
+      "variant": "B",
+      "op_id": "hold",
+      "source_id": 4098,
+      "restored_source_id": 4098,
+      "target_id": 0,
+      "channel": "R",
+      "exclusive": false,
+      "addr": 12288,
+      "response": "OKAY",
+      "updated": false,
+      "memory_before": 0,
+      "memory_after": 0,
+      "outstanding_after": 0,
+      "released": true,
+      "binding_retained": false,
+      "occupancy": 0
+    },
+    {
+      "index": 14,
+      "kind": "map_release",
+      "variant": "B",
+      "op_id": "hold",
+      "source_id": 4098,
+      "target_id": 0,
+      "outstanding_after": 0,
+      "occupancy": 0
+    }
+  ],
+  "tid_space_256": {
+    "role": "primary",
+    "variant": "B",
+    "scenario": "B_remap",
+    "claim": "exclusive_pair",
+    "additional": false,
+    "note": "After the exclusive read completes, one other source holds the former TID if the allocator released it.",
+    "policy": "outstanding_only",
+    "strategy": "lowest_free",
+    "monitor_mode": "per_id",
+    "table_size": 256,
+    "exclusive_support": true,
+    "assertions_passed": true,
+    "assertions": [
+      {
+        "id": "no_silent_drop",
+        "passed": true,
+        "detail": "accepted=3 responded=3 backpressured=0"
+      },
+      {
+        "id": "response_source_id",
+        "passed": true,
+        "detail": "restored source ID matches the accepted operation"
+      },
+      {
+        "id": "same_channel_response_order",
+        "passed": true,
+        "detail": "R and W ordered separately per source ID"
+      },
+      {
+        "id": "binding_lifetime_policy",
+        "passed": true,
+        "detail": "outstanding_only"
+      },
+      {
+        "id": "no_conflicting_alloc_while_bound",
+        "passed": true,
+        "detail": "one live binding per source and TID"
+      },
+      {
+        "id": "monitor_contract_replay",
+        "passed": true,
+        "detail": "target-visible replay matches recorded responses"
+      },
+      {
+        "id": "exclusive_memory_effect",
+        "passed": true,
+        "detail": "exclusive memory rules"
+      }
+    ],
+    "exclusive_result": "not_held",
+    "counterexample": true,
+    "counterexample_class": "avoidable_failure",
+    "progress_limited": false,
+    "primary": {
+      "outcome_class": "avoidable_failure",
+      "subtype": "endpoint_changed_and_tid_reused",
+      "endpoint_ids_equal": false,
+      "tid_used_by_other_source": true,
+      "response": "OKAY",
+      "updated": false,
+      "read_tid": 0,
+      "write_tid": 1,
+      "read_outstanding_after": 0,
+      "memory_before": 286331153,
+      "memory_after": 286331153,
+      "oracle_response": "EXOKAY",
+      "oracle_updated": true,
+      "read_response": "EXOKAY",
+      "source_id": 4097,
+      "addr": 4096,
+      "op_id": "aw"
+    },
+    "exclusive_writes": [
+      {
+        "outcome_class": "avoidable_failure",
+        "subtype": "endpoint_changed_and_tid_reused",
+        "endpoint_ids_equal": false,
+        "tid_used_by_other_source": true,
+        "response": "OKAY",
+        "updated": false,
+        "read_tid": 0,
+        "write_tid": 1,
+        "read_outstanding_after": 0,
+        "memory_before": 286331153,
+        "memory_after": 286331153,
+        "oracle_response": "EXOKAY",
+        "oracle_updated": true,
+        "read_response": "EXOKAY",
+        "source_id": 4097,
+        "addr": 4096,
+        "op_id": "aw"
+      }
+    ],
+    "accepted_count": 3,
+    "backpressure_count": 0,
+    "backpressured_ops": [],
+    "write_effects": 0,
+    "occupancy_end": 0,
+    "abandoned_reads": null,
+    "allocation_history": [
+      {
+        "index": 1,
+        "kind": "map_alloc",
+        "op_id": "ar",
+        "source_id": 4097,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 1
+      },
+      {
+        "index": 5,
+        "kind": "map_release",
+        "op_id": "ar",
+        "source_id": 4097,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 0
+      },
+      {
+        "index": 6,
+        "kind": "map_alloc",
+        "op_id": "hold",
+        "source_id": 4098,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 1
+      },
+      {
+        "index": 8,
+        "kind": "map_alloc",
+        "op_id": "aw",
+        "source_id": 4097,
+        "target_id": 1,
+        "outstanding": 0,
+        "occupancy": 2
+      },
+      {
+        "index": 12,
+        "kind": "map_release",
+        "op_id": "aw",
+        "source_id": 4097,
+        "target_id": 1,
+        "outstanding": 0,
+        "occupancy": 1
+      },
+      {
+        "index": 14,
+        "kind": "map_release",
+        "op_id": "hold",
+        "source_id": 4098,
+        "target_id": 0,
+        "outstanding": 0,
+        "occupancy": 0
+      }
+    ]
+  }
+}

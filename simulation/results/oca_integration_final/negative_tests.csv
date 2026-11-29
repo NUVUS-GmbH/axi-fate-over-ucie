@@ -1,0 +1,5 @@
+scenario,class,dut_path,kind,verdict,what_the_checker_saw,pin_state,integrated_fault
+n_extra_b,monitor_mutation,not_driven,extra_b,CAUGHT,"p4_mode=0: n_err_b=2 for BID 3 with no open write. p4_mode=1: late_b=1/1 for BID 4 with no open write.",pin_bvalid=0 pin_bid=0 on each sample,none
+n_wrong_id,monitor_mutation,not_driven,wrong_id,CAUGHT,"Open write ID 1 stayed open (open_b=1). Injected BID 7 incremented late_b on die 0. Injected RID 9 against expected RID 4 incremented n_err_mon to 1.","pin_bvalid=0 pin_bready=0 pin_bid=0; pin_rvalid=0 pin_rready=0 pin_rid=0",none
+n_extra_effect,monitor_mutation,not_driven,extra_effect,CAUGHT,"After one storing W beat each way, raw n_effect equals m_wbeat (1/1) and bytes are 64/64. Adding 1 to the compared effect on each die makes p5_check_effect fail while the raw counter stays 1.",DUT memory and W pins unchanged; the add is a scoreboard input,none
+n_stale,monitor_mutation,not_driven,stale_b,CAUGHT,"AW at cycle 502, epoch 505, injected BID 5. old_resp_after became 1. late_b stayed 0. Pin B handshake count stayed 0.",pin_bvalid=0 pin_bready=0 pin_bid=0 pin_hs=0,none

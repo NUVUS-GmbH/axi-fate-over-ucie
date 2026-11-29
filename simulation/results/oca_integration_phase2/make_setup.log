@@ -1,0 +1,22 @@
+=== setup start 2026-11-08T13:02:46Z ===
+pwd=/tmp/tt-oca-harness-aou/hw/ip/aou/dv
+HEAD=701208f6d66b265f5bfae185c542e22a4d449ed7
+python3.12=/opt/homebrew/bin/python3.12
+Python 3.12.12
+make=GNU Make 3.81
+Cloning into '/private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/uvm-core'...
+HEAD is now at 78c0654 Merge pull request #18 from jrefice/official_release_3_1
+ocah_lib 1391eb24074976e694660372281e4d84c5483a7f -> /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/ocah_lib
+
+[notice] A new release of pip is available: 25.3 -> 26.3
+[notice] To update, run: /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/z3/bin/python3.12 -m pip install --upgrade pip
+Z3 version 4.15.3 - 64 bit
+
+[notice] A new release of pip is available: 25.3 -> 26.3
+[notice] To update, run: /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/peakrdl/bin/python3.12 -m pip install --upgrade pip
+1.5.0
+
+[notice] A new release of pip is available: 25.3 -> 26.3
+[notice] To update, run: /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/pywellen/bin/python3.12 -m pip install --upgrade pip
+pywellen 0.25.6
+=== setup exit 0 2026-11-08T13:03:12Z ===

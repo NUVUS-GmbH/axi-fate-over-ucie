@@ -1,0 +1,1 @@
+Seeded random was not run. A deterministic row is DISCREPANCY or has no F5_SUM.

@@ -1,0 +1,4 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  buffer budget cannot hold one required transport unit; no slot allocated

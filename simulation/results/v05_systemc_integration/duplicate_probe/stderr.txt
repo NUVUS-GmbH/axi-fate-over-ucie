@@ -1,0 +1,4 @@
+
+        SystemC 3.0.2-Accellera --- Oct 31 2025 16:51:39
+        Copyright (c) 1996-2025 by all Contributors,
+        ALL RIGHTS RESERVED

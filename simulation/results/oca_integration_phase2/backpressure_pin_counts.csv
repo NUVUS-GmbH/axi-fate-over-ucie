@@ -1,0 +1,7 @@
+run,seed,plusargs,condition,samples_at_500ps,longest_samples,longest_ps,source
+aou_stress_test.st_bp-b,1,+st_bp=b,S BVALID high and S BREADY low,2276,490,245000,bench local manager drives I_AOU_RX_AXI_S_BREADY; DUT drives O_AOU_RX_AXI_S_BVALID
+aou_stress_test.st_bp-r,1,+st_bp=r,S RVALID high and S RREADY low,18850,590,295000,bench local manager drives I_AOU_RX_AXI_S_RREADY; DUT drives O_AOU_RX_AXI_S_RVALID
+aou_stress_test.st_bp-fdi,1,+st_bp=fdi,pl_trdy low while lp_valid or lp_irdy high,3053,537,268500,L1 model drives fdi_mb0.pl_trdy into I_FDI_PL_0_TRDY; DUT drives lp_valid and lp_irdy
+aou_dp_random_test.dp_profile-stall,1,+dp_dir=both +dp_profile=stall,S BVALID high and S BREADY low,142,50,25000,bench local manager ready; DUT BVALID
+aou_dp_random_test.dp_profile-stall,1,+dp_dir=both +dp_profile=stall,S RVALID high and S RREADY low,4256,118,59000,bench local manager ready; DUT RVALID
+aou_dp_random_test.dp_profile-stall,1,+dp_dir=both +dp_profile=stall,S AWVALID high and S AWREADY low,6710,662,331000,bench local manager AWVALID; DUT O_AOU_TX_AXI_S_AWREADY

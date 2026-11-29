@@ -1,0 +1,24 @@
+Phase 5 reproduction. Repository root. Verilator 5.054.
+AOU checkout: /tmp/tt-oca-harness-aou at 701208f6d66b265f5bfae185c542e22a4d449ed7.
+Profile oca_aou_pair_1x512_sp64. Transport oca_fdi_wire_v1. Target oca_pair_mem_v1.
+
+Rebuild and run the deterministic matrix, then the two seeds if every
+deterministic verdict is HELD or RECORDED:
+
+  python3.12 simulation/experiments/oca_phase5_fault.py --jobs 8
+
+One deterministic scenario, after that build:
+
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_early0
+
+Seeded sequences. p5_n is the operation count of that sequence.
+
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_random +p5_seed=1 +p5_n=6 +p5_cut=6
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_random +p5_seed=2 +p5_n=6 +p5_cut=6 +p5_early
+
+Logs: simulation/results/oca_integration_phase5/logs/
+Matrix: fault_matrix.csv
+Gaps: coverage_gaps.csv
+Seeds: seeds.csv
+Random rows: random_summary.csv
+Minimized prefixes: minimized_failures.txt

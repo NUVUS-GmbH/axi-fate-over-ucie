@@ -1,0 +1,56 @@
+[
+  {
+    "name": "study_format5_compare_p174",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2033.0,
+    "format_flits_sent": 3
+  },
+  {
+    "name": "study_format5_compare_p175",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2037.0,
+    "format_flits_sent": 4
+  },
+  {
+    "name": "study_format5_compare_p184",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2037.0,
+    "format_flits_sent": 4
+  },
+  {
+    "name": "study_format6_use_capacity_p174",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2033.0,
+    "format_flits_sent": 3
+  },
+  {
+    "name": "study_format6_use_capacity_p175",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2033.0,
+    "format_flits_sent": 3
+  },
+  {
+    "name": "study_format6_use_capacity_p184",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2033.0,
+    "format_flits_sent": 3
+  },
+  {
+    "name": "v05_format6_zero_optional_p174",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2033.0,
+    "format_flits_sent": 3
+  },
+  {
+    "name": "v05_format6_zero_optional_p175",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2037.0,
+    "format_flits_sent": 4
+  },
+  {
+    "name": "v05_format6_zero_optional_p184",
+    "exit_recorded_by_file": true,
+    "t_completion_ns": 2037.0,
+    "format_flits_sent": 4
+  }
+]

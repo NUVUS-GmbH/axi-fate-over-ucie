@@ -1,0 +1,19 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 INCREMENT_COUNTER
+2002.000 ns  AXI accepts T1
+2004.000 ns  AoU packet ready
+2004.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2004.000 ns  fault 4 at TRANSMITTING
+2009.000 ns  remote endpoint receives the request
+2020.000 ns  flit dropped
+4018.000 ns  [SPEC] replay timeout reached (REPLAY_TIMEOUT_FLIT_COUNT >= 375, UCIe 2.0 3.8)
+4025.000 ns  target accepts T1
+4029.000 ns  ARCHITECTURAL COMMIT
+4029.000 ns  counter 7 -> 8
+4031.000 ns  response created
+4033.000 ns  response queued
+4033.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+4038.000 ns  response received by the initiating AoU
+4039.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0

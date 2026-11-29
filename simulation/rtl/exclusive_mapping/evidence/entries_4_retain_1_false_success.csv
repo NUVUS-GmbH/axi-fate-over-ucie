@@ -1,0 +1,9 @@
+case,cycle,event,source_id,target_id,write,exclusive,address_word,response,memory_zero,effects
+false_success,54,request,4097,0,0,1,0,1,11111111,0
+false_success,57,response,4097,0,,,,,,
+false_success,59,request,4099,1,1,0,0,0,33333333,1
+false_success,62,response,4099,1,,,,,,
+false_success,64,request,4098,2,0,1,0,1,33333333,1
+false_success,67,response,4098,2,,,,,,
+false_success,69,request,4097,0,1,1,0,0,33333333,1
+false_success,72,response,4097,0,,,,,,

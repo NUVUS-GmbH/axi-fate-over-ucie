@@ -1,0 +1,38 @@
+{
+  "upstream": "https://github.com/tenstorrent/tt-oca-harness-aou",
+  "commit": "701208f6d66b265f5bfae185c542e22a4d449ed7",
+  "scope": "isolated components; not full bridge, UVM, or protocol conformance",
+  "verilator": "Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261101",
+  "sha256": {
+    "AOU_WRITE_TRANS_WDT.sv": "47b44789905d622abc6014dbb35b0ec1ad5c1eb31c37957c9d76a856a32e9846",
+    "AOU_EARLY_BRESP_CTRL_AWCACHE.sv": "41940a62b58fb31e425b94aa8475f1098e212505089b538f1d71b7b0167579d9",
+    "AOU_EARLY_TABLE.sv": "57dea8a54030c420f3be80505f52df3348c8bd140236764d39d8323ec9ed809f",
+    "AOU_SYNC_FIFO_REG.v": "d70905a2351d909cf63ec51b57f975269dfbe34dd78aac427c037445b95cc245"
+  },
+  "probes": [
+    {
+      "name": "watchdog",
+      "passed": true,
+      "checks": [
+        "disabled",
+        "no_outstanding",
+        "outstanding_idle_timeout",
+        "no_rearm_by_enable_toggle",
+        "AW_progress_defers_timeout",
+        "timeout_after_progress_stops",
+        "B_progress_defers_timeout",
+        "reset_rearms"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "early_response",
+      "passed": true,
+      "checks": [
+        "early_OKAY_before_remote_response",
+        "remote_SLVERR_signaled_without_second_local_response"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

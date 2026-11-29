@@ -1,0 +1,42 @@
+{
+  "git_head": "2d8e6f8c890bfc4d915d40ddcce1849854e87d23",
+  "tree": "dirty; phase 6 edits included in the binaries that produced this directory",
+  "historical_phase_trees_rewritten": false,
+  "master_scenarios": 24,
+  "master_fails": 0,
+  "master_unexpected_violations": [],
+  "review_probes_exit": 0,
+  "error_scenarios": 24,
+  "error_fails": 0,
+  "stream_scenarios": 23,
+  "stream_fails": 0,
+  "transport_exit": 0,
+  "ctest": "58/58",
+  "python_unittest": "26/26",
+  "fault_handling": {
+    "automotive": 19,
+    "reference": 12,
+    "failed": []
+  },
+  "axis_p1": {
+    "automotive": 24,
+    "reference": 7,
+    "failed": []
+  },
+  "axi5_mm_p1": {
+    "automotive": 20,
+    "reference": 7
+  },
+  "format56": "111/111",
+  "systemc_exit": {
+    "baseline_unknown": 0,
+    "precommit": 0,
+    "observational_equivalence": 0,
+    "blind_retry": 0,
+    "fh_diag_ack_loss_after_delivery": 0,
+    "fh_observer_history_compare": 0
+  },
+  "latency_boundary_reproduced": "simulation/results/v05_final/latency/boundary.json",
+  "mst_integration_level": "discrete_only",
+  "note": "Exit 0 means the executable met its own assertions. It is not a conformance claim."
+}

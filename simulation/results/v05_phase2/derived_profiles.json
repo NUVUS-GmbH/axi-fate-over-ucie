@@ -1,0 +1,182 @@
+{
+  "profiles": [
+    {
+      "name": "v05_format6_zero_optional",
+      "format": 6,
+      "policy": "zero",
+      "encoding": "v05_axi4_mm_record_p2",
+      "raw_protocol": 250,
+      "accepted": 236,
+      "optional_positions": 14,
+      "optional_ignored": 14,
+      "reserved": 0,
+      "first_half_accepted": 120,
+      "second_half_accepted": 116,
+      "max_application_first_half": 80,
+      "max_application_one_flit": 174,
+      "provision_header_bytes": 62,
+      "fdi_width_bits": 512,
+      "fdi_duration_status": "unresolved_no_clock_no_handshake",
+      "spans": [
+        {
+          "flit_offset": 2,
+          "length": 120
+        },
+        {
+          "flit_offset": 128,
+          "length": 116
+        }
+      ],
+      "payload_count": 520
+    },
+    {
+      "name": "study_format6_use_capacity",
+      "format": 6,
+      "policy": "use",
+      "encoding": "v05_axi4_mm_record_p2",
+      "raw_protocol": 250,
+      "accepted": 250,
+      "optional_positions": 14,
+      "optional_ignored": 0,
+      "reserved": 0,
+      "first_half_accepted": 124,
+      "second_half_accepted": 126,
+      "max_application_first_half": 84,
+      "max_application_one_flit": 184,
+      "provision_header_bytes": 66,
+      "fdi_width_bits": 512,
+      "fdi_duration_status": "unresolved_no_clock_no_handshake",
+      "spans": [
+        {
+          "flit_offset": 2,
+          "length": 124
+        },
+        {
+          "flit_offset": 128,
+          "length": 126
+        }
+      ],
+      "payload_count": 520
+    },
+    {
+      "name": "study_format5_compare",
+      "format": 5,
+      "policy": "use",
+      "encoding": "v05_axi4_mm_record_p2",
+      "raw_protocol": 236,
+      "accepted": 236,
+      "optional_positions": 0,
+      "optional_ignored": 0,
+      "reserved": 14,
+      "first_half_accepted": 120,
+      "second_half_accepted": 116,
+      "max_application_first_half": 80,
+      "max_application_one_flit": 174,
+      "provision_header_bytes": 62,
+      "fdi_width_bits": 512,
+      "fdi_duration_status": "unresolved_no_clock_no_handshake",
+      "spans": [
+        {
+          "flit_offset": 2,
+          "length": 120
+        },
+        {
+          "flit_offset": 128,
+          "length": 116
+        }
+      ],
+      "payload_count": 520
+    },
+    {
+      "name": "opaque_format6_zero",
+      "format": 6,
+      "policy": "zero",
+      "encoding": "opaque_header",
+      "raw_protocol": 250,
+      "accepted": 236,
+      "optional_positions": 14,
+      "optional_ignored": 14,
+      "reserved": 0,
+      "first_half_accepted": 120,
+      "second_half_accepted": 116,
+      "max_application_first_half": 80,
+      "max_application_one_flit": 174,
+      "provision_header_bytes": 8,
+      "fdi_width_bits": 512,
+      "fdi_duration_status": "unresolved_no_clock_no_handshake",
+      "spans": [
+        {
+          "flit_offset": 2,
+          "length": 120
+        },
+        {
+          "flit_offset": 128,
+          "length": 116
+        }
+      ],
+      "payload_count": 520
+    },
+    {
+      "name": "opaque_format6_use",
+      "format": 6,
+      "policy": "use",
+      "encoding": "opaque_header",
+      "raw_protocol": 250,
+      "accepted": 250,
+      "optional_positions": 14,
+      "optional_ignored": 0,
+      "reserved": 0,
+      "first_half_accepted": 124,
+      "second_half_accepted": 126,
+      "max_application_first_half": 84,
+      "max_application_one_flit": 184,
+      "provision_header_bytes": 8,
+      "fdi_width_bits": 512,
+      "fdi_duration_status": "unresolved_no_clock_no_handshake",
+      "spans": [
+        {
+          "flit_offset": 2,
+          "length": 124
+        },
+        {
+          "flit_offset": 128,
+          "length": 126
+        }
+      ],
+      "payload_count": 520
+    },
+    {
+      "name": "opaque_format5",
+      "format": 5,
+      "policy": "use",
+      "encoding": "opaque_header",
+      "raw_protocol": 236,
+      "accepted": 236,
+      "optional_positions": 0,
+      "optional_ignored": 0,
+      "reserved": 14,
+      "first_half_accepted": 120,
+      "second_half_accepted": 116,
+      "max_application_first_half": 80,
+      "max_application_one_flit": 174,
+      "provision_header_bytes": 8,
+      "fdi_width_bits": 512,
+      "fdi_duration_status": "unresolved_no_clock_no_handshake",
+      "spans": [
+        {
+          "flit_offset": 2,
+          "length": 120
+        },
+        {
+          "flit_offset": 128,
+          "length": 116
+        }
+      ],
+      "payload_count": 520
+    }
+  ],
+  "flit_wire_ps": 4000,
+  "half_wire_ps": 2000,
+  "credit_model": "study_one_per_transport_flit",
+  "early_credit_return": "not_defined"
+}

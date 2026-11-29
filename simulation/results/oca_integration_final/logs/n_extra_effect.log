@@ -1,0 +1,18 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+NEG_CLASS monitor_mutation dut_path=not_driven
+NEG_NOTE scoreboard inputs are substituted. DUT pins are not forced. FDI checker counts are reported separately and are not this result.
+F5_CFG die=0 reg28=00004000
+F5_CFG die=1 reg28=00004000
+NEG_SAMPLE class=monitor_mutation kind=effect die=0 raw=1 add=1 observed=2 wbeat=1 bytes=64
+F5_CHECK fail effect 2 != target W beats 1 on die 0
+NEG_SAMPLE class=monitor_mutation kind=effect die=1 raw=1 add=1 observed=2 wbeat=1 bytes=64
+F5_CHECK fail effect 2 != target W beats 1 on die 1
+NEG_DETECT kind=extra_effect caught=1 raw=1/1 wbeat=1/1 bytes=64/64 chk=0/0
+NEG_SUM verdict=CAUGHT kind=extra_effect class=monitor_mutation dut_path=not_driven
+- simulation/oca_integration/phase3/tb/pair_phase6_neg.svh:32: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 595ns; walltime 0.031 s; speed 19.002 us/s
+- Verilator: cpu 0.031 s on 1 threads; allocated 8 MB

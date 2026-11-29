@@ -1,0 +1,12 @@
+PASS disabled
+PASS no_outstanding
+PASS outstanding_idle_timeout
+PASS no_rearm_by_enable_toggle
+PASS AW_progress_defers_timeout
+PASS timeout_after_progress_stops
+PASS B_progress_defers_timeout
+PASS reset_rearms
+- ./simulation/experiments/oca_rtl_probe/watchdog_tb.sv:55: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 896ns; walltime 0.000 s; speed 7.791 ms/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 2 MB

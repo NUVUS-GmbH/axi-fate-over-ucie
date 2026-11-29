@@ -1,0 +1,70 @@
+git_rev: 2d8e6f8c890bfc4d915d40ddcce1849854e87d23
+profile: v05_systemc_integrated
+result_schema: response-obs-1
+selected_linkerror_minimum_ns: 16000000
+timing_groups: accelerated_event_order deviates from the 16 ms minimum; linkerror_min_residency uses that minimum; minimum_residency_configured_not_entered configures it without entering LinkError
+prepare_note: C++ prepare_v05_systemc overrides yaml timeout and residency after the overlay
+integration_note: only cells with v05_level integrated traversed UCIe
+historical_trees_not_rewritten: simulation/results/v05_systemc_integration and simulation/results/v05_final
+
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/clean_write.yaml --output ./simulation/results/v05_systemc_integration_review/clean_write
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/clean_read.yaml --output ./simulation/results/v05_systemc_integration_review/clean_read
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/aw_w_delay.yaml --output ./simulation/results/v05_systemc_integration_review/aw_w_delay
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/w_backpressure.yaml --output ./simulation/results/v05_systemc_integration_review/w_backpressure
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/bready_backpressure.yaml --output ./simulation/results/v05_systemc_integration_review/bready_backpressure
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/rready_backpressure.yaml --output ./simulation/results/v05_systemc_integration_review/rready_backpressure
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/partial_write_link.yaml --output ./simulation/results/v05_systemc_integration_review/partial_write_link
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/partial_read_beats.yaml --output ./simulation/results/v05_systemc_integration_review/partial_read_beats
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/commit_before.yaml --output ./simulation/results/v05_systemc_integration_review/commit_before
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/commit_at.yaml --output ./simulation/results/v05_systemc_integration_review/commit_at
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/commit_after.yaml --output ./simulation/results/v05_systemc_integration_review/commit_after
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/resp_before_wdt.yaml --output ./simulation/results/v05_systemc_integration_review/resp_before_wdt
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/resp_tie_watchdog_first.yaml --output ./simulation/results/v05_systemc_integration_review/resp_tie_watchdog_first
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/resp_tie_offer_first.yaml --output ./simulation/results/v05_systemc_integration_review/resp_tie_offer_first
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/resp_after_wdt.yaml --output ./simulation/results/v05_systemc_integration_review/resp_after_wdt
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/same_id_order.yaml --output ./simulation/results/v05_systemc_integration_review/same_id_order
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/different_id.yaml --output ./simulation/results/v05_systemc_integration_review/different_id
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/late_id_reuse.yaml --output ./simulation/results/v05_systemc_integration_review/late_id_reuse
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/read_retry_in.yaml --output ./simulation/results/v05_systemc_integration_review/read_retry_in
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/read_retry_out.yaml --output ./simulation/results/v05_systemc_integration_review/read_retry_out
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/read_side_effect.yaml --output ./simulation/results/v05_systemc_integration_review/read_side_effect
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/decerr_no_retry.yaml --output ./simulation/results/v05_systemc_integration_review/decerr_no_retry
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/retry_sticky_block.yaml --output ./simulation/results/v05_systemc_integration_review/retry_sticky_block
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/retry_link_down.yaml --output ./simulation/results/v05_systemc_integration_review/retry_link_down
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/quiesce_drops_retry.yaml --output ./simulation/results/v05_systemc_integration_review/quiesce_drops_retry
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/escalation_outstanding.yaml --output ./simulation/results/v05_systemc_integration_review/escalation_outstanding
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/no_rewrite_committed.yaml --output ./simulation/results/v05_systemc_integration_review/no_rewrite_committed
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/no_rewrite_unreached.yaml --output ./simulation/results/v05_systemc_integration_review/no_rewrite_unreached
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/software_store.yaml --output ./simulation/results/v05_systemc_integration_review/software_store
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/software_increment.yaml --output ./simulation/results/v05_systemc_integration_review/software_increment
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/recovery_retrain.yaml --output ./simulation/results/v05_systemc_integration_review/recovery_retrain
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/recovery_linkreset.yaml --output ./simulation/results/v05_systemc_integration_review/recovery_linkreset
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/recovery_linkerror.yaml --output ./simulation/results/v05_systemc_integration_review/recovery_linkerror
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/missing_wlast.yaml --output ./simulation/results/v05_systemc_integration_review/missing_wlast
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/missing_final_beat.yaml --output ./simulation/results/v05_systemc_integration_review/missing_final_beat
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/wlast_ready_low.yaml --output ./simulation/results/v05_systemc_integration_review/wlast_ready_low
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/delayed_final_beat.yaml --output ./simulation/results/v05_systemc_integration_review/delayed_final_beat
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/older_incomplete_same_id.yaml --output ./simulation/results/v05_systemc_integration_review/older_incomplete_same_id
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/different_id_while_stalled.yaml --output ./simulation/results/v05_systemc_integration_review/different_id_while_stalled
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/slverr_offered_held.yaml --output ./simulation/results/v05_systemc_integration_review/slverr_offered_held
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/partial_read_held.yaml --output ./simulation/results/v05_systemc_integration_review/partial_read_held
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/offer_held_through_wdt.yaml --output ./simulation/results/v05_systemc_integration_review/offer_held_through_wdt
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/offer_replace_probe.yaml --output ./simulation/results/v05_systemc_integration_review/offer_replace_probe
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/withheld_ready.yaml --output ./simulation/results/v05_systemc_integration_review/withheld_ready
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_commit_lost_resp.yaml --output ./simulation/results/v05_systemc_integration_review/min_commit_lost_resp
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_discard_before_commit.yaml --output ./simulation/results/v05_systemc_integration_review/min_discard_before_commit
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_retry_during_linkerror.yaml --output ./simulation/results/v05_systemc_integration_review/min_retry_during_linkerror
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_retry_sticky.yaml --output ./simulation/results/v05_systemc_integration_review/min_retry_sticky
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_same_id_recovery.yaml --output ./simulation/results/v05_systemc_integration_review/min_same_id_recovery
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_late_after_close.yaml --output ./simulation/results/v05_systemc_integration_review/min_late_after_close
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/min_recovery_occupied.yaml --output ./simulation/results/v05_systemc_integration_review/min_recovery_occupied
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/commit_after_min_cfg.yaml --output ./simulation/results/v05_systemc_integration_review/commit_after_min_cfg
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/defaults_no_retry.yaml --output ./simulation/results/v05_systemc_integration_review/defaults_no_retry
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/exclusive_no_retry.yaml --output ./simulation/results/v05_systemc_integration_review/exclusive_no_retry
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/per_id_fault.yaml --output ./simulation/results/v05_systemc_integration_review/per_id_fault
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/sens_delay_100.yaml --output ./simulation/results/v05_systemc_integration_review/sens_delay_100
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/sens_delay_1000.yaml --output ./simulation/results/v05_systemc_integration_review/sens_delay_1000
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/sens_wdt_long.yaml --output ./simulation/results/v05_systemc_integration_review/sens_wdt_long
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/sens_outstanding.yaml --output ./simulation/results/v05_systemc_integration_review/sens_outstanding
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/premature_guard.yaml --output ./simulation/results/v05_systemc_integration_review/premature_guard
+./build/ucie_sim --experiment v05_integrated --config ./simulation/results/v05_systemc_integration_review/configs/duplicate_probe.yaml --output ./simulation/results/v05_systemc_integration_review/duplicate_probe

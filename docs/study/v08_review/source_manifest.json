@@ -1,0 +1,42 @@
+{
+  "review_date": "2026-11-09",
+  "sources": {
+    "u2": {
+      "path": "./UCIe_Specification_rev2p0_ver1p0_final_2024Aug06_public_clean.pdf",
+      "pages": 516,
+      "sha256": "164e67913d0e206d97e3dc93aa3cc0a4f451ca219865d748a8f91934106361fa",
+      "document_revision": "UCIe Revision 2.0 Version 1.0, 06.08.2024"
+    },
+    "u3": {
+      "path": "./UCIe_Specification_rev3p0_ver1p0_final_2025Aug05_public_clean [website requests].pdf",
+      "pages": 587,
+      "sha256": "bdd661db28d99d1f7c0446b086558b5c6d24af68c9f247333e03dc3b8b905d85",
+      "document_revision": "UCIe Revision 3.0 Version 1.0, 05.08.2025"
+    },
+    "axi": {
+      "path": "./docs/specs/amba5/IHI0022L_amba_axi_protocol_spec.pdf",
+      "pages": 320,
+      "sha256": "20aa5f946df5fa97053689d705959b1ef6a90a88f845fa3b686a53311f680ac1",
+      "document_revision": "Arm IHI 0022 Issue L"
+    },
+    "axis": {
+      "path": "./docs/specs/amba5/IHI0051B_amba_axi_stream_protocol_spec.pdf",
+      "pages": 56,
+      "sha256": "477e232cd3dfb7b5e38370f8e6fb692361cb2321727e936a137c671a45acd2d0",
+      "document_revision": "Arm IHI 0051 Issue B"
+    },
+    "v8": {
+      "path": "./UCIe-S_AXI_Fehlerspezifikation_V8.pdf",
+      "pages": 24,
+      "sha256": "c813793e2e6f288e325e66c4c5f22a4e549cc88e56a8047fb3c2e47de276b320",
+      "document_revision": "Entwurf V0.8, 30.10.2026"
+    },
+    "axih": {
+      "path": "./docs/specs/amba5/IHI0022H_amba_axi_ace_protocol_spec.pdf",
+      "pages": 440,
+      "sha256": "7ceed43623b3bc9baf8ea3717bbcf68494dec1f6efd065b38a77c7241e7dc19d",
+      "document_revision": "ARM IHI 0022F.b (ID122117), 21.12.2017; filename incorrectly says H"
+    }
+  },
+  "scope": "Targeted original-standard review, not exhaustive conformance certification; no new simulation."
+}

@@ -1,0 +1,14 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 INCREMENT_COUNTER AXIS beats=1 sink=IMM
+2001.000 ns  AXIS manager begins packet T1
+2002.000 ns  TVALID&TREADY beat=0 tlast=1 bytes=16
+2004.000 ns  AoU packet ready
+2004.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2009.000 ns  remote endpoint receives AXIS segment
+2009.000 ns  remote TLAST accepted (reception only; not an application effect)
+2011.000 ns  AXIS sink accepts beat 0
+2015.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2015.000 ns  AXIS-IMM beat=0 bytes=16 effects=1
+2015.000 ns  AXIS settle fate_a=UNKNOWN commits=1

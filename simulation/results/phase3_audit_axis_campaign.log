@@ -1,0 +1,8 @@
+{
+  "automotive_all_pass": true,
+  "reference_all_pass": true,
+  "n_auto": 24,
+  "n_ref": 7,
+  "failed_auto": [],
+  "failed_ref": []
+}

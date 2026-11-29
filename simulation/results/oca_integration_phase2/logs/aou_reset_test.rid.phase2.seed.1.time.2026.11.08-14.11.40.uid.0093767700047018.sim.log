@@ -1,0 +1,257 @@
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/uvm-core/src/base/uvm_root.svh(476) @ 0: reporter [UVM/RELNOTES] 
+  ***********       IMPORTANT RELEASE NOTES         ************
+
+  This implementation of the UVM Library deviates from the 1800.2-2020
+  standard.  See the DEVIATIONS.md file contained in the release
+  for more details.
+
+----------------------------------------------------------------
+Accellera:1800.2:UVM:2020.3.1
+
+All copyright owners for this kit are listed in NOTICE.txt
+All Rights Reserved Worldwide
+----------------------------------------------------------------
+
+      (Specify +UVM_NO_RELNOTES to turn off this notice)
+
+UVM_INFO @ 0: reporter [RNTST] Running test aou_reset_test...
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(108) @ 0: uvm_test_top [aou_reset_test] DUT rules: AoU v0.7.1 Misc placement
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(141) @ 0: uvm_test_top [aou_reset_test] user_mode=const_per_txn
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(155) @ 0: uvm_test_top [aou_reset_test] remote wdata_first=5% beats=0 act_share=50% bulk_last=1 wresp_batch=0/300 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_agent.svh(46) @ 0: uvm_test_top.env.lsm [aou_lsm_agent] n_phy=1 active_phy=0 lat=[1:6] auto_bringup=1 clk_hold=1 sw_restart_delay=139
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(191) @ 0: uvm_test_top [aou_reset_test] running aou_reset_vseq
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_force_deact_chk.svh(94) @ 16500: uvm_test_top.env.force_chk [aou_t1_force_deact_chk] DeactivateReq bound after DEACTIVATE_FORCE: 296000
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 257500: reporter [aou_bringup_model] BRG_RESET -> BRG_WAIT_PRESENCE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 258500: reporter [aou_bringup_model] BRG_WAIT_PRESENCE -> BRG_WAKE_ASSERT
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 259500: reporter [aou_bringup_model] BRG_WAKE_ASSERT -> BRG_WAKE_WAIT_ACK
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 260500: reporter [aou_bringup_model] BRG_WAKE_WAIT_ACK -> BRG_REQ_ACTIVE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(189) @ 274500: uvm_test_top.env.lsm.drv [aou_lsm_driver] pl_state_sts LSM_RESET -> LSM_ACTIVE (0x1)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 275500: reporter [aou_bringup_model] BRG_REQ_ACTIVE -> BRG_ACTIVE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(129) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] FDI link Active
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 505000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=167
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 546500: reporter [aou_link_ctrl] AOU_LS_DISABLED -> AOU_LS_ACTIVATE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 560500: reporter [aou_link_ctrl] AOU_LS_ACTIVATE -> AOU_LS_ENABLED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(214) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activation complete
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 1/2: core reset while traffic
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(490) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] traffic AOU_T1_BOTH_DIRS n=20: AOU_T1_SEQ_RAND wr=50% lock=0% len=0..63 max_id=7 base=100000000 rps=1111 timing=kept
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_reset_agent.svh(132) @ 1039500: uvm_test_top.env.rst [aou_t1_reset_agent] asserting AOU_T1_RST_CORE reset for 20 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(103) @ 1080500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] reset: dropping partial flits (tx beat 3, rx beat 0)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(189) @ 1080500: uvm_test_top.env.lsm.drv [aou_lsm_driver] pl_state_sts LSM_ACTIVE -> LSM_RESET (0x0)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_env.svh(353) @ 1080500: uvm_test_top.env [aou_t1_env] reset: flushing the environment (AOU_T1_RST_CORE, bus reset 1)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 1080500: reporter [aou_link_ctrl] AOU_LS_ENABLED -> AOU_LS_DISABLED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 1114500: reporter [aou_bringup_model] BRG_RESET -> BRG_WAIT_PRESENCE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 1115500: reporter [aou_bringup_model] BRG_WAIT_PRESENCE -> BRG_WAKE_ASSERT
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 1116500: reporter [aou_bringup_model] BRG_WAKE_ASSERT -> BRG_WAKE_WAIT_ACK
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 1118500: reporter [aou_bringup_model] BRG_WAKE_WAIT_ACK -> BRG_REQ_ACTIVE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(189) @ 1130500: uvm_test_top.env.lsm.drv [aou_lsm_driver] pl_state_sts LSM_RESET -> LSM_ACTIVE (0x1)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 1131500: reporter [aou_bringup_model] BRG_REQ_ACTIVE -> BRG_ACTIVE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(129) @ 1625500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] FDI link Active
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1625500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=113
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 1666500: reporter [aou_link_ctrl] AOU_LS_DISABLED -> AOU_LS_ACTIVATE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 1682500: reporter [aou_link_ctrl] AOU_LS_ACTIVATE -> AOU_LS_ENABLED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(214) @ 1685000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activation complete
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1734500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(490) @ 1734500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] traffic AOU_T1_BOTH_DIRS n=20: AOU_T1_SEQ_RAND wr=50% lock=0% len=0..63 max_id=7 base=100000000 rps=1111 timing=kept
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2618500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 2618500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 2/2: core reset while traffic
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(490) @ 2618500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] traffic AOU_T1_BOTH_DIRS n=20: AOU_T1_SEQ_RAND wr=50% lock=0% len=0..63 max_id=7 base=100000000 rps=1111 timing=kept
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_reset_agent.svh(132) @ 2790500: uvm_test_top.env.rst [aou_t1_reset_agent] asserting AOU_T1_RST_CORE reset for 20 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(103) @ 2830500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] reset: dropping partial flits (tx beat 3, rx beat 3)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(189) @ 2830500: uvm_test_top.env.lsm.drv [aou_lsm_driver] pl_state_sts LSM_ACTIVE -> LSM_RESET (0x0)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_env.svh(353) @ 2830500: uvm_test_top.env [aou_t1_env] reset: flushing the environment (AOU_T1_RST_CORE, bus reset 1)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 2830500: reporter [aou_link_ctrl] AOU_LS_ENABLED -> AOU_LS_DISABLED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_env.svh(385) @ 2830500: uvm_test_top.env [aou_t1_env] reset aborted 14 transactions
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_l1_pump_seq.svh(49) @ 2831500: uvm_test_top.env.fdi0.sqr@@pump [aou_t1_l1_pump_seq] flit built before a reset dropped
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 2863500: reporter [aou_bringup_model] BRG_RESET -> BRG_WAIT_PRESENCE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 2864500: reporter [aou_bringup_model] BRG_WAIT_PRESENCE -> BRG_WAKE_ASSERT
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 2865500: reporter [aou_bringup_model] BRG_WAKE_ASSERT -> BRG_WAKE_WAIT_ACK
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 2870500: reporter [aou_bringup_model] BRG_WAKE_WAIT_ACK -> BRG_REQ_ACTIVE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(189) @ 2885500: uvm_test_top.env.lsm.drv [aou_lsm_driver] pl_state_sts LSM_RESET -> LSM_ACTIVE (0x1)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_bringup_model.svh(232) @ 2886500: reporter [aou_bringup_model] BRG_REQ_ACTIVE -> BRG_ACTIVE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(129) @ 3375500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] FDI link Active
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 3375500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_REMOTE AOU_T1_SIMULTANEOUS gap=103
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 3375500: reporter [aou_link_ctrl] AOU_LS_DISABLED -> AOU_LS_ACTIVATE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_status.svh(259) @ 3383500: uvm_test_top.env.status [aou_t1_status] INT_ACTIVATE_START asserted
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_sw_isr.svh(183) @ 3383500: uvm_test_top.env.sw_isr [aou_t1_sw_isr]   INT_ACTIVATE_START: setting   ACTIVATE_START
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 3415500: reporter [aou_link_ctrl] AOU_LS_ACTIVATE -> AOU_LS_ENABLED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(214) @ 3421500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activation complete
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 3471500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(490) @ 3471500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] traffic AOU_T1_BOTH_DIRS n=20: AOU_T1_SEQ_RAND wr=50% lock=0% len=0..63 max_id=7 base=100000000 rps=1111 timing=kept
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 13334500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 13334500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_sw_isr.svh(81) @ 13334500: uvm_test_top.env.sw_isr [aou_t1_sw_isr] local managers: no new requests
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 13334500: reporter [aou_link_ctrl] AOU_LS_ENABLED -> AOU_LS_DEACTIVATE
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_status.svh(259) @ 13341500: uvm_test_top.env.status [aou_t1_status] INT_DEACTIVATE_START asserted
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_sw_isr.svh(183) @ 13341500: uvm_test_top.env.sw_isr [aou_t1_sw_isr] INT_DEACTIVATE_START: setting DEACTIVATE_START
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_rx_fifo_chk.svh(169) @ 13363500: uvm_test_top.env.rx_fifo_chk [aou_t1_rx_fifo_chk] DeactivateReq 95 cycles after the DUT's last credited message (TIME_OUT_VALUE 0: 8)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_link_ctrl.svh(251) @ 13363500: reporter [aou_link_ctrl] AOU_LS_DEACTIVATE -> AOU_LS_DISABLED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_sw_isr.svh(81) @ 13375000: uvm_test_top.env.sw_isr [aou_t1_sw_isr] local managers: issuing again
+UVM_WARNING /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 13626500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_attr_chk.svh(612) @ 13626500: uvm_test_top.env.attr_chk [aou_t1_attr_chk] matched L2R/R2L 66/92, exclusive responses compared 0/0, unmatched far 1/0 requester 0/0; FLEX values checked: DUT messages 638, USER the DUT presented 737; WriteReq sizes checked 38, unmatched WriteReq 0 S-port write 0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_crd_block_chk.svh(168) @ 13626500: uvm_test_top.env.crd_blk [aou_t1_crd_block_chk] 0 ID-mismatch blocks seen, 0 credited messages within the slack, T1-E20 0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_crd_flow_chk.svh(764) @ 13626500: uvm_test_top.env.crd_chk [aou_t1_crd_flow_chk] longest eligible stall per class (cycles; WREQ RREQ WDATA RDATA WRESP): '{'h3, 'h6, 'h0, 'h3, 'h8}; T1-C01 0, T1-C02 0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_crd_flow_chk.svh(770) @ 13626500: uvm_test_top.env.crd_chk [aou_t1_crd_flow_chk] longest per-RP wait per class (cycles; WREQ RREQ WDATA RDATA WRESP): 5 14 0 10 13 on RPs 0 0 0 0 0; T1-C43 0 (bound 500)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_crd_flow_chk.svh(773) @ 13626500: uvm_test_top.env.crd_chk [aou_t1_crd_flow_chk] longest per-RP wait per class ended at (WREQ RREQ WDATA RDATA WRESP): 12845000 1815000 0 3501000 652000
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 13626500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 2475 TX, 347 RX flits, 41 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_fdi_chk_adapter.svh(197) @ 13626500: uvm_test_top.env.fdi_chk [aou_fdi_chk_adapter] AOU_FDI_CHECKER: LP flits=2113 PL flits=134 reports='{'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0, 'h0} late credit flits LP=0 PL=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/l3/aou_l3_agent.svh(303) @ 13626500: uvm_test_top.env.l3 [aou_l3_agent] uvm_test_top.env.l3: state=AOU_LS_DISABLED tx flits/msgs=349/768 rx flits/msgs=2475/682 wr=38 rd=34 rules: none
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_lp_cfg_chk.svh(77) @ 13626500: uvm_test_top.env.lp_cfg_chk [aou_t1_lp_cfg_chk] 1 LP-mode configuration changes while DISABLED, 0 reports
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_monitor.svh(191) @ 13626500: uvm_test_top.env.lsm.mon [aou_lsm_monitor] bringup model: final state BRG_ACTIVE, 0 mismatches
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 13626500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 51 writes, 41 reads, 51 zero-cycle B, 7 zero-cycle R
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_mo_chk.svh(339) @ 13626500: uvm_test_top.env.mo_chk [aou_t1_mo_chk] RP0 M port: at most 1 of 32 writes and 10 of 32 reads in service (1 write and 10 read bursts outstanding; 0/0 bursts matched no request, 0/0 responses no burst)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/apb/aou_apb_monitor.svh(75) @ 13626500: uvm_test_top.env.regs.apb.mon [aou_apb_monitor] 29 APB transfers observed
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_rp_map_chk.svh(496) @ 13626500: uvm_test_top.env.rp_map [aou_t1_rp_map_chk] mapping disabled (ASYMMETRIC_RP_PROC_CON 1c8, DEST_RP 3210): 39 WriteReq (0 merged), 34 ReadReq (0 merged) matched to their ports, 0 errors
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_rx_align_chk.svh(118) @ 13626500: uvm_test_top.env.rx_align [aou_t1_rx_align_chk] 347 delivered flits matched by the DUT's MsgCredit, 0 of abandoned flits taken
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_rx_granule_chk.svh(173) @ 13626500: uvm_test_top.env.rx_gran [aou_t1_rx_granule_chk] 624 RX store messages matched the wire granules, 0 mismatched, 15 dropped at resets, 0 not popped                
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 13626500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 38 writes, 28 reads, 0 zero-cycle B, 0 zero-cycle R
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 13626500: uvm_test_top.env.sb [aou_scoreboard] local->remote 38 writes 28 reads; remote->local 41 writes 39 reads; 92 at M ports; 0 error responses; 0 mismatches; 14 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 13626500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=1 INT_DEACTIVATE_START=1 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 13626500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/env/aou_t1_wr_order_chk.svh(82) @ 13626500: uvm_test_top.env.wr_order [aou_t1_wr_order_chk] 39 WriteReq, 239 WriteData from the DUT; DP-R10 0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 13626500: uvm_test_top [aou_reset_test] UVM TEST PASSED
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R1 aou_unpacker checks=2475 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R11 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R11 aou_unpacker checks=682 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R12 aou_unpacker checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R13 aou_l3_model checks=318 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R14 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R14 aou_unpacker checks=3146 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R16 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R16 aou_l3_model checks=671 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R21 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R24 aou_l3_model checks=15 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R26 aou_l3_model checks=1207 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R28 aou_l3_model checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R29 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R29 aou_l3_model checks=536 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R3 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R3 aou_unpacker checks=682 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R30 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R30 aou_l3_model checks=671 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R33 aou_l3_model checks=1 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R34 aou_l3_model checks=73 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R36 aou_l3_model checks=1 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R37 aou_t1_status checks=4 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R4 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R4 aou_unpacker checks=682 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R40 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R40 aou_l3_model checks=8 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R45 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R5 aou_unpacker checks=116 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R6 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R6 aou_unpacker checks=8 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R8 aou_unpacker checks=8 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R9 aou_fdi_chk_adapter checks=2247 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER AOU-R9 aou_unpacker checks=2475 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER DP-R05 aou_t1_attr_chk checks=66 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER DP-R06 aou_t1_attr_chk checks=92 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER DP-R08 aou_t1_attr_chk checks=146 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER DP-R09 aou_t1_attr_chk checks=38 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER DP-R10 aou_t1_wr_order_chk checks=239 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER DP-R12 aou_t1_attr_chk checks=146 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M01 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M02 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M03 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M04 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M05 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M06 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-M07 aou_bringup_model checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R01 aou_fdi_monitor checks=9906 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R02 aou_fdi_monitor checks=9219 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R05 aou_fdi_monitor checks=41 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R07 aou_fdi_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R14 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R15 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R16 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R18 aou_lsm_driver checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R18 aou_lsm_monitor checks=6 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R19 aou_lsm_driver checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R19 aou_lsm_monitor checks=6 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R25 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R26 aou_lsm_driver checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R26 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R28 aou_lsm_driver checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R28 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R33 aou_lsm_driver checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R33 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R35 aou_fdi_monitor checks=1473 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R42 aou_fdi_monitor checks=11696 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R43 aou_fdi_monitor checks=2477 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R44 aou_fdi_monitor checks=84 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R45 aou_fdi_monitor checks=2475 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R46 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R47 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FDI-R56 aou_lsm_monitor checks=3 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FEAT-R22 aou_t1_mo_chk checks=80 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FEAT-R27 aou_t1_wdt_chk checks=13338 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER FEAT-R29 aou_t1_rp_map_chk checks=73 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-C02 aou_t1_crd_flow_chk checks=33 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-C40 aou_l3_model checks=536 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-C41 aou_t1_rx_fifo_chk checks=23236 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-C42 aou_t1_rx_align_chk checks=347 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-C43 aou_t1_crd_flow_chk checks=152 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-C44 aou_t1_rx_granule_chk checks=624 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-L40 aou_t1_rx_fifo_chk checks=6 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-L46 aou_t1_rx_fifo_chk checks=1 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-LP03 aou_t1_lp_cfg_chk checks=1 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/uvm/tests/aou_base_test.svh(249) @ 13626500: uvm_test_top [aou_reset_test] RULE-LEDGER T1-T01 aou_base_test checks=1 fires=0
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/uvm-core/src/base/uvm_report_catcher.svh(720) @ 13626500: reporter [UVM/REPORT/CATCHER] 
+--- UVM Report catcher Summary ---
+
+
+Number of demoted UVM_FATAL reports  :    0
+Number of demoted UVM_ERROR reports  :    0
+Number of demoted UVM_WARNING reports:    0
+Number of caught UVM_FATAL reports   :    0
+Number of caught UVM_ERROR reports   :    0
+Number of caught UVM_WARNING reports :    0
+
+UVM_INFO /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/uvm-core/src/base/uvm_report_server.svh(1009) @ 13626500: reporter [UVM/REPORT/SERVER] 
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  183
+UVM_WARNING :    1
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[RNTST]     1
+[SEQPRTZMB]     1
+[UVM/RELNOTES]     1
+[UVM/REPORT/CATCHER]     1
+[aou_apb_monitor]     1
+[aou_axi_monitor]     2
+[aou_bringup_model]    15
+[aou_fdi_chk_adapter]     1
+[aou_fdi_monitor]     3
+[aou_l3_agent]     1
+[aou_link_ctrl]    10
+[aou_lsm_agent]     1
+[aou_lsm_driver]     5
+[aou_lsm_monitor]     1
+[aou_reset_test]    91
+[aou_reset_vseq]    20
+[aou_scoreboard]     1
+[aou_t1_attr_chk]     1
+[aou_t1_crd_block_chk]     1
+[aou_t1_crd_flow_chk]     3
+[aou_t1_env]     4
+[aou_t1_force_deact_chk]     1
+[aou_t1_l1_pump_seq]     1
+[aou_t1_lp_cfg_chk]     1
+[aou_t1_mo_chk]     1
+[aou_t1_reset_agent]     2
+[aou_t1_rp_map_chk]     1
+[aou_t1_rx_align_chk]     1
+[aou_t1_rx_fifo_chk]     1
+[aou_t1_rx_granule_chk]     1
+[aou_t1_status]     3
+[aou_t1_sw_isr]     4
+[aou_t1_sw_reset_chk]     1
+[aou_t1_wr_order_chk]     1
+
+- /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/.deps/uvm-core/src/base/uvm_root.svh:633: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 14us; walltime 4.872 s; speed 2.797 us/s
+- Verilator: cpu 2.074 s on 1 threads; allocated 53 MB

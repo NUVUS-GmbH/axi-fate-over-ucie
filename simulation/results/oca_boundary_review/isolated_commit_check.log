@@ -1,0 +1,46 @@
+-- The CXX compiler identification is AppleClang 17.0.0.17000013
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found PkgConfig: /opt/homebrew/bin/pkg-config (found version "3.0.1")
+-- Checking for module 'systemc'
+--   Found systemc, version 3.0.2
+-- Found Python3: /opt/homebrew/Frameworks/Python.framework/Versions/3.14/bin/python3.14 (found version "3.14.7") found components: Interpreter
+-- Configuring done (0.7s)
+-- Generating done (0.0s)
+-- Build files have been written to: /var/folders/1h/qbmh2ljn4h14dw_wzz1ht4dm0000gn/T/oca-commit-check-shu840ms/build
+[ 66%] Building CXX object CMakeFiles/oca_profile_sim.dir/src/oca/main.cpp.o
+[ 66%] Building CXX object CMakeFiles/oca_profile_sim.dir/src/oca/reference_profile.cpp.o
+In file included from /var/folders/1h/qbmh2ljn4h14dw_wzz1ht4dm0000gn/T/oca-commit-check-shu840ms/src/oca/main.cpp:1:
+/var/folders/1h/qbmh2ljn4h14dw_wzz1ht4dm0000gn/T/oca-commit-check-shu840ms/src/oca/reference_profile.hpp:17:3: warning: 'sc_has_process_used' is deprecated: SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress. [-Wdeprecated-declarations]
+In file included from /var/folders/1h/qbmh2ljn4h14dw_wzz1ht4dm0000gn/T/oca-commit-check-shu840ms/src/oca/reference_profile.cpp:1:
+/var/folders/1h/qbmh2ljn4h14dw_wzz1ht4dm0000gn/T/oca-commit-check-shu840ms/src/oca/reference_profile.hpp:17:3: warning: 'sc_has_process_used' is deprecated: SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress. [-Wdeprecated-declarations]
+   17 |   SC_HAS_   17 |   SC_HAS_PROCESS(ReferenceProfile);
+      |   ^
+PROCESS(ReferenceProfile);
+      |   ^
+/opt/homebrew/Cellar/systemc/3.0.2/include/sysc/kernel/sc_module.h:418:28: note: expanded from macro 'SC_HAS_PROCESS'
+/opt/homebrew/Cellar/systemc/3.0.2/include/sysc/kernel/sc_module.h:418:28: note: expanded from macro 'SC_HAS_PROCESS'
+  418 |     static_assert(sc_core::sc_has_process_used, "no-op to avoid stray ';'")
+      |                            ^
+  418 |     static_assert(sc_core::sc_has_process_used, "no-op to avoid stray ';'")
+      |                            ^
+/opt/homebrew/Cellar/systemc/3.0.2/include/sysc/kernel/sc_module.h:413:7: note: 'sc_has_process_used' has been explicitly marked deprecated here
+/opt/homebrew/Cellar/systemc/3.0.2/include/sysc/kernel/sc_module.h:413:7: note: 'sc_has_process_used' has been explicitly marked deprecated here
+  413 |     [[deprecated("SC_HAS_PROCESS(user_module_nam  413 |     e) is obsolete in[[depr IEEE 1666-202ecated("SC_HAS_PROCESS(user_module_name) is obsolete in IEEE 1666-2023, define SC_ALLOW_DEPRECATED_IEEE_API to suppress.")]]
+      |       ^
+3, define SC_ALLOW_DEPRECATED_IEEE_API to suppress.")]]
+      |       ^
+1 warning generated.
+1 warning generated.
+[100%] Linking CXX executable oca_profile_sim
+[100%] Built target oca_profile_sim
+Test project /var/folders/1h/qbmh2ljn4h14dw_wzz1ht4dm0000gn/T/oca-commit-check-shu840ms/build
+    Start 47: oca_profile_contracts
+1/1 Test #47: oca_profile_contracts ............   Passed    0.41 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   0.41 sec

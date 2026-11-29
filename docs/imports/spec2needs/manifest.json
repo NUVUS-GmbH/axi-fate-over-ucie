@@ -1,0 +1,111 @@
+{
+  "retrieved_on": "2026-11-27",
+  "service": "https://spec2needs.vercel.app/api/mcp",
+  "method": "export_requirements",
+  "snapshot_kind": "local-content-hash",
+  "snapshot_note": "download_requirements_rst failed querying requirement_snapshots; these are live exports pinned locally, not server-versioned snapshots. ucie20 and axi_issue_l were re-exported on 2026-11-29 with export_requirements after new requirements were added; their per-spec retrieved_on overrides the top-level date. project_v05 received eight requirements on 2026-11-29: they are written in the current export layout at their sorted positions, while its earlier 54 blocks keep the older layout. axis_issue_b received STR_015 on 2026-11-29 in the current layout; its 14 earlier blocks keep the older layout. pcie60 was created and exported on 2026-11-29 in the current layout. AoU 0.8 was added on 2026-11-29 using immutable server snapshot version 1; its per-spec method and version override the legacy export method. The sha256 field hashes the complete local RST file; service_content_hash preserves the service hash. systemc was created and exported on 2026-11-29 in the current layout.",
+  "implementation_revision": "9f3e696ad79475f11e79b1e9f2c1648b034230da",
+  "specs": [
+    {
+      "slug": "project_v08",
+      "title": "Project draft V0.8 delta",
+      "project_id": "3649f044-e5e0-466d-9c23-3cd37ab7d4ca",
+      "source_name": "UCIe-S AXI Fehlerspezifikation Entwurf V0.8",
+      "description": "Delta from Entwurf V0.5 to V0.8: AXI-ID to TID/TDEST (section 5.7), outstanding-transaction sizing (section 5.8), and direct AXI-Stream attachment to FDI (section 5.9), plus the V0.8 wording changes to WDT-04 and EXC-07. Unchanged V0.5 requirements stay on the V0.5 spec.",
+      "file": "project_v08.rst",
+      "requirement_count": 34,
+      "sha256": "48351125a186d906a14d14a3f6b154904f46c1cd94d7ad5323812497d9bcf961"
+    },
+    {
+      "slug": "project_v05",
+      "title": "Project draft V0.5",
+      "project_id": "90e00fde-f949-4477-9a93-8ff30e2bb472",
+      "source_name": "UCIe-S AXI Fehlerspezifikation Entwurf V0.5",
+      "description": "Project draft, 30 Oct 2026, 18 pages. Requirement inventory for the UCIe-S AXI bridge. Normative UCIe and Arm rules stay on their own specs.",
+      "file": "project_v05.rst",
+      "requirement_count": 62,
+      "sha256": "6afee3da9811b833db504c548b3adbe7a2b812dbd003aa639788cabe06f68012",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "slug": "ucie20",
+      "title": "UCIe 2.0",
+      "project_id": "38ca4f64-47a6-4243-b1d7-d330b28248f5",
+      "source_name": "UCIe_Specification_rev2p0_ver1p0_final_2024Aug06_public_clean",
+      "description": null,
+      "file": "ucie20.rst",
+      "requirement_count": 31,
+      "sha256": "5a50745ee2caba093b35efd809205e7df21622f0056283e2e141b8e95c43630b",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "slug": "ucie30",
+      "title": "UCIe 3.0",
+      "project_id": "4d861fe0-351c-4042-9357-3b1f167e97a6",
+      "source_name": "UCIe_Specification_rev3p0_ver1p0_final_2025Aug05_public_clean",
+      "description": null,
+      "file": "ucie30.rst",
+      "requirement_count": 4,
+      "sha256": "752fb504f61b595ee581b57b422a9a0882b45a9d348655f63cb88c500b0761e1"
+    },
+    {
+      "slug": "axi_issue_l",
+      "title": "AMBA AXI Issue L",
+      "project_id": "cd090a86-2068-421f-a506-829a1cd71d9f",
+      "source_name": "IHI0022L_amba_axi_protocol_spec",
+      "description": null,
+      "file": "axi_issue_l.rst",
+      "requirement_count": 20,
+      "sha256": "eccff1c3f7cfd641f1117685259801e8152976ce533af2ba479a2e440c0451b6",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "slug": "axis_issue_b",
+      "title": "AMBA AXI-Stream Issue B",
+      "project_id": "3a249ba5-da23-4bd2-aa76-d412ad2f282a",
+      "source_name": "IHI0051B_amba_axi_stream_protocol_spec",
+      "description": null,
+      "file": "axis_issue_b.rst",
+      "requirement_count": 15,
+      "sha256": "77cc343b1d5b13c2bfa94e2e568b52385b85bbc4741fbbeb34dd31fbd1154664",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "slug": "pcie60",
+      "title": "PCI Express Base 6.0",
+      "project_id": "35e6cc2f-8614-4f20-ba24-8f6324d35305",
+      "source_name": "PCI-Express-Base-Specification-Revision-6.0",
+      "description": "Flit Mode Ack/Nak and replay rules (section 4.2.3.4.2.1) that UCIe 2.0 section 3.8 incorporates by reference.",
+      "file": "pcie60.rst",
+      "requirement_count": 5,
+      "sha256": "17155403335930d6b661f8bf3b96f617f3d83c4e2b83d54c8027e35be9a46640",
+      "retrieved_on": "2026-11-29"
+    },
+    {
+      "slug": "aou08",
+      "title": "AoU 0.8",
+      "project_id": "ddeb4363-7f3d-43e0-9f1f-c405bef914f5",
+      "source_name": "AXI over UCIe (AoU) Specification, Revision 0.8 from Open Chiplet Atlas",
+      "description": "25 specification-derived draft requirements and 3 explicitly project-derived OCA evidence constraints. Source associations allocate implementation gaps; they do not establish compliance.",
+      "file": "aou08.rst",
+      "requirement_count": 28,
+      "sha256": "50db9b066b2cb6f123bc5686c4fffe4254e4d90dcd7f22dcc8c2f291fa4e5cb7",
+      "retrieved_on": "2026-11-29",
+      "method": "download_requirements_rst",
+      "snapshot_version": 1,
+      "snapshot_uri": "spec2needs://specs/ddeb4363-7f3d-43e0-9f1f-c405bef914f5/requirements/1.rst",
+      "service_content_hash": "55423e2ba7d1c64f9020c22efd5c50ca381e7693cbe8b787d847644ca117f1f1"
+    },
+    {
+      "slug": "systemc",
+      "title": "SystemC IEEE 1666-2023",
+      "project_id": "b9c79618-cc87-4e67-a721-c77f3a5e535d",
+      "source_name": "1666-2023",
+      "description": "Kernel rules the simulator relies on as a SystemC application: time resolution, thread processes, wait and event notification, sc_start/sc_stop, and sc_unwind_exception.",
+      "file": "systemc.rst",
+      "requirement_count": 9,
+      "sha256": "46816d16cf46196a4f87c1a66a2bbe6ab6b9b08ccdf5e8a08a5b3a50d77ee4f0",
+      "retrieved_on": "2026-11-29"
+    }
+  ]
+}

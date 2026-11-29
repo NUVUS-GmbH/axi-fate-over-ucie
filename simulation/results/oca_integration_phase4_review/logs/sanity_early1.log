@@ -1,0 +1,26 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+PAIR activation cycles 331 361 early 1
+PAIR_OFFER_RULE rise=1 hold=0 gapless=1 idle=0
+TRACE die0 aw=422 acc_at_aw=239 maw=437 mwlast=437 mb=470 b_offer=-1 b_hs=424
+TRACE die1 aw=425 acc_at_aw=235 maw=440 mwlast=440 mb=473 b_offer=-1 b_hs=427
+PAIR_SUM scn=early1 cyc=551 err=0 early=1 max_ost=2
+PAIR_AXI d0 aw=1 wbeat=1 wlast=1 b_hs=1 b_okay=1 b_offer=1 ar=1 rbeat=1 rlast=1 r_hs=1 r_okay=1 r_offer=1
+PAIR_AXI d1 aw=1 wbeat=1 wlast=1 b_hs=1 b_okay=1 b_offer=1 ar=1 rbeat=1 rlast=1 r_hs=1 r_okay=1 r_offer=1
+PAIR_TGT d0 aw=1 wlast=1 b=1 ar=1 rlast=1  d1 aw=1 wlast=1 b=1 ar=1 rlast=1
+PAIR_FDI acc=368,361 del=360,367 trdy_block=0,0 occ=1 left=1,1 lp=11 cancel=0 stallreq=0
+PAIR_RESP d0 b=1,0,0,0 unexp=0 r=1,0,0,0 runexp=0 mb=1,0,0,0 mr=1,0,0,0
+PAIR_OFFER d0 b_offer=1 b_rise=1 b_gapless=0 b_hold=0 b_unstable=0 r_offer=1 r_rise=1 r_gapless=0 r_hold=0 r_unstable=0 mr_offer=1 mr_rise=1 mr_gapless=0
+PAIR_CORR d0 slot=0 id=0 addr=0000000000001000 aw=422 b=424 bid=0 mw=437 effect=437 mem_effect=437 same=1
+PAIR_RESP d1 b=1,0,0,0 unexp=0 r=1,0,0,0 runexp=0 mb=1,0,0,0 mr=1,0,0,0
+PAIR_OFFER d1 b_offer=1 b_rise=1 b_gapless=0 b_hold=0 b_unstable=0 r_offer=1 r_rise=1 r_gapless=0 r_hold=0 r_unstable=0 mr_offer=1 mr_rise=1 mr_gapless=0
+PAIR_CORR d1 slot=0 id=0 addr=0000000000008000 aw=425 b=427 bid=0 mw=440 effect=440 mem_effect=440 same=1
+PAIR_EARLY b_before_tgt=1,1 b_cyc=424,427 mwlast_cyc=440,437 hold_b=0 hold_r=0
+PAIR_CHK en0=7fff viol0=0 flit0=91/89 en1=7fff viol1=0 flit1=90/91 int_early=00 int_wdt=00
+PAIR PASS
+- ./simulation/oca_integration/phase3/tb/tb_aou_pair.sv:1580: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 581ns; walltime 0.038 s; speed 15.219 us/s
+- Verilator: cpu 0.032 s on 1 threads; allocated 7 MB

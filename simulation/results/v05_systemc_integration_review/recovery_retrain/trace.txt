@@ -1,0 +1,58 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 MEMORY_WRITE
+2000.000 ns  Guest A creates T2 MEMORY_WRITE
+2001.000 ns  AW_VALID
+2002.000 ns  AW_HS
+2002.000 ns  v05 address handshake T1
+2002.000 ns  W_VALID_0
+2002.000 ns  W_LAST_OFFERED
+2003.000 ns  W_HS_0
+2003.000 ns  W_LAST
+2003.000 ns  AW_VALID
+2004.000 ns  AW_HS
+2004.000 ns  v05 address handshake T2
+2004.000 ns  W_VALID_0
+2005.000 ns  AoU packet ready
+2005.000 ns  W_HS_0
+2005.000 ns  W_VALID_1
+2005.000 ns  W_LAST_OFFERED
+2005.000 ns  format transport TX begins v05_logical=0 v05_attempt=0 attempt_generation=1 bridge_generation=1 axi_id=50 sysc_id=1
+2005.000 ns  fault 12 at TRANSMITTING
+2005.000 ns  RETRAIN
+2005.000 ns  UCIe enters Retrain
+2005.000 ns  AoU remains enabled across Retrain (FDI link-down is not signaled)
+2006.000 ns  W_HS_1
+2006.000 ns  W_LAST
+2008.000 ns  AoU packet ready
+2012.000 ns  remote endpoint receives the request
+4005.000 ns  Retrain completes and both adapters return to Active
+4005.000 ns  ACTIVE
+4005.000 ns  [SPEC] replay timeout reached (REPLAY_TIMEOUT_FLIT_COUNT >= 375, UCIe 2.0 3.8)
+4012.000 ns  duplicate request suppressed
+4016.000 ns  duplicate request suppressed
+4017.000 ns  format transport TX begins v05_logical=1 v05_attempt=1 attempt_generation=2 bridge_generation=2 axi_id=51 sysc_id=2
+4022.000 ns  target accepts T1
+4024.000 ns  remote endpoint receives the request
+4026.000 ns  v05_logical=0 v05_attempt=0 attempt_generation=1 axi_id=50 sysc_id=1
+4026.000 ns  ARCHITECTURAL COMMIT
+4026.000 ns  memory write
+4028.000 ns  response created
+4030.000 ns  response queued
+4030.000 ns  format response TX begins v05_logical=0 v05_attempt=0 attempt_generation=1 bridge_generation=1 axi_id=50 sysc_id=1
+4032.000 ns  target accepts T2
+4036.000 ns  v05_logical=1 v05_attempt=1 attempt_generation=2 axi_id=51 sysc_id=2
+4036.000 ns  ARCHITECTURAL COMMIT
+4036.000 ns  memory write
+4037.000 ns  response received by the initiating AoU
+4037.000 ns  B_VALID
+4038.000 ns  response created
+4038.000 ns  B_HS
+4038.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 1
+4040.000 ns  response queued
+4040.000 ns  format response TX begins v05_logical=1 v05_attempt=1 attempt_generation=2 bridge_generation=2 axi_id=51 sysc_id=2
+4047.000 ns  response received by the initiating AoU
+4047.000 ns  B_VALID
+4048.000 ns  B_HS
+4048.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 1

@@ -1,0 +1,28 @@
+# Historical-header control with Format 6 optional bytes zeroed.
+# Isolates the optional-byte policy from the new bridge encoding.
+# The 8-byte header remains a model assumption.
+
+format:
+  profile: opaque_format6_zero
+  executable: true
+  number: 6
+  optional_bytes: zero
+  bridge_encoding: opaque_header
+  bridge_header_bytes: 8
+  delivery: full
+  mapping: separate
+  kind: mm_write
+  fdi_width_bits: 512
+  link_width: 16
+  speed_gts: 32
+  buffer_mode: flit_slots
+  buffer_flits: 8
+  outstanding: 1
+  single_inflight: false
+  fault: none
+  data_bytes: 16
+
+provenance:
+  role: optional-policy-control
+  bridge_header_bytes: model-assumption
+  optional_bytes_zero: project-defined

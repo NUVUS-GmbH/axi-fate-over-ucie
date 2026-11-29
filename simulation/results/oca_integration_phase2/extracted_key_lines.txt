@@ -1,0 +1,541 @@
+
+===== aou_dp_random_test.rid.phase2-dp-stall.seed.1.time.2026.11.08-14.21.09.uid.6902742300066880 =====
+22: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=6 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+33: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+38: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 5606500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+39: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 5706500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+45: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 5706500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 934 TX, 1026 RX flits, 112 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+50: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 5706500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 176 writes, 196 reads, 68 zero-cycle B, 7 zero-cycle R
+56: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 5706500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 153 writes, 147 reads, 0 zero-cycle B, 0 zero-cycle R
+57: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 5706500: uvm_test_top.env.sb [aou_scoreboard] local->remote 153 writes 147 reads; remote->local 148 writes 152 reads; 372 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+58: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 5706500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+59: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 5706500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+61: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 5706500: uvm_test_top [aou_dp_random_test] UVM TEST PASSED
+149: Number of demoted UVM_FATAL reports  :    0
+150: Number of demoted UVM_ERROR reports  :    0
+151: Number of demoted UVM_WARNING reports:    0
+152: Number of caught UVM_FATAL reports   :    0
+153: Number of caught UVM_ERROR reports   :    0
+154: Number of caught UVM_WARNING reports :    0
+161: UVM_WARNING :    1
+162: UVM_ERROR :    0
+163: UVM_FATAL :    0
+
+===== aou_dp_random_test.rid.phase2.seed.1.time.2026.11.08-14.11.20.uid.8039170700045979 =====
+22: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=6 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+33: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+38: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 5934500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+39: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 6034500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+45: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 6034500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 992 TX, 1057 RX flits, 126 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+50: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 6034500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 176 writes, 196 reads, 0 zero-cycle B, 0 zero-cycle R
+56: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 6034500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 153 writes, 147 reads, 0 zero-cycle B, 0 zero-cycle R
+57: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 6034500: uvm_test_top.env.sb [aou_scoreboard] local->remote 153 writes 147 reads; remote->local 148 writes 152 reads; 372 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+58: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 6034500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+59: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 6034500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+61: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 6034500: uvm_test_top [aou_dp_random_test] UVM TEST PASSED
+149: Number of demoted UVM_FATAL reports  :    0
+150: Number of demoted UVM_ERROR reports  :    0
+151: Number of demoted UVM_WARNING reports:    0
+152: Number of caught UVM_FATAL reports   :    0
+153: Number of caught UVM_ERROR reports   :    0
+154: Number of caught UVM_WARNING reports :    0
+161: UVM_WARNING :    1
+162: UVM_ERROR :    0
+163: UVM_FATAL :    0
+
+===== aou_dp_random_test.rid.phase2.seed.1.time.2026.11.08-14.11.24.uid.8497746600046147 =====
+22: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=6 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+33: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+38: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 5606500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+39: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 5706500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+45: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 5706500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 934 TX, 1026 RX flits, 112 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+50: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 5706500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 176 writes, 196 reads, 68 zero-cycle B, 7 zero-cycle R
+56: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 5706500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 153 writes, 147 reads, 0 zero-cycle B, 0 zero-cycle R
+57: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 5706500: uvm_test_top.env.sb [aou_scoreboard] local->remote 153 writes 147 reads; remote->local 148 writes 152 reads; 372 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+58: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 5706500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+59: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 5706500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+61: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 5706500: uvm_test_top [aou_dp_random_test] UVM TEST PASSED
+149: Number of demoted UVM_FATAL reports  :    0
+150: Number of demoted UVM_ERROR reports  :    0
+151: Number of demoted UVM_WARNING reports:    0
+152: Number of caught UVM_FATAL reports   :    0
+153: Number of caught UVM_ERROR reports   :    0
+154: Number of caught UVM_WARNING reports :    0
+161: UVM_WARNING :    1
+162: UVM_ERROR :    0
+163: UVM_FATAL :    0
+
+===== aou_dp_size_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7899861300045890 =====
+22: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=6 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+33: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+40: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1384500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+41: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 1484500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+47: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 1484500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 200 TX, 155 RX flits, 12 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+52: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 1484500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 48 writes, 48 reads, 0 zero-cycle B, 0 zero-cycle R
+58: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 1484500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 48 writes, 48 reads, 0 zero-cycle B, 0 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 1484500: uvm_test_top.env.sb [aou_scoreboard] local->remote 48 writes 48 reads; remote->local 48 writes 48 reads; 96 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 1484500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 1484500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+63: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 1484500: uvm_test_top [aou_dp_size_test] UVM TEST PASSED
+151: Number of demoted UVM_FATAL reports  :    0
+152: Number of demoted UVM_ERROR reports  :    0
+153: Number of demoted UVM_WARNING reports:    0
+154: Number of caught UVM_FATAL reports   :    0
+155: Number of caught UVM_ERROR reports   :    0
+156: Number of caught UVM_WARNING reports :    0
+163: UVM_WARNING :    1
+164: UVM_ERROR :    0
+165: UVM_FATAL :    0
+
+===== aou_fdi_t1_bringup_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7811150500045778 =====
+115: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 875500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 62 TX, 28 RX flits, 11 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 1 stalls (1 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+117: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 875500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 0 writes, 0 reads, 0 zero-cycle B, 0 zero-cycle R
+119: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 875500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 0 writes, 0 reads, 0 zero-cycle B, 0 zero-cycle R
+168: UVM_WARNING :    0
+169: UVM_ERROR :    0
+170: UVM_FATAL :    0
+
+===== aou_link_event_test.rid.phase2.seed.1.time.2026.11.08-14.11.42.uid.0209790000047107 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=181
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(385) @ 540500: uvm_test_top.env [aou_t1_env] reset aborted 28 transactions
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_l1_pump_seq.svh(49) @ 541500: uvm_test_top.env.fdi0.sqr@@pump [aou_t1_l1_pump_seq] flit built before a reset dropped
+75: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 815000: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=24
+77: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 924500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+108: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1635500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_APB AOU_T1_SIMULTANEOUS gap=100
+112: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 12089500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+146: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 12870500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_BOTH AOU_T1_REMOTE_FIRST gap=86
+152: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 13094500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+154: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 23252500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+155: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 23252500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+163: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 23546500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+172: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 23546500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 4634 TX, 294 RX flits, 29 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+177: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 23546500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 55 writes, 35 reads, 55 zero-cycle B, 7 zero-cycle R
+183: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 23546500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 31 writes, 33 reads, 0 zero-cycle B, 0 zero-cycle R
+184: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 23546500: uvm_test_top.env.sb [aou_scoreboard] local->remote 31 writes 33 reads; remote->local 38 writes 30 reads; 90 at M ports; 0 error responses; 0 mismatches; 28 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+185: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 23546500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=4 INT_DEACTIVATE_START=1 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=3 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+186: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 23546500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 3 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+188: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 23546500: uvm_test_top [aou_link_event_test] UVM TEST PASSED
+279: Number of demoted UVM_FATAL reports  :    0
+280: Number of demoted UVM_ERROR reports  :    3
+281: Number of demoted UVM_WARNING reports:    0
+282: Number of caught UVM_FATAL reports   :    0
+283: Number of caught UVM_ERROR reports   :    0
+284: Number of caught UVM_WARNING reports :    0
+291: UVM_WARNING :    1
+292: UVM_ERROR :    0
+293: UVM_FATAL :    0
+
+===== aou_link_event_test.rid.phase2.seed.1.time.2026.11.08-14.11.44.uid.0453486700047222 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=181
+57: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(385) @ 540500: uvm_test_top.env [aou_t1_env] reset aborted 28 transactions
+59: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_l1_pump_seq.svh(49) @ 541500: uvm_test_top.env.fdi0.sqr@@pump [aou_t1_l1_pump_seq] flit built before a reset dropped
+73: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 815000: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=24
+75: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 924500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+104: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1620500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_APB AOU_T1_SIMULTANEOUS gap=100
+108: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 12075500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+140: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 12851500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] activate: AOU_T1_BY_BOTH AOU_T1_REMOTE_FIRST gap=86
+146: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 13074500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+148: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 23234500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] drained after 50 cycles
+149: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 23234500: uvm_test_top.env.vseqr@@vseq [aou_link_event_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+157: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 23526500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+166: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 23526500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 4634 TX, 293 RX flits, 27 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+170: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(465) @ 23526500: uvm_test_top.env.lsm.drv [aou_lsm_driver] 3 LinkErrors, 0 inside a TX flit, 0 inside an RX flit
+172: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 23526500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 55 writes, 35 reads, 55 zero-cycle B, 6 zero-cycle R
+178: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 23526500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 31 writes, 33 reads, 0 zero-cycle B, 0 zero-cycle R
+179: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 23526500: uvm_test_top.env.sb [aou_scoreboard] local->remote 31 writes 33 reads; remote->local 38 writes 30 reads; 90 at M ports; 0 error responses; 0 mismatches; 28 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+180: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 23526500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=4 INT_DEACTIVATE_START=1 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=3 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+181: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 23526500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 3 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+183: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 23526500: uvm_test_top [aou_link_event_test] UVM TEST PASSED
+274: Number of demoted UVM_FATAL reports  :    0
+275: Number of demoted UVM_ERROR reports  :    3
+276: Number of demoted UVM_WARNING reports:    0
+277: Number of caught UVM_FATAL reports   :    0
+278: Number of caught UVM_ERROR reports   :    0
+279: Number of caught UVM_WARNING reports :    0
+286: UVM_WARNING :    1
+287: UVM_ERROR :    0
+288: UVM_FATAL :    0
+
+===== aou_reset_test.rid.phase2-sw-traffic-t80.seed.1.time.2026.11.08-14.16.03.uid.6330434700056367 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 505000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=167
+36: UVM_INFO hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 1/1: sw reset while traffic
+55: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(385) @ 1190500: uvm_test_top.env [aou_t1_env] reset aborted 32 transactions
+71: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1995000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_REMOTE AOU_T1_DUT_FIRST gap=42
+73: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 11910500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+75: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 13567500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+76: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 13567500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] deactivate: AOU_T1_BY_APB forced=0
+82: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 13746500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+89: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 13746500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 2688 TX, 570 RX flits, 66 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+93: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(465) @ 13746500: uvm_test_top.env.lsm.drv [aou_lsm_driver] 1 LinkErrors, 0 inside a TX flit, 0 inside an RX flit
+95: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 13746500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 88 writes, 84 reads, 88 zero-cycle B, 9 zero-cycle R
+101: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 13746500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 79 writes, 65 reads, 0 zero-cycle B, 0 zero-cycle R
+102: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 13746500: uvm_test_top.env.sb [aou_scoreboard] local->remote 79 writes 65 reads; remote->local 68 writes 76 reads; 172 at M ports; 0 error responses; 0 mismatches; 32 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+103: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 13746500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=2 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=1 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+104: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 13746500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 1 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+106: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 13746500: uvm_test_top [aou_reset_test] UVM TEST PASSED
+198: Number of demoted UVM_FATAL reports  :    0
+199: Number of demoted UVM_ERROR reports  :    1
+200: Number of demoted UVM_WARNING reports:    0
+201: Number of caught UVM_FATAL reports   :    0
+202: Number of caught UVM_ERROR reports   :    0
+203: Number of caught UVM_WARNING reports :    0
+210: UVM_WARNING :    1
+211: UVM_ERROR :    0
+212: UVM_FATAL :    0
+
+===== aou_reset_test.rid.phase2-sw-traffic.seed.1.time.2026.11.08-14.13.20.uid.0005097900050502 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 505000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=167
+36: UVM_INFO hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 1/1: sw reset while traffic
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1875000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_REMOTE AOU_T1_DUT_FIRST gap=42
+68: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1971500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+70: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2456500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+71: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 2456500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] deactivate: AOU_T1_BY_APB forced=0
+77: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 2638500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+84: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 2638500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 241 TX, 121 RX flits, 10 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+88: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(465) @ 2638500: uvm_test_top.env.lsm.drv [aou_lsm_driver] 1 LinkErrors, 0 inside a TX flit, 0 inside an RX flit
+90: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2638500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 29 writes, 20 reads, 29 zero-cycle B, 4 zero-cycle R
+96: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2638500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 24 writes, 16 reads, 0 zero-cycle B, 0 zero-cycle R
+97: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 2638500: uvm_test_top.env.sb [aou_scoreboard] local->remote 24 writes 16 reads; remote->local 21 writes 19 reads; 49 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+98: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 2638500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=1 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=1 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+99: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 2638500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 1 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+101: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 2638500: uvm_test_top [aou_reset_test] UVM TEST PASSED
+193: Number of demoted UVM_FATAL reports  :    0
+194: Number of demoted UVM_ERROR reports  :    1
+195: Number of demoted UVM_WARNING reports:    0
+196: Number of caught UVM_FATAL reports   :    0
+197: Number of caught UVM_ERROR reports   :    0
+198: Number of caught UVM_WARNING reports :    0
+205: UVM_WARNING :    1
+206: UVM_ERROR :    0
+207: UVM_FATAL :    0
+
+===== aou_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.39.uid.9950824200046931 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 505000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=167
+36: UVM_INFO hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 1/2: sw reset while idle
+38: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 922500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+63: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1755000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=177
+67: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1864500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+69: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2525500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+70: UVM_INFO hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 2525500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 2/2: sw reset while queued
+71: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 2525500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+79: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 2726500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_REMOTE_FIRST gap=22
+103: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(385) @ 3480500: uvm_test_top.env [aou_t1_env] reset aborted 16 transactions
+118: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 4275000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_REMOTE_FIRST gap=106
+120: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 4474500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+122: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 13961500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+123: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 13961500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+131: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 14256500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+138: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 14256500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 2557 TX, 314 RX flits, 30 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+142: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh(465) @ 14256500: uvm_test_top.env.lsm.drv [aou_lsm_driver] 2 LinkErrors, 0 inside a TX flit, 0 inside an RX flit
+144: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 14256500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 36 writes, 36 reads, 36 zero-cycle B, 7 zero-cycle R
+150: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 14256500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 41 writes, 23 reads, 0 zero-cycle B, 0 zero-cycle R
+151: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 14256500: uvm_test_top.env.sb [aou_scoreboard] local->remote 41 writes 23 reads; remote->local 29 writes 31 reads; 72 at M ports; 0 error responses; 0 mismatches; 16 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+152: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 14256500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=3 INT_DEACTIVATE_START=2 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=2 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+153: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 14256500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 2 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+155: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 14256500: uvm_test_top [aou_reset_test] UVM TEST PASSED
+247: Number of demoted UVM_FATAL reports  :    0
+248: Number of demoted UVM_ERROR reports  :    2
+249: Number of demoted UVM_WARNING reports:    0
+250: Number of caught UVM_FATAL reports   :    0
+251: Number of caught UVM_ERROR reports   :    0
+252: Number of caught UVM_WARNING reports :    0
+259: UVM_WARNING :    1
+260: UVM_ERROR :    0
+261: UVM_FATAL :    0
+
+===== aou_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.40.uid.0093767700047018 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 505000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=167
+36: UVM_INFO hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 565000: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 1/2: core reset while traffic
+50: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1625500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_BOTH AOU_T1_SIMULTANEOUS gap=113
+54: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1734500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+56: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2618500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+57: UVM_INFO hw/ip/aou/dv/uvm/seq_lib/lifecycle/aou_reset_vseq.svh(52) @ 2618500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] loop 2/2: core reset while traffic
+64: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(385) @ 2830500: uvm_test_top.env [aou_t1_env] reset aborted 14 transactions
+65: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_l1_pump_seq.svh(49) @ 2831500: uvm_test_top.env.fdi0.sqr@@pump [aou_t1_l1_pump_seq] flit built before a reset dropped
+73: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 3375500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] activate: AOU_T1_BY_REMOTE AOU_T1_SIMULTANEOUS gap=103
+79: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 3471500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+81: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 13334500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] drained after 50 cycles
+82: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 13334500: uvm_test_top.env.vseqr@@vseq [aou_reset_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+90: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 13626500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+96: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 13626500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 2475 TX, 347 RX flits, 41 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+101: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 13626500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 51 writes, 41 reads, 51 zero-cycle B, 7 zero-cycle R
+107: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 13626500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 38 writes, 28 reads, 0 zero-cycle B, 0 zero-cycle R
+108: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 13626500: uvm_test_top.env.sb [aou_scoreboard] local->remote 38 writes 28 reads; remote->local 41 writes 39 reads; 92 at M ports; 0 error responses; 0 mismatches; 14 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+109: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 13626500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=1 INT_DEACTIVATE_START=1 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+110: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 13626500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+112: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 13626500: uvm_test_top [aou_reset_test] UVM TEST PASSED
+203: Number of demoted UVM_FATAL reports  :    0
+204: Number of demoted UVM_ERROR reports  :    0
+205: Number of demoted UVM_WARNING reports:    0
+206: Number of caught UVM_FATAL reports   :    0
+207: Number of caught UVM_ERROR reports   :    0
+208: Number of caught UVM_WARNING reports :    0
+215: UVM_WARNING :    1
+216: UVM_ERROR :    0
+217: UVM_FATAL :    0
+
+===== aou_sanity_test.rid.phase2.seed.1.time.2026.11.08-14.08.56.uid.3655024900040141 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@sanity_seq [aou_sanity_test_seq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=61
+38: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_sequence.svh(62) @ 325000: uvm_test_top.env.vseqr@@sanity_seq [aou_sanity_test_seq] Step 3: 8 transactions per RP and direction
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 824500: uvm_test_top.env.vseqr@@sanity_seq [aou_sanity_test_seq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 924500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 924500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 131 TX, 97 RX flits, 10 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 924500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 6 writes, 3 reads, 6 zero-cycle B, 2 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 924500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 5 writes, 3 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 924500: uvm_test_top.env.sb [aou_scoreboard] local->remote 5 writes 3 reads; remote->local 5 writes 3 reads; 9 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 924500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 924500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 924500: uvm_test_top [aou_sanity_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_stress_test.rid.phase2-bp-b.seed.1.time.2026.11.08-14.20.56.uid.5658799800066338 =====
+23: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=300 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2506500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 2606500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 2606500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 389 TX, 349 RX flits, 43 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2606500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 60 writes, 52 reads, 45 zero-cycle B, 5 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2606500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 51 writes, 45 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 2606500: uvm_test_top.env.sb [aou_scoreboard] local->remote 51 writes 45 reads; remote->local 51 writes 45 reads; 112 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 2606500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 2606500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 2606500: uvm_test_top [aou_stress_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_stress_test.rid.phase2-bp-fdi.seed.1.time.2026.11.08-14.21.06.uid.6636123700066737 =====
+23: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=0 resp_fork=1 l1 cancel/bubble=10/30 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2678500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 2778500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 2778500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 293 TX, 304 RX flits, 24 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2778500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 60 writes, 52 reads, 60 zero-cycle B, 11 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2778500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 51 writes, 45 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 2778500: uvm_test_top.env.sb [aou_scoreboard] local->remote 51 writes 45 reads; remote->local 51 writes 45 reads; 112 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 2778500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 2778500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 2778500: uvm_test_top [aou_stress_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_stress_test.rid.phase2-bp-r.seed.1.time.2026.11.08-14.20.59.uid.5974950100066493 =====
+23: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=300 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 12463500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 12563500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 12563500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 2128 TX, 752 RX flits, 82 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 12563500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 60 writes, 52 reads, 60 zero-cycle B, 5 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 12563500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 51 writes, 45 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 12563500: uvm_test_top.env.sb [aou_scoreboard] local->remote 51 writes 45 reads; remote->local 51 writes 45 reads; 112 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 12563500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 12563500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 12563500: uvm_test_top [aou_stress_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_stress_test.rid.phase2.seed.1.time.2026.11.08-14.11.29.uid.8988366900046370 =====
+23: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=300 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2506500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 2606500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 2606500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 389 TX, 349 RX flits, 43 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2606500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 60 writes, 52 reads, 45 zero-cycle B, 5 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2606500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 51 writes, 45 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 2606500: uvm_test_top.env.sb [aou_scoreboard] local->remote 51 writes 45 reads; remote->local 51 writes 45 reads; 112 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 2606500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 2606500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 2606500: uvm_test_top [aou_stress_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_stress_test.rid.phase2.seed.1.time.2026.11.08-14.11.32.uid.9228646600046494 =====
+23: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=300 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 12463500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 12563500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 12563500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 2128 TX, 752 RX flits, 82 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 12563500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 60 writes, 52 reads, 60 zero-cycle B, 5 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 12563500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 51 writes, 45 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 12563500: uvm_test_top.env.sb [aou_scoreboard] local->remote 51 writes 45 reads; remote->local 51 writes 45 reads; 112 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 12563500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 12563500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 12563500: uvm_test_top [aou_stress_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_stress_test.rid.phase2.seed.1.time.2026.11.08-14.11.33.uid.9362087300046618 =====
+23: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_SUB remote_lat<=0 resp_fork=1 l1 cancel/bubble=10/30 fill_hold b/r=0000/0000 rp_map=ffffffff
+34: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=35
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2678500: uvm_test_top.env.vseqr@@vseq [aou_dp_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 2778500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 2778500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 293 TX, 304 RX flits, 24 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2778500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 60 writes, 52 reads, 60 zero-cycle B, 11 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 2778500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 51 writes, 45 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 2778500: uvm_test_top.env.sb [aou_scoreboard] local->remote 51 writes 45 reads; remote->local 51 writes 45 reads; 112 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 2778500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 2778500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 2778500: uvm_test_top [aou_stress_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_t1_deact_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7811114500045777 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] activate: AOU_T1_BY_BOTH AOU_T1_REMOTE_FIRST gap=130
+39: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1647500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] drained after 50 cycles
+40: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 1647500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] deactivate: AOU_T1_BY_APB forced=0
+46: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1726500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=71
+51: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2704500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] drained after 50 cycles
+52: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 2704500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] deactivate: AOU_T1_BY_REMOTE forced=0
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 2856500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] activate: AOU_T1_BY_BOTH AOU_T1_DUT_FIRST gap=58
+65: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 4241500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] drained after 50 cycles
+66: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(244) @ 4241500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] deactivate: AOU_T1_BY_BOTH forced=0
+74: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 4436500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] activate: AOU_T1_BY_APB AOU_T1_REMOTE_FIRST gap=148
+79: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 5156500: uvm_test_top.env.vseqr@@vseq [aou_t1_deact_vseq] drained after 50 cycles
+80: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 5256500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+86: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 5256500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 978 TX, 629 RX flits, 73 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+91: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 5256500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 91 writes, 79 reads, 91 zero-cycle B, 16 zero-cycle R
+97: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 5256500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 67 writes, 69 reads, 0 zero-cycle B, 0 zero-cycle R
+98: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 5256500: uvm_test_top.env.sb [aou_scoreboard] local->remote 67 writes 69 reads; remote->local 71 writes 65 reads; 170 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+99: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 5256500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=1 INT_DEACTIVATE_START=2 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+100: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 5256500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+102: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 5256500: uvm_test_top [aou_t1_deact_test] UVM TEST PASSED
+193: Number of demoted UVM_FATAL reports  :    0
+194: Number of demoted UVM_ERROR reports  :    0
+195: Number of demoted UVM_WARNING reports:    0
+196: Number of caught UVM_FATAL reports   :    0
+197: Number of caught UVM_ERROR reports   :    0
+198: Number of caught UVM_WARNING reports :    0
+205: UVM_WARNING :    1
+206: UVM_ERROR :    0
+207: UVM_FATAL :    0
+
+===== aou_t1_hard_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.37.uid.9710318900046793 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=130
+37: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1046500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] drained after 50 cycles
+49: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1166500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=101
+54: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1891500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] drained after 50 cycles
+67: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1987500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=3
+72: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 2612500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] drained after 50 cycles
+85: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 2730500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=24
+90: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 3551500: uvm_test_top.env.vseqr@@vseq [aou_t1_hard_reset_vseq] drained after 50 cycles
+91: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 3651500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+97: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 3651500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 653 TX, 423 RX flits, 53 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+102: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 3651500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 68 writes, 57 reads, 68 zero-cycle B, 17 zero-cycle R
+108: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 3651500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 50 writes, 54 reads, 0 zero-cycle B, 0 zero-cycle R
+109: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 3651500: uvm_test_top.env.sb [aou_scoreboard] local->remote 50 writes 54 reads; remote->local 53 writes 51 reads; 125 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+110: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 3651500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+111: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 3651500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+113: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 3651500: uvm_test_top [aou_t1_hard_reset_test] UVM TEST PASSED
+201: Number of demoted UVM_FATAL reports  :    0
+202: Number of demoted UVM_ERROR reports  :    0
+203: Number of demoted UVM_WARNING reports:    0
+204: Number of caught UVM_FATAL reports   :    0
+205: Number of caught UVM_ERROR reports   :    0
+206: Number of caught UVM_WARNING reports :    0
+213: UVM_WARNING :    1
+214: UVM_ERROR :    0
+215: UVM_FATAL :    0
+
+===== aou_t1_slice_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7811140300045779 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_t1_slice_vseq] activate: AOU_T1_BY_BOTH AOU_T1_REMOTE_FIRST gap=130
+41: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 7738500: uvm_test_top.env.vseqr@@vseq [aou_t1_slice_vseq] drained after 50 cycles
+42: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 7838500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+48: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 7838500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 1601 TX, 1408 RX flits, 132 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+53: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 7838500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 540 writes, 537 reads, 503 zero-cycle B, 474 zero-cycle R
+59: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 7838500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 519 writes, 541 reads, 0 zero-cycle B, 0 zero-cycle R
+60: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 7838500: uvm_test_top.env.sb [aou_scoreboard] local->remote 519 writes 541 reads; remote->local 527 writes 533 reads; 1077 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+61: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 7838500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=1 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=0 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+62: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 7838500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 0 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+64: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 7838500: uvm_test_top [aou_t1_slice_test] UVM TEST PASSED
+152: Number of demoted UVM_FATAL reports  :    0
+153: Number of demoted UVM_ERROR reports  :    0
+154: Number of demoted UVM_WARNING reports:    0
+155: Number of caught UVM_FATAL reports   :    0
+156: Number of caught UVM_ERROR reports   :    0
+157: Number of caught UVM_WARNING reports :    0
+164: UVM_WARNING :    1
+165: UVM_ERROR :    0
+166: UVM_FATAL :    0
+
+===== aou_t1_sw_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.36.uid.9641674500046758 =====
+21: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_env.svh(65) @ 0: uvm_test_top.env [aou_t1_env] n_rp=1 remote_rp_count=0 rp_bytes='{'h40} remote_bytes=64 rp_remote_bytes='{'h0} phy=0/1 fdi_beat_bytes=64 spec=AOU_SPEC_V08 timing=AOU_AXI_TIMING_SLOW_MGR remote_lat<=13 resp_fork=1 l1 cancel/bubble=10/10 fill_hold b/r=0000/0000 rp_map=ffffffff
+32: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 276500: uvm_test_top.env.vseqr@@vseq [aou_t1_sw_reset_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=130
+37: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 1566500: uvm_test_top.env.vseqr@@vseq [aou_t1_sw_reset_vseq] drained after 50 cycles
+58: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(178) @ 1857500: uvm_test_top.env.vseqr@@vseq [aou_t1_sw_reset_vseq] activate: AOU_T1_BY_APB AOU_T1_DUT_FIRST gap=164
+63: UVM_INFO hw/ip/aou/dv/uvm/env/aou_base_test_seq.svh(600) @ 3019500: uvm_test_top.env.vseqr@@vseq [aou_t1_sw_reset_vseq] drained after 50 cycles
+64: UVM_WARNING hw/ip/aou/dv/.deps/uvm-core/src/seq/uvm_sequence_base.svh(994) @ 3119500: uvm_test_top.env.fdi0.sqr@@pump [SEQPRTZMB] The parent process that called start() on sequence 'uvm_test_top.env.fdi0.sqr.pump' was terminated without killing the sequence.  The kill() method is being automatically triggered.
+71: UVM_INFO hw/ip/aou/dv/uvm/env/fdi/l1/aou_fdi_monitor.svh(344) @ 3119500: uvm_test_top.env.fdi0.mon [aou_fdi_monitor] phy0: 536 TX, 362 RX flits, 42 RX cancels (0 while stalled; 0 flits with a second-half cancel, 0 with a repeated one), 0 stalls (0 mid-flit, 0 of them with pl_trdy low); 0 TX and 0 RX flits abandoned mid-flit; 0 RX beats in Reset
+76: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 3119500: uvm_test_top.env.m_sub0.mon [aou_axi_monitor] 70 writes, 58 reads, 70 zero-cycle B, 21 zero-cycle R
+82: UVM_INFO hw/ip/aou/dv/uvm/env/axi/aou_axi_monitor.svh(183) @ 3119500: uvm_test_top.env.s_mgr0.mon [aou_axi_monitor] 48 writes, 54 reads, 0 zero-cycle B, 0 zero-cycle R
+83: UVM_INFO hw/ip/aou/dv/uvm/env/aou_scoreboard.svh(310) @ 3119500: uvm_test_top.env.sb [aou_scoreboard] local->remote 48 writes 54 reads; remote->local 54 writes 48 reads; 128 at M ports; 0 error responses; 0 mismatches; 0 aborted by reset; 0 on the bus at AOU_SW_RESET; 0 unchecked
+84: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_status.svh(291) @ 3119500: uvm_test_top.env.status [aou_t1_status] interrupt rises: INT_ACTIVATE_START=0 INT_DEACTIVATE_START=0 INT_EARLY_RESP_ERR=0 INT_EARLY_WDT_ERR=0 INT_FDI_LINK_DOWN=1 INT_MI0_ID_MISMATCH=0 INT_REQ_LINKRESET=0 INT_SI0_ID_MISMATCH=0
+85: UVM_INFO hw/ip/aou/dv/uvm/env/aou_t1_sw_reset_chk.svh(142) @ 3119500: uvm_test_top.env.sw_rst_chk [aou_t1_sw_reset_chk] 1 AOU_SW_RESET release(s), 0 stale RX FIFO report(s)
+87: UVM_INFO hw/ip/aou/dv/.deps/ocah_lib/hw/common/dv/vip/ocah_lib/uvm/ocah_test.svh(171) @ 3119500: uvm_test_top [aou_t1_sw_reset_test] UVM TEST PASSED
+176: Number of demoted UVM_FATAL reports  :    0
+177: Number of demoted UVM_ERROR reports  :    1
+178: Number of demoted UVM_WARNING reports:    0
+179: Number of caught UVM_FATAL reports   :    0
+180: Number of caught UVM_ERROR reports   :    0
+181: Number of caught UVM_WARNING reports :    0
+188: UVM_WARNING :    1
+189: UVM_ERROR :    0
+190: UVM_FATAL :    0

@@ -1,0 +1,28 @@
+# Comparative control. Format 5 with the same bridge encoding as the project
+# profile. Not a project fallback. Format 5 has no optional-byte positions;
+# the policy key is recorded and does not change the Format 5 map.
+
+format:
+  profile: study_format5_compare
+  executable: true
+  number: 5
+  optional_bytes: use
+  bridge_encoding: v05_axi4_mm_record_p2
+  bridge_header_bytes: 0
+  delivery: full
+  mapping: separate
+  kind: mm_write
+  fdi_width_bits: 512
+  link_width: 16
+  speed_gts: 32
+  buffer_mode: flit_slots
+  buffer_flits: 8
+  outstanding: 1
+  single_inflight: false
+  fault: none
+  data_bytes: 16
+
+provenance:
+  role: comparative-control
+  format_number: specification-derived
+  not_a_project_fallback: true

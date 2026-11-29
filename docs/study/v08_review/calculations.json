@@ -1,0 +1,35 @@
+{
+  "assumptions": "F=1.25; raw BW=64 bytes/ns; RX unit=256 bytes; raw drain rate=8 bytes/ns. Not a completion bound.",
+  "profiles": [
+    {
+      "profile": "A",
+      "outstanding_raw": 46.875,
+      "outstanding_ceil": 47,
+      "outstanding_pow2": 64,
+      "rx_raw": 31.25,
+      "rx_ceil": 32,
+      "rx_pow2": 32,
+      "drain_ns_at_raw_8GBps": 2048.0
+    },
+    {
+      "profile": "B",
+      "outstanding_raw": 375.0,
+      "outstanding_ceil": 375,
+      "outstanding_pow2": 512,
+      "rx_raw": 62.5,
+      "rx_ceil": 63,
+      "rx_pow2": 64,
+      "drain_ns_at_raw_8GBps": 4096.0
+    },
+    {
+      "profile": "C",
+      "outstanding_raw": 750.0,
+      "outstanding_ceil": 750,
+      "outstanding_pow2": 1024,
+      "rx_raw": 125.0,
+      "rx_ceil": 125,
+      "rx_pow2": 128,
+      "drain_ns_at_raw_8GBps": 8192.0
+    }
+  ]
+}

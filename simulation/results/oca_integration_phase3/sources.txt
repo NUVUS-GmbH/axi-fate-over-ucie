@@ -1,0 +1,36 @@
+RTL pin (not modified)
+  /tmp/tt-oca-harness-aou @ 701208f6d66b265f5bfae185c542e22a4d449ed7
+  RTL/filelist.f
+  RTL/AOU_TOP.sv
+  RTL/AOU_FDI_BRINGUP_CTRL.sv
+  RTL/AOU_TX_FDI_IF.sv
+  RTL/AOU_RX_FDI_IF.sv
+  RTL/AOU_CORE_SFR.v
+  RTL/AOU_EARLY_BRESP_CTRL_AWCACHE.sv
+  RTL/packet_def_pkg.sv
+
+Checker compiled with the pair bench, from the same pin
+  hw/ip/aou/dv/uvm/env/checker/aou_fdi_wire_pkg.sv
+  hw/ip/aou/dv/uvm/env/checker/aou_fdi_checker_pkg.sv
+  hw/ip/aou/dv/uvm/env/checker/AOU_FDI_CHECKER.sv
+
+Bring-up sequence copied from the bench driver, reimplemented in oca_fdi_wire
+  hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_driver.svh  do_bringup
+  hw/ip/aou/dv/uvm/env/fdi/l2/aou_lsm_cfg.svh     clk_req_hold_bringup, lat_min, lat_max
+
+Activation software shape
+  hw/ip/aou/dv/uvm/env/aou_t1_sw_isr.svh
+  hw/ip/aou/dv/uvm/env/apb/aou_reg_activation_seq.svh
+
+Phase 2 reference that this phase does not replace
+  TB=t1 CONFIG=1x512-sp64 seed 1, one AOU_TOP
+  docs/study/oca_integration/02_baseline.md
+
+Local sources
+  simulation/oca_integration/phase3/rtl/oca_fdi_wire.sv
+  simulation/oca_integration/phase3/tb/oca_pair_mem.sv
+  simulation/oca_integration/phase3/tb/tb_aou_pair.sv
+  simulation/experiments/oca_phase3_pair.py
+
+UCIe r1.1 chapter 8 and the AoU v0.7 / v0.8 texts are not in this workspace.
+Nothing in the pair results is a conformance result against those texts.

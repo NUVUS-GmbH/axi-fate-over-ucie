@@ -1,0 +1,58 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 INCREMENT_COUNTER
+2000.000 ns  Guest A creates T2 INCREMENT_COUNTER
+2000.000 ns  Guest A creates T3 INCREMENT_COUNTER
+2000.000 ns  Guest A creates T4 INCREMENT_COUNTER
+2002.000 ns  AXI accepts T1
+2003.000 ns  AXI accepts T2
+2004.000 ns  AoU packet ready
+2004.000 ns  AXI accepts T3
+2004.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2004.000 ns  fault 1 at TRANSMITTING
+2005.000 ns  AXI accepts T4
+2006.000 ns  AoU packet ready
+2008.000 ns  AoU packet ready
+2009.000 ns  remote endpoint receives the request
+2010.000 ns  AoU packet ready
+2048.000 ns  UCIe CRC failure on the wdata flit (1-bit corruption); go-back-N replay of 2 flit(s), streak 1
+2053.000 ns  target accepts T1
+2053.000 ns  [MODEL] discard flit ahead of expected seq (awaiting go-back-N replay)
+2057.000 ns  ARCHITECTURAL COMMIT
+2057.000 ns  counter 7 -> 8
+2059.000 ns  response created
+2061.000 ns  response queued
+2061.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2066.000 ns  response received by the initiating AoU
+2067.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0
+2100.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2120.000 ns  remote endpoint receives the request
+2185.000 ns  target accepts T2
+2187.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2189.000 ns  ARCHITECTURAL COMMIT
+2189.000 ns  counter 8 -> 9
+2191.000 ns  response created
+2193.000 ns  response queued
+2193.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2198.000 ns  response received by the initiating AoU
+2199.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0
+2215.000 ns  remote endpoint receives the request
+2280.000 ns  target accepts T3
+2282.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2284.000 ns  ARCHITECTURAL COMMIT
+2284.000 ns  counter 9 -> 10
+2286.000 ns  response created
+2288.000 ns  response queued
+2288.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2293.000 ns  response received by the initiating AoU
+2294.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0
+2310.000 ns  remote endpoint receives the request
+2375.000 ns  target accepts T4
+2379.000 ns  ARCHITECTURAL COMMIT
+2379.000 ns  counter 10 -> 11
+2381.000 ns  response created
+2383.000 ns  response queued
+2383.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=1
+2388.000 ns  response received by the initiating AoU
+2389.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 0

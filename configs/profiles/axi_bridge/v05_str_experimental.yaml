@@ -1,0 +1,40 @@
+# V0.5 Phase 3 experimental internal AXI-Stream profile.
+# Executed by ucie_axi_bridge_record_codec_study, not by the legacy ucie_sim scheduler.
+# It does not replace v05_format6_zero_optional, AXIS-P1-Continuous, or
+# v05_axi4_mm_record_p2.
+
+format:
+  profile: v05_str_experimental
+  executable: false
+  number: 6
+  optional_bytes: zero
+  bridge_encoding: v05_str_record_p3
+  delivery: full
+  mapping: separate
+  kind: mm_write
+  fdi_width_bits: 512
+  link_width: 16
+  speed_gts: 32
+  data_bytes: 16
+
+experiment:
+  data_width_bits: 512
+  tuser_bits: 64
+  tdest_width: 4
+  axi_id_bytes: 1
+  continuous_packets: false
+  wakeup_present: false
+  parity_enabled: false
+  axi5_poison_bits: 8
+
+provenance:
+  attachment: bridge-choice internal AXI-Stream segment
+  direct_fdi: distinct and not implemented as this profile
+  fdi_protocol: UCIe Streaming
+  not_amba_axi_stream: true
+  poison_record: one 0-or-1 byte per address-aligned 64-bit granule
+  user_bits: one replicated USER bit per retained data byte
+  delivery_full: project-defined
+  half_flit_cancel: unresolved
+  fdi_clock: unresolved
+  prefix_and_fragment_descriptor: model-assumption inherited from v05_axi4_mm_record_p2

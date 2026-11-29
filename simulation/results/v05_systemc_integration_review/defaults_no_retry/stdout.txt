@@ -1,0 +1,9 @@
+experiment: v05_integrated_defaults_no_retry
+counter: 7
+link_error_events: 0
+retrain_events: 0
+crc_failures: 0
+T1 guest 0 commit 1 A UNKNOWN D UNKNOWN resp SLVERR/TARGET offered SLVERR proto COMPLETED_ERROR
+PASS
+
+Info: /OSCI/SystemC: Simulation stopped by user.

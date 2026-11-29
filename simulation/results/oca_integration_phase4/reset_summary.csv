@@ -1,0 +1,14 @@
+scenario,done,class,contract,seq,pre,progress,verdict,chk0,chk1,pulse_hs0,pulse_hs1,old_b0,old_b1,new_b0,new_b1,late0,late1,discard_w0,discard_w1,mgr_b0,mgr_b1,mem_b0,mem_b1
+a_before_req,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+a_mid_w,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,1,1,0,0,0,0
+a_queued,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,0,0,1,1,0,0
+a_wire,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,8,8,1,1,0,0
+a_after_exec,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,1,1,1,1,1,1
+a_b_held,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,1,1,1,1,0,0
+a_early,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0
+a_stale,1,A,compliant,linkreset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,1,1,1,1,0,0
+a_linkerror,1,A,compliant,linkerror,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,9,9,1,1,0,0
+a_retrain,1,A,compliant,retrain,ok,held,RECORDED,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,0
+a_core_rst,1,A,compliant,core_reset,ok,held,RECORDED,0,0,0,0,0,0,1,1,0,0,1,1,1,1,0,0
+b_keep_b,1,B,violates,linkreset,ok,fail,PROGRESS_FAIL,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0
+b_uni,1,B,violates,linkreset,ok,fail,PROGRESS_FAIL,0,11038,0,0,0,0,0,0,0,0,1,1,1,0,1,0

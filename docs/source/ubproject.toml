@@ -1,0 +1,26 @@
+[codelinks]
+# Use revision-pinned GitHub links. Local source HTML in codelinks 2.2.0
+# collides for equal stems (v05_stream.cpp / v05_stream.hpp), and relative
+# references are not rebased in cross-document needtables.
+set_local_url = false
+set_remote_url = true
+outdir = "../_build/codelinks"
+
+[codelinks.projects.simulator]
+ref_url_field = "code_url"
+remote_url_pattern = "https://github.com/NUVUS-GmbH/axi-fate-over-ucie/blob/{commit}/{path}#L{line}"
+
+[codelinks.projects.simulator.source_discover]
+src_dir = "../../src"
+include = ["**/*.cpp", "**/*.hpp"]
+comment_type = "cpp"
+gitignore = true
+
+[codelinks.projects.simulator.analyse]
+comment_type = "cpp"
+get_need_id_refs = true
+get_oneline_needs = false
+get_multiline_needs = false
+
+[codelinks.projects.simulator.analyse.need_id_refs]
+markers = ["@need-ids:"]

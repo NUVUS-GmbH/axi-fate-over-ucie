@@ -1,0 +1,101 @@
+{
+  "tree": "simulation/results/format56_extension_corrected",
+  "historical_tree_preserved": "simulation/results/format56_extension",
+  "head": "2d8e6f8c890bfc4d915d40ddcce1849854e87d23",
+  "seed": 1,
+  "link": {"width": 16, "speed_gts": 32},
+  "bridge_header_bytes": 8,
+  "n": 111,
+  "n_pass": 111,
+  "constant_bonus_invariant": true,
+  "unexpected_failures": [],
+  "atomic_blind_f6_historical_cause": "recovery_reissue_defect_then_watchdog_deadlock",
+  "atomic": {
+    "oneshot": {
+      "formats": [5, 6],
+      "ops": 2,
+      "memory": [15, 20],
+      "crc_failures": 3,
+      "linkerror_events": 1,
+      "final": "OKAY",
+      "fate_d": "COMPLETED",
+      "knowledge_d": "SURE_EFFECT",
+      "expected_counterexamples": ["FALSE_SAFE_RETRY", "AT_MOST_ONCE_VIOLATION"],
+      "ambiguity_window_ns": 16007067,
+      "ambiguity_open": true,
+      "ambiguity_endpoints_ns": [2025, 16009092],
+      "duplicate_add_reproduced": true
+    },
+    "persistent": {
+      "formats": [5, 6],
+      "ops": 2,
+      "memory": [15, 20],
+      "crc_failures": 6,
+      "linkerror_events": 2,
+      "final": "SLVERR",
+      "fate_d": "UNKNOWN",
+      "knowledge_d": "INDETERMINATE",
+      "software_retry_bound": 1,
+      "protocol_completion": false,
+      "retry_safety_established": false,
+      "expected_counterexamples": ["FALSE_SAFE_RETRY", "AT_MOST_ONCE_VIOLATION"],
+      "ambiguity_window_ns": 32012089,
+      "ambiguity_open": false,
+      "ambiguity_endpoints_ns": [2025, 32014114]
+    },
+    "noretry": {
+      "formats": [5, 6],
+      "schedules": ["oneshot", "persistent"],
+      "ops": 1,
+      "memory": 15,
+      "crc_failures": 3,
+      "linkerror_events": 1,
+      "software_retries": 0,
+      "final": "SLVERR",
+      "fate_d": "UNKNOWN",
+      "knowledge_d": "INDETERMINATE"
+    }
+  },
+  "latency_half_delivery_delta_f6_minus_f5_ns": {
+    "16": 0,
+    "112": 0,
+    "113": -2,
+    "116": -2,
+    "117": 0,
+    "228": 0,
+    "229": -2,
+    "242": -2,
+    "243": 0,
+    "500": 0
+  },
+  "latency_full_delivery_extra_flit_delta_ns": {"229": -4, "242": -4},
+  "buffer": {
+    "budgeted_usable_quantity": "allocated_application_bytes",
+    "application_bytes_per_slot": {"5": 228, "6": 242},
+    "protocol_payload_capacity": {"5": 236, "6": 250},
+    "wire_bytes_per_slot": 256,
+    "at_least_700": {"5": {"slots": 4, "application_bytes": 912}, "6": {"slots": 3, "application_bytes": 726}, "equal_effective": false},
+    "strict_700": {"5": {"slots": 3, "application_bytes": 684}, "6": {"slots": 2, "application_bytes": 484}, "equal_effective": false},
+    "wire_700": {"effective_wire_bytes": 512, "slots": 2, "rounding": "floor"},
+    "strict_200": {"slots": 0, "traffic": false}
+  },
+  "pressure_completions_ns": {
+    "f5_p229_2slot": [89, 184, 279, 374],
+    "f5_p229_3slot": [89, 184, 279, 374],
+    "f5_p229_4slot": [89, 184, 279, 374],
+    "f6_p229_2slot": [88, 151, 214, 277],
+    "f6_p229_3slot": [88, 151, 214, 277],
+    "f5_p228_2slot": [88, 151, 214, 277],
+    "replay_f5": [67, 199, 294, 389],
+    "replay_f6": [103, 166, 229, 292],
+    "limit_exercised": true
+  },
+  "regressions": {
+    "tag": "repro_format56_corrected",
+    "fault_handling": {"automotive": "19/19", "reference": "12/12"},
+    "axis": {"automotive": "24/24", "reference": "7/7"},
+    "axi5_mm": {"automotive": "20/20", "reference": "7/7"},
+    "core_tests": "passed",
+    "python_tests": "26 passed"
+  }
+}

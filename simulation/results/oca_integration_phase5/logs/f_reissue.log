@@ -1,0 +1,19 @@
+PAIR epoch reset released at cycle 0
+WIRE side 1 Active at cycle 26
+WIRE side 0 Active at cycle 26
+PAIR links Active cycles 25 25
+F5_FAIR ready returns, the link is Active, a compliant reset abandons both agents on the software-reset edge, and the wait bound is 20000 core cycles. A ready that stays low is a stall, not a progress proof.
+F5_ABSENT crc=1 replay=1 flit_cancel=1 stallreq=1
+F5_CFG die=0 reg28=00004000
+F5_CFG die=1 reg28=00004000
+F5_CHECK pass byte image matches one store; the counter counts both writes
+F5_RETRY kind=software_reissue link_replay=absent
+F5_SLVERR b=0/0 r=0/0 exemption=unresolved
+F5_SPLIT local_b=2/2 effect=2/2 bytes=128/128 observer_b=561/564 observer_eff=517/520
+F5_PINS cancel=0/0 stallreq=0/0 sideband_nz=0 occ_max=1 chk=0/0
+F5_SUM scn=f_reissue judge=complete contract=compliant timing=none pre=ok progress=held verdict=HELD bad=0 delta=0/0 old_b=0/0 new_b=0/0 late=0/0 effect=2/2 wbeat=2/2 b_hs=2/2 int_wdt=0/0 int_early=0/0 slverr_b=0/0 slverr_r=0/0 chk=0/0 sideband_nz=0
+F5_DONE
+- ./simulation/oca_integration/phase3/tb/pair_phase5_seq.svh:319: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.054 2026-11-01
+- Verilator: $finish at 724ns; walltime 0.041 s; speed 17.858 us/s
+- Verilator: cpu 0.040 s on 1 threads; allocated 8 MB

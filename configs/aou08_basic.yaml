@@ -1,0 +1,15 @@
+# AoU 0.8 Basic Profile binding in ucie_sim's SystemC data path.
+# Workloads select RP, AXI data width, attributes and 1..256-beat INCR bursts.
+aou:
+  basic08: true
+  resource_planes: 4
+  fdi_bytes: 64
+  fdi_stall_cycles: 0
+  streaming: true
+  shutdown_after_run: true
+  capacity_granules: 64
+  activation_timeout_ns: 100000
+ucie:
+  single_inflight_slot: false
+format:
+  number: 6

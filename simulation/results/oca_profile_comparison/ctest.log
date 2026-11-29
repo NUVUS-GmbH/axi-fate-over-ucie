@@ -1,0 +1,125 @@
+Test project ./build
+      Start  1: core
+ 1/60 Test  #1: core ..............................   Passed    0.34 sec
+      Start  2: v05_transport
+ 2/60 Test  #2: v05_transport .....................   Passed    0.24 sec
+      Start  3: v05_stream
+ 3/60 Test  #3: v05_stream ........................   Passed    0.77 sec
+      Start  4: v05_error
+ 4/60 Test  #4: v05_error .........................   Passed    1.33 sec
+      Start  5: v05_master
+ 5/60 Test  #5: v05_master ........................   Passed    0.29 sec
+      Start  6: v05_review
+ 6/60 Test  #6: v05_review ........................   Passed    0.49 sec
+      Start  7: v05_integrated
+ 7/60 Test  #7: v05_integrated ....................   Passed    0.26 sec
+      Start  8: baseline_unknown
+ 8/60 Test  #8: baseline_unknown ..................   Passed    0.05 sec
+      Start  9: precommit
+ 9/60 Test  #9: precommit .........................   Passed    0.01 sec
+      Start 10: blind_retry
+10/60 Test #10: blind_retry .......................   Passed    0.01 sec
+      Start 11: observational_equivalence
+11/60 Test #11: observational_equivalence .........   Passed    0.01 sec
+      Start 12: multi_guest
+12/60 Test #12: multi_guest .......................   Passed    0.01 sec
+      Start 13: retry_storm
+13/60 Test #13: retry_storm .......................   Passed    0.01 sec
+      Start 14: guest_a_storm
+14/60 Test #14: guest_a_storm .....................   Passed    0.01 sec
+      Start 15: shared_quiet
+15/60 Test #15: shared_quiet ......................   Passed    0.01 sec
+      Start 16: guest_b_isolated
+16/60 Test #16: guest_b_isolated ..................   Passed    0.01 sec
+      Start 17: guest_b_storm
+17/60 Test #17: guest_b_storm .....................   Passed    0.01 sec
+      Start 18: mit_safety_priority
+18/60 Test #18: mit_safety_priority ...............   Passed    0.01 sec
+      Start 19: mit_per_guest_slots
+19/60 Test #19: mit_per_guest_slots ...............   Passed    0.01 sec
+      Start 20: mit_replay_budget
+20/60 Test #20: mit_replay_budget .................   Passed    0.01 sec
+      Start 21: mit_reserved_bw
+21/60 Test #21: mit_reserved_bw ...................   Passed    0.01 sec
+      Start 22: mit_virtual_channels
+22/60 Test #22: mit_virtual_channels ..............   Passed    0.01 sec
+      Start 23: priority_sideband
+23/60 Test #23: priority_sideband .................   Passed    0.01 sec
+      Start 24: fast_throttle
+24/60 Test #24: fast_throttle .....................   Passed    0.01 sec
+      Start 25: emergency_shutdown
+25/60 Test #25: emergency_shutdown ................   Passed    0.01 sec
+      Start 26: degraded_link
+26/60 Test #26: degraded_link .....................   Passed    0.01 sec
+      Start 27: random_campaign
+27/60 Test #27: random_campaign ...................   Passed    0.01 sec
+      Start 28: fh_commit_then_local_slverr
+28/60 Test #28: fh_commit_then_local_slverr .......   Passed    0.01 sec
+      Start 29: fh_watchdog_then_late_okay
+29/60 Test #29: fh_watchdog_then_late_okay ........   Passed    0.01 sec
+      Start 30: fh_timeout_then_remote_commit
+30/60 Test #30: fh_timeout_then_remote_commit .....   Passed    0.01 sec
+      Start 31: fh_blind_retry_after_slverr
+31/60 Test #31: fh_blind_retry_after_slverr .......   Passed    0.01 sec
+      Start 32: fh_read_burst_error_completion
+32/60 Test #32: fh_read_burst_error_completion ....   Passed    0.01 sec
+      Start 33: fh_classifier_diag_compare
+33/60 Test #33: fh_classifier_diag_compare ........   Passed    0.01 sec
+      Start 34: fh_diag_ack_loss_after_delivery
+34/60 Test #34: fh_diag_ack_loss_after_delivery ...   Passed    0.01 sec
+      Start 35: fh_observer_history_compare
+35/60 Test #35: fh_observer_history_compare .......   Passed    0.01 sec
+      Start 36: fh_safe_retry_cancel_remote
+36/60 Test #36: fh_safe_retry_cancel_remote .......   Passed    0.01 sec
+      Start 37: fh_cancel_latency_race
+37/60 Test #37: fh_cancel_latency_race ............   Passed    0.01 sec
+      Start 38: ax_clean_packet_imm
+38/60 Test #38: ax_clean_packet_imm ...............   Passed    0.01 sec
+      Start 39: ax_clean_packet_pkt
+39/60 Test #39: ax_clean_packet_pkt ...............   Passed    0.01 sec
+      Start 40: ax_loss_mid_packet_imm
+40/60 Test #40: ax_loss_mid_packet_imm ............   Passed    0.01 sec
+      Start 41: ax_loss_mid_packet_pkt
+41/60 Test #41: ax_loss_mid_packet_pkt ............   Passed    0.01 sec
+      Start 42: ax_loss_before_first_imm
+42/60 Test #42: ax_loss_before_first_imm ..........   Passed    0.01 sec
+      Start 43: ax_backpressure_tready
+43/60 Test #43: ax_backpressure_tready ............   Passed    0.01 sec
+      Start 44: ax_continuous_tid_stable
+44/60 Test #44: ax_continuous_tid_stable ..........   Passed    0.01 sec
+      Start 45: ax_ack_loss_after_delivery
+45/60 Test #45: ax_ack_loss_after_delivery ........   Passed    0.01 sec
+      Start 46: ax_safe_retry_cancel0
+46/60 Test #46: ax_safe_retry_cancel0 .............   Passed    0.01 sec
+      Start 47: fh_race_resp_after_timeout
+47/60 Test #47: fh_race_resp_after_timeout ........   Passed    0.01 sec
+      Start 48: a5_atomic_store_add_ok
+48/60 Test #48: a5_atomic_store_add_ok ............   Passed    0.01 sec
+      Start 49: a5_atomic_blind_retry
+49/60 Test #49: a5_atomic_blind_retry .............   Passed    0.01 sec
+      Start 50: a5_poison_reject_no_commit
+50/60 Test #50: a5_poison_reject_no_commit ........   Passed    0.01 sec
+      Start 51: a5_trace_not_in_classifier
+51/60 Test #51: a5_trace_not_in_classifier ........   Passed    0.01 sec
+      Start 52: a5_safe_retry_cancel0
+52/60 Test #52: a5_safe_retry_cancel0 .............   Passed    0.01 sec
+      Start 53: fmt_study
+53/60 Test #53: fmt_study .........................   Passed    0.01 sec
+      Start 54: ax5_wakeup_ok
+54/60 Test #54: ax5_wakeup_ok .....................   Passed    0.01 sec
+      Start 55: ax5_wakeup_blocked
+55/60 Test #55: ax5_wakeup_blocked ................   Passed    0.01 sec
+      Start 56: ax5_parity_reject
+56/60 Test #56: ax5_parity_reject .................   Passed    0.01 sec
+      Start 57: ax5_parity_propagate
+57/60 Test #57: ax5_parity_propagate ..............   Passed    0.01 sec
+      Start 58: ax5_backpressure
+58/60 Test #58: ax5_backpressure ..................   Passed    0.01 sec
+      Start 59: ax5_reset_partial
+59/60 Test #59: ax5_reset_partial .................   Passed    0.01 sec
+      Start 60: oca_profile_contracts
+60/60 Test #60: oca_profile_contracts .............   Passed    0.88 sec
+
+100% tests passed out of 60
+
+Total Test time (real) =   5.07 sec

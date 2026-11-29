@@ -1,0 +1,51 @@
+{
+  "experiment": "v08_exclusive_mapping",
+  "kind": "requirements_model",
+  "not_validated": [
+    "UCIe transport",
+    "Synopsys UCIe IP",
+    "Tenstorrent RTL"
+  ],
+  "transport": "error-free abstract request acceptance and response acceptance",
+  "source_id_width_bits": 16,
+  "source_ids_are_wider_than_tid": true,
+  "v08_tid_width_bits": 8,
+  "v08_table_entries_executed": 256,
+  "reduced_table_entries_executed": [
+    1,
+    2,
+    4
+  ],
+  "reduced_table_is_a_test_parameter": true,
+  "unbounded_control_entries": 65536,
+  "allocator_primary": "lowest numbered free TID",
+  "allocator_sensitivity": "sequential next free TID, no preference for the previous TID",
+  "policies": {
+    "A": "stable retain, unbounded for these scenarios; not V0.8 DIRECT and not TABLE",
+    "B": "shared table; release when outstanding_count becomes 0; reassignment permitted",
+    "C": "shared table; do not release at outstanding 0; no cross-source reuse; backpressure when full"
+  },
+  "exclusive_profile": {
+    "axlock": "AXI4 one-bit exclusive",
+    "axlen": 0,
+    "beats": 1,
+    "axsize_bytes": 4,
+    "total_bytes": 4,
+    "alignment_bytes": 4,
+    "axburst": "INCR",
+    "axcache": 0,
+    "axcache_meaning": "Device Non-bufferable, so the monitoring target sees the transaction",
+    "not_executed": "bursts of 2..16 beats and transactions larger than 4 bytes up to the 128-byte AXI maximum"
+  },
+  "monitor": {
+    "primary": "one reservation per target-visible ID",
+    "sensitivity": "single latest exclusive read in the whole monitor; not the A7.2.3 per-ID rule",
+    "granule": "exact 4-byte transaction",
+    "larger_granule_not_executed": "addresses used together are at least 0x1000 apart, so a legal 128-byte granule would not overlap these addresses",
+    "failed_exclusive_write_updates_memory": false,
+    "failed_exclusive_write_clears_reservation": false,
+    "unsupported_exclusive_write_updates_memory": true,
+    "reservation_survives_completed_read": true
+  },
+  "oracle": "same monitor contract, keyed by original source ID, per-ID only; the target never receives that ID"
+}

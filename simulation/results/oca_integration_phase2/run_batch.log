@@ -1,0 +1,22 @@
+=== batch start 2026-11-08T13:11:17Z ===
+[2026-11-08 14:11:17] run_list: 15 run(s) from 1 list(s), pid 45697, jobs=3
+[2026-11-08 14:11:17] run_list: control file /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/phase2.ctl
+[2026-11-08 14:11:17] run_list: run log /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/phase2.log
+PASS   aou_fdi_t1_bringup_test seed=1  /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_fdi_t1_bringup_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7811150500045778
+PASS   aou_dp_size_test.dp_size-0_1_2_3_4_5_6 seed=1 +dp_size=0,1,2,3,4,5,6 /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_dp_size_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7899861300045890
+PASS   aou_t1_deact_test seed=1  /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_t1_deact_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7811114500045777
+PASS   aou_t1_slice_test seed=1  /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_t1_slice_test.rid.phase2.seed.1.time.2026.11.08-14.11.18.uid.7811140300045779
+PASS   aou_dp_random_test.dp_dir-both seed=1 +dp_dir=both /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_dp_random_test.rid.phase2.seed.1.time.2026.11.08-14.11.20.uid.8039170700045979
+PASS   aou_stress_test.st_bp-b seed=1 +st_bp=b /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_stress_test.rid.phase2.seed.1.time.2026.11.08-14.11.29.uid.8988366900046370
+PASS   aou_stress_test.st_bp-fdi seed=1 +st_bp=fdi /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_stress_test.rid.phase2.seed.1.time.2026.11.08-14.11.33.uid.9362087300046618
+PASS   aou_dp_random_test.dp_dir-both.dp_profile-stall seed=1 +dp_dir=both +dp_profile=stall /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_dp_random_test.rid.phase2.seed.1.time.2026.11.08-14.11.24.uid.8497746600046147
+PASS   aou_stress_test.st_bp-r seed=1 +st_bp=r /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_stress_test.rid.phase2.seed.1.time.2026.11.08-14.11.32.uid.9228646600046494
+PASS   aou_t1_sw_reset_test seed=1  /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_t1_sw_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.36.uid.9641674500046758
+PASS   aou_t1_hard_reset_test seed=1  /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_t1_hard_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.37.uid.9710318900046793
+PASS   aou_reset_test.reset-sw seed=1 +reset=sw /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.39.uid.9950824200046931
+PASS   aou_reset_test.reset-core.when-traffic seed=1 +reset=core +when=traffic /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_reset_test.rid.phase2.seed.1.time.2026.11.08-14.11.40.uid.0093767700047018
+PASS   aou_link_event_test.event-link_reset seed=1 +event=link_reset /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_link_event_test.rid.phase2.seed.1.time.2026.11.08-14.11.42.uid.0209790000047107
+PASS   aou_link_event_test.event-linkerror seed=1 +event=linkerror /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/aou_link_event_test.rid.phase2.seed.1.time.2026.11.08-14.11.44.uid.0453486700047222
+15/15 PASS/XFAIL; results in /private/tmp/tt-oca-harness-aou/hw/ip/aou/dv/out/verilator-t1-1x512-sp64/results_rid.phase2.csv
+=== batch exit 0 2026-11-08T13:11:49Z ===
+DONE

@@ -1,0 +1,32 @@
+{
+  "profile": "v05_str_experimental",
+  "encoding": "v05_str_record_p4",
+  "preserves": ["v05_axi4_mm_record_p2", "v05_str_record_p3"],
+  "fails": 0,
+  "scenarios": [
+    {"name": "poison_replicated_agreement_on_wire", "pass": true, "decision": "aggregated_replicated_bit", "poison_bytes": 1, "path": "encode_place_account_decode", "or_reduced": false, "decoded_poison_bits": 8},
+    {"name": "poison_within_beat_rejected", "pass": true, "decision": "rejected_within_beat", "transport_entered": false, "or_reduced": false, "or_helper_unused": true},
+    {"name": "poison_across_beats_rejected", "pass": true, "decision": "rejected_across_beats", "transport_entered": false, "source_bypass_writes": 7, "source_bypass_attributed_to_ucie": false, "path": "source_map_not_transport"},
+    {"name": "poison_across_beats_aggregated_on_wire", "pass": true, "decision": "aggregated_replicated_bit", "beats": 8, "poison_bytes": 1, "path": "encode_place_account_decode"},
+    {"name": "late_poison_uses_wire_decode", "pass": true, "path": "encode_place_account_decode", "fragments": 2, "poison_tail_deferred": true, "unflipped_writes": 168, "flipped_writes": 175, "withheld_writes": 168, "source_poison_consulted": false, "waited": false, "reason": ""},
+    {"name": "replay_kinds_separated", "pass": true, "ucie_replay_writes": 1, "bridge_redelivery_writes": 2, "software_reissue_writes": 2, "sink_reinjection_writes": 2, "sink_attributed_to_ucie": false, "bridge_suppression": "coverage_gap"},
+    {"name": "delivered_slices_generation_regression", "pass": true, "same_generation_suppressed": true, "new_generation_allowed": true, "defect_key_suppresses_legitimate_retry": true, "hardware_guarantee": false},
+    {"name": "p4_per_beat_rresp_capacity", "pass": true, "rows": [{"profile": "v05_format6_zero_optional", "p2_write": 174, "p3_write": 174, "p4_write": 174, "p3_read": 192, "p4_read": 102, "p3_read_first_half": 89, "p4_read_first_half": 47}, {"profile": "study_format6_use_capacity", "p2_write": 184, "p3_write": 184, "p4_write": 184, "p3_read": 205, "p4_read": 108, "p3_read_first_half": 93, "p4_read_first_half": 49}, {"profile": "study_format5_compare", "p2_write": 174, "p3_write": 174, "p4_write": 174, "p3_read": 192, "p4_read": 102, "p3_read_first_half": 89, "p4_read_first_half": 47}]},
+    {"name": "p4_read_roundtrip", "pass": true, "p3_record": 22, "p4_record": 24, "beat_resp_bytes": 2, "p3_rejects_tail": true, "prefix_distinct": true, "fragments_over_max": 2, "reason": ""},
+    {"name": "amba_axi_stream_versus_ucie_streaming", "pass": true, "internal": "AMBA AXI-Stream", "fdi": "UCIe Streaming", "same_interface": false},
+    {"name": "write_drain_then_slverr", "pass": true, "local_protocol": "SLVERR", "target_effect": "BYTES_WRITTEN", "target_bytes": 1, "observer_knowledge": "INDETERMINATE", "policy": "discard_then_slverr", "premature_bvalid": false},
+    {"name": "read_remaining_beats_preserve_prefix", "pass": true, "preserved_rresp": 0, "preserved_data": 17, "remaining_rresp": 2, "rlast_on_final": true, "ready_low_held": true, "local_protocol": "SLVERR", "observer_knowledge": "INDETERMINATE"},
+    {"name": "same_id_order_without_global_serialization", "pass": true, "older_completed_first": true, "newer_held": true, "other_id_completed_while_same_id_pending": true, "global_serialization": false},
+    {"name": "read_not_ordered_with_write_of_same_id", "pass": true, "same_id": 7, "read_complete": true, "write_complete": false},
+    {"name": "multiple_same_id_timeouts", "pass": true, "order": "acceptance", "both_slverr": true},
+    {"name": "response_before_at_after_timeout", "pass": true, "before": "OKAY", "at_response_available": "OKAY", "at_timer_first": "SLVERR", "after": "SLVERR", "late_commit_knowledge": "INDETERMINATE"},
+    {"name": "backpressure_does_not_mint_a_second_response", "pass": true, "stop_selected": "response_available", "alternative": "response_handshake", "second_response": false},
+    {"name": "wlast_and_outstanding_beats", "pass": true, "withheld_until_final_data": true, "missing_wlast": "UnresolvedMasterWlast", "wdt_mst_timeout": "unimplemented", "internal_deadlock": false},
+    {"name": "watchdog_settings_not_silently_aligned", "pass": true, "proposed_ns": 1000000, "replay_timeout_ns": 1500, "replay_limit_span_ns": 4500, "retrain_model_ns": 5000, "linkerror_residency_ns": 16000000, "alt_twice_ns": 2000000, "alt_after_residency_ns": 17000000, "proposed_changed": false, "residency_changed": false},
+    {"name": "late_response_after_id_reuse", "pass": true, "id_only_would_accept": true, "generation_accepts": false, "applied_to_new": false, "hardware_guarantee": false, "id_only_knowledge_if_applied": "SURE_EFFECT"},
+    {"name": "progress_assumptions", "pass": true, "completed_with_progress": true, "unresolved_without_data": true, "unresolved_without_ready": true, "internal_deadlock": false, "poison_wait_used": false},
+    {"name": "recovery_preserves_different_state", "pass": true, "occupied_retry_flits": 5, "retrain_retry_flits": 5, "reset_retry_flits": 0, "linkerror_retry_flits": 0, "linkerror_residency_ns": 16000000, "retrain_local_slverr": false, "linkerror_local_protocol": "SLVERR", "linkerror_knowledge": "INDETERMINATE", "study_credit_reinit": false, "fdi_retrain_requests": 0, "queued_okay_delivered": false},
+    {"name": "pl_flit_cancel_lifecycle", "pass": true, "unapplied_effects": 0, "applied_effects_remain": 1, "replay_consumed_again": false, "half_timing_executed": false},
+    {"name": "phase5_hooks", "pass": true, "write_abort": "experiment.write_abort=discard_then_slverr", "terminals": "ProtocolOkay,ProtocolSlverr,UnresolvedMasterData,UnresolvedMasterWlast,UnresolvedMasterReady,BlockedOnOlderSameId,ResetAbandoned,DiscardedLate", "ordering": "same_channel_same_id_handshake_order", "decerr": false, "effect_on_slverr": "INDETERMINATE"}
+  ]
+}

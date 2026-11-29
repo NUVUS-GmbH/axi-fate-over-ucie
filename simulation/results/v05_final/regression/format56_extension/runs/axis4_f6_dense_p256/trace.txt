@@ -1,0 +1,105 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 INCREMENT_COUNTER AXIS beats=16 sink=IMM
+2001.000 ns  AXIS manager begins packet T1
+2002.000 ns  TVALID&TREADY beat=0 tlast=0 bytes=16
+2003.000 ns  TVALID&TREADY beat=1 tlast=0 bytes=16
+2004.000 ns  AoU packet ready
+2004.000 ns  TVALID&TREADY beat=2 tlast=0 bytes=16
+2005.000 ns  TVALID&TREADY beat=3 tlast=0 bytes=16
+2006.000 ns  AoU packet ready
+2006.000 ns  TVALID&TREADY beat=4 tlast=0 bytes=16
+2007.000 ns  TVALID&TREADY beat=5 tlast=0 bytes=16
+2008.000 ns  AoU packet ready
+2008.000 ns  TVALID&TREADY beat=6 tlast=0 bytes=16
+2009.000 ns  TVALID&TREADY beat=7 tlast=0 bytes=16
+2010.000 ns  AoU packet ready
+2010.000 ns  TVALID&TREADY beat=8 tlast=0 bytes=16
+2011.000 ns  TVALID&TREADY beat=9 tlast=0 bytes=16
+2012.000 ns  AoU packet ready
+2012.000 ns  TVALID&TREADY beat=10 tlast=0 bytes=16
+2013.000 ns  TVALID&TREADY beat=11 tlast=0 bytes=16
+2014.000 ns  AoU packet ready
+2014.000 ns  TVALID&TREADY beat=12 tlast=0 bytes=16
+2015.000 ns  TVALID&TREADY beat=13 tlast=0 bytes=16
+2016.000 ns  AoU packet ready
+2016.000 ns  TVALID&TREADY beat=14 tlast=0 bytes=16
+2017.000 ns  TVALID&TREADY beat=15 tlast=1 bytes=16
+2018.000 ns  AoU packet ready
+2020.000 ns  AoU packet ready
+2022.000 ns  AoU packet ready
+2024.000 ns  AoU packet ready
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2024.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2026.000 ns  AoU packet ready
+2028.000 ns  AoU packet ready
+2029.000 ns  remote endpoint receives AXIS segment
+2030.000 ns  AoU packet ready
+2031.000 ns  AXIS sink accepts beat 0
+2032.000 ns  AoU packet ready
+2034.000 ns  AoU packet ready
+2034.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2034.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2034.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2034.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2034.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2034.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2035.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2035.000 ns  AXIS-IMM beat=0 bytes=16 effects=1
+2037.000 ns  AXIS sink accepts beat 1
+2041.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2041.000 ns  AXIS-IMM beat=1 bytes=16 effects=2
+2041.000 ns  remote TLAST accepted (reception only; not an application effect)
+2043.000 ns  AXIS sink accepts beat 2
+2047.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2047.000 ns  AXIS-IMM beat=2 bytes=16 effects=3
+2049.000 ns  AXIS sink accepts beat 3
+2053.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2053.000 ns  AXIS-IMM beat=3 bytes=16 effects=4
+2055.000 ns  AXIS sink accepts beat 4
+2059.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2059.000 ns  AXIS-IMM beat=4 bytes=16 effects=5
+2061.000 ns  AXIS sink accepts beat 5
+2065.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2065.000 ns  AXIS-IMM beat=5 bytes=16 effects=6
+2067.000 ns  AXIS sink accepts beat 6
+2071.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2071.000 ns  AXIS-IMM beat=6 bytes=16 effects=7
+2073.000 ns  AXIS sink accepts beat 7
+2077.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2077.000 ns  AXIS-IMM beat=7 bytes=16 effects=8
+2079.000 ns  AXIS sink accepts beat 8
+2083.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2083.000 ns  AXIS-IMM beat=8 bytes=16 effects=9
+2085.000 ns  AXIS sink accepts beat 9
+2089.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2089.000 ns  AXIS-IMM beat=9 bytes=16 effects=10
+2091.000 ns  AXIS sink accepts beat 10
+2095.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2095.000 ns  AXIS-IMM beat=10 bytes=16 effects=11
+2097.000 ns  AXIS sink accepts beat 11
+2101.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2101.000 ns  AXIS-IMM beat=11 bytes=16 effects=12
+2103.000 ns  AXIS sink accepts beat 12
+2107.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2107.000 ns  AXIS-IMM beat=12 bytes=16 effects=13
+2109.000 ns  AXIS sink accepts beat 13
+2113.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2113.000 ns  AXIS-IMM beat=13 bytes=16 effects=14
+2115.000 ns  AXIS sink accepts beat 14
+2119.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2119.000 ns  AXIS-IMM beat=14 bytes=16 effects=15
+2121.000 ns  AXIS sink accepts beat 15
+2125.000 ns  AXIS-IMM ARCHITECTURAL EFFECT
+2125.000 ns  AXIS-IMM beat=15 bytes=16 effects=16
+2125.000 ns  AXIS settle fate_a=UNKNOWN commits=16

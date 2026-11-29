@@ -1,0 +1,25 @@
+# AXI bridge profile (profile label v05_systemc_integrated).
+# The experiment builder forces Format 6, zero optional bytes, full delivery
+# and the reviewed retry bounds. Values below are experimental labels.
+# retry_delay_ns -1 and region_enable false are the unresolved defaults.
+# A cell yaml may override axi_bridge.cell only. It must not be read as a product default.
+
+clock_period_ns: 1
+cycle_mode: true
+sim_timeout_ns: 800000
+
+axi_bridge:
+  enabled: true
+  cell: clean_write
+  rd_retry_max: 2
+  wr_retry_max: 0
+  consec_max: 3
+  retry_delay_ns: -1
+  region_enable: false
+
+format:
+  number: 6
+  optional_bytes: zero
+  bridge_encoding: v05_axi4_mm_record_p2
+  delivery: full
+  profile_name: v05_systemc_integrated

@@ -1,0 +1,35 @@
+Phase 6 commands. Repository root unless noted.
+AoU pin and binaries: pins.txt.
+
+One-bridge sanity, from /tmp/tt-oca-harness-aou/hw/ip/aou/dv.
+Uses the existing T1 binary. New run directory, RID=phase6.
+
+  gmake run SIM=verilator TB=t1 CONFIG=1x512-sp64 TEST=aou_sanity_test SEED=1 LSF=0 RID=phase6
+
+Pair reproduction. Pre-overlay binary. Logs in reproduce/.
+
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_early0
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_early1
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_early_before
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_wdt_early
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_wdt_before
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_lost_after
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_random +p5_seed=1 +p5_n=6 +p5_cut=6
+  simulation/results/oca_integration_phase5/obj/Vtb_aou_pair +scn=f_random +p5_seed=2 +p5_n=6 +p5_cut=6 +p5_early
+
+Checker probes. Post-overlay binary. Logs in logs/.
+These substitute scoreboard inputs. They do not drive DUT pins.
+
+  simulation/results/oca_integration_final/obj/Vtb_aou_pair +scn=n_extra_b
+  simulation/results/oca_integration_final/obj/Vtb_aou_pair +scn=n_wrong_id
+  simulation/results/oca_integration_final/obj/Vtb_aou_pair +scn=n_extra_effect
+  simulation/results/oca_integration_final/obj/Vtb_aou_pair +scn=n_stale
+
+Not re-executed in phase 6
+  The rest of the phase 2 plan list (size, slice, stall, link-event, and the other T1 items).
+  The other phase 5 HELD rows: f_multi, f_ids, f_reissue, f_buf_near, f_buf_full,
+  f_bp_local, f_bp_remote, f_bp_trdy, f_delay_ret, f_lost_before, f_early_after,
+  f_mid, f_retrain, f_linkerror, f_core, f_wdt_after.
+  The two RECORDED contract rows: f_viol_delay, f_viol_uni.
+  Those remain the phase 2 and phase 5 logs. The phase 5 binary and command list
+  are simulation/results/oca_integration_phase5/reproduce.txt.

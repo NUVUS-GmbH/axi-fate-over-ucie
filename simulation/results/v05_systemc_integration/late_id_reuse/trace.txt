@@ -1,0 +1,43 @@
+0.000 ns  RESET
+2000.000 ns  ACTIVE
+2000.000 ns  link is Active
+2000.000 ns  Guest A creates T1 MEMORY_WRITE
+2001.000 ns  AW_VALID
+2002.000 ns  AW_HS
+2002.000 ns  v05 address handshake T1
+2002.000 ns  W_VALID_0
+2003.000 ns  W_HS_0
+2003.000 ns  W_LAST
+2005.000 ns  AoU packet ready
+2005.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=1
+2012.000 ns  remote endpoint receives the request
+2018.000 ns  target accepts T1
+2022.000 ns  ARCHITECTURAL COMMIT
+2022.000 ns  memory write
+2202.000 ns  B_VALID
+2203.000 ns  B_HS
+2203.000 ns  AXI SLVERR from WATCHDOG, proto COMPLETED_ERROR, observer A UNKNOWN knowledge INDETERMINATE, ready_to_hs_ns 0
+2203.000 ns  Guest A creates T2 MEMORY_WRITE
+2204.000 ns  AW_VALID
+2205.000 ns  AW_HS
+2205.000 ns  v05 address handshake T2
+2205.000 ns  W_VALID_0
+2206.000 ns  W_HS_0
+2206.000 ns  W_LAST
+2208.000 ns  AoU packet ready
+2208.000 ns  format transport TX begins logical_op=0 attempt_index=0 generation=2
+2215.000 ns  remote endpoint receives the request
+5022.000 ns  response created
+5024.000 ns  response queued
+5024.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=2
+5026.000 ns  target accepts T2
+5030.000 ns  ARCHITECTURAL COMMIT
+5030.000 ns  memory write
+5031.000 ns  [PROJECT WDT-04] late response discarded after local close
+8030.000 ns  response created
+8032.000 ns  response queued
+8032.000 ns  format response TX begins logical_op=0 attempt_index=0 generation=2
+8039.000 ns  response received by the initiating AoU
+8039.000 ns  B_VALID
+8040.000 ns  B_HS
+8040.000 ns  AXI OKAY from TARGET, proto COMPLETED_OK, observer A COMPLETED knowledge SURE_EFFECT, ready_to_hs_ns 1
