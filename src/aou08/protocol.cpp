@@ -9,6 +9,7 @@ void require(bool ok, const char* reason) { if (!ok) throw std::invalid_argument
 struct Bits {
   Bytes b;
   unsigned pos = 0;
+  // @need-ids: AOU08_PKG_002
   void put(std::uint64_t value, unsigned width) {
     require(width <= 64 && (width == 64 || value < (std::uint64_t{1} << width)), "field exceeds width");
     for (unsigned n = width; n > 0; --n, ++pos) {
@@ -23,6 +24,7 @@ struct Bits {
     return value;
   }
   void zero(unsigned width) { require(get(width) == 0, "nonzero reserved field"); }
+  // @need-ids: AOU08_PKG_002
   void pad() { while (pos % 40) put(0, 1); }
 };
 bool is_data(Type t) { return t == Type::WriteData || t == Type::WriteDataFull || t == Type::ReadData; }

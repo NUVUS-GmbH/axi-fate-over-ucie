@@ -130,6 +130,7 @@ ucie::TraceLevel to_model(TraceLevel level) {
   return ucie::TraceLevel::Summary;
 }
 
+// @need-ids: AOU08_PKG_001, PROJECT_V05_DD_003
 ucie::Config make_model_config(const BridgeConfig& b, std::vector<std::string>& notes) {
   const auto problems = b.validate();
   if (!problems.empty()) throw std::invalid_argument("invalid BridgeConfig: " + joined(problems));

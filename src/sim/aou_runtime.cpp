@@ -26,6 +26,7 @@ AouState state(aou08::State s) {
 }
 
 }
+// @need-ids: AXI_ISSUE_L_AXI_003, AXI_ISSUE_L_AXI_020
 std::string aou08_issue_error(const Config& cfg, const Issue& i) {
   if (i.axis.enabled || i.axi5.enabled || i.axi5.form != Axi5AtomicForm::None ||
       i.axi5.wpoison || i.axi5.awtrace || i.axi5.wtrace || i.axi5.exclusive ||
@@ -247,6 +248,7 @@ std::string AouRuntime::commit(std::uint32_t slot) {
 // Same commit point and response construction as commit(), with the access
 // performed by World::external_target from the request decoded off the wire.
 // Exclusive monitoring is the external target's responsibility.
+// @need-ids: AXI_ISSUE_L_AXI_016, AXI_ISSUE_L_AXI_018
 std::string AouRuntime::commit_external(std::uint32_t slot) {
   auto& tx=w_.slot(slot);
   const auto req=tx.aou.received_request;

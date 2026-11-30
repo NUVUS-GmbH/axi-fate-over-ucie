@@ -32,6 +32,7 @@ std::uint64_t incr_span(std::uint64_t address, unsigned size, unsigned beats) {
   return aligned + std::uint64_t(beats) * unit - address;
 }
 
+// @need-ids: AXI_ISSUE_L_AXI_003, AXI_ISSUE_L_AXI_020
 MappedRequest map_request(const tlm::tlm_generic_payload& gp, const AxiExtension* ext, const MappingParams& p) {
   const auto command = gp.get_command();
   if (command == tlm::TLM_IGNORE_COMMAND)
@@ -139,6 +140,7 @@ void copy_read_data(const AxiRequest& r, const std::vector<aou08::Message>& beat
   }
 }
 
+// @need-ids: AXI_ISSUE_L_AXI_017, AXI_ISSUE_L_AXI_020
 FarPayload build_far_payload(const aou08::Message& req, const std::vector<aou08::Message>& writes, bool is_write) {
   FarPayload out;
   out.address = req.address;

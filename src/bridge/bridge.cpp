@@ -261,6 +261,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
   }
 
   // ---- far side (ucie::ExternalTarget) ----
+  // @need-ids: AXI_ISSUE_L_AXI_017, PROJECT_V05_ERR_003
   ucie::ExternalTargetOutcome execute(ucie::Transaction& tx) override {
     Context& ctx = *contexts_.at(static_cast<std::size_t>(tx.issue_index));
     if (ctx.target_accesses > 0) {
@@ -441,6 +442,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     return raw;
   }
 
+  // @need-ids: SYSTEMC_EVT_001
   void on_classified(ucie::Transaction& tx) {
     if (tx.issue_index < 0 || static_cast<std::size_t>(tx.issue_index) >= contexts_.size()) return;
     // A manager retry policy may re-arm the transaction right after the
@@ -464,6 +466,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     }
   }
 
+  // @need-ids: AXI_ISSUE_L_AXI_004
   void finish(Context& ctx, ucie::Transaction& tx) {
     ctx.finished = true;
     --outstanding_;
