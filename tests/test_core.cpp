@@ -34,6 +34,7 @@ ucie::Transaction accepted_write() {
 
 }  // namespace
 
+// @test-ids: TEST_CORE
 int main() {
   using namespace ucie;
 

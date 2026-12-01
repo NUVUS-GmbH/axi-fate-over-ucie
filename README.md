@@ -277,8 +277,9 @@ behavioral or test coverage; counting rules and parser limitations are on the re
 Functions traced only to the derived model objectives (`NUVUS_MODEL_*`) are counted
 separately from functions traced to standards. Every CTest test is a Sphinx-Needs
 `test` item generated from `docs/verification/tests.json`, with `verifies` links to
-the requirements it checks; the `test_catalog` CTest keeps that file in step with
-the registered tests.
+the requirements it checks and revision-pinned links to its code (`@test-ids:`
+markers, extracted by Sphinx-CodeLinks); the `test_catalog` CTest keeps that file in
+step with the registered tests.
 
 ```bash
 python3.12 -m venv .venv-docs

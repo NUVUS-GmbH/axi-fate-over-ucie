@@ -15,24 +15,28 @@
 namespace ucie::experiments {
 namespace {
 
+// @test-ids: TEST_BASELINE_UNKNOWN
 void setup_baseline_unknown(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::Discard;
   scenario.issues.push_back(mmio(0, 0, -1, 0, Criticality::SafetyCritical));
   scenario.faults.push_back(corrupt_response(true));
 }
 
+// @test-ids: TEST_PRECOMMIT
 void setup_precommit(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::Discard;
   scenario.issues.push_back(mmio(0, 0, -1, 0, Criticality::SafetyCritical));
   scenario.faults.push_back(corrupt_request());
 }
 
+// @test-ids: TEST_BLIND_RETRY
 void setup_blind_retry(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::AutoRetry;
   scenario.issues.push_back(mmio(0, 0, -1, 0, Criticality::SafetyCritical));
   scenario.faults.push_back(corrupt_response(true));
 }
 
+// @test-ids: TEST_FATE_LABEL_COLLISION
 void setup_fate_label_collision(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::Discard;
   auto committed = mmio(0, 0, -1, 0, Criticality::SafetyCritical);
@@ -49,6 +53,7 @@ void setup_fate_label_collision(Config& config, Scenario& scenario) {
   scenario.faults.push_back(before);
 }
 
+// @test-ids: TEST_MULTI_GUEST
 void setup_multi_guest(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::Discard;
   scenario.arbitration = ArbPolicy::StrictPriority;
@@ -69,6 +74,7 @@ void setup_multi_guest(Config& config, Scenario& scenario) {
   scenario.faults.push_back(fault);
 }
 
+// @test-ids: TEST_RETRY_STORM
 void setup_retry_storm(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::Discard;
   scenario.retrain_preserves_retry = true;
@@ -86,12 +92,14 @@ void setup_retry_storm(Config& config, Scenario& scenario) {
   scenario.faults.push_back(storm);
 }
 
+// @test-ids: TEST_PRIORITY_SIDEBAND
 void setup_priority_sideband(Config& config, Scenario& scenario) {
   scenario.sideband_saturation = true;
   config.serialization_cycles = 40;
   for (int i = 0; i < 12; ++i) scenario.issues.push_back(mem(0, 0, i, 0x4000 + i * 4));
 }
 
+// @test-ids: TEST_FAST_THROTTLE
 void setup_fast_throttle(Config& config, Scenario& scenario) {
   config.serialization_cycles = 16;
   scenario.issues.push_back(mem(0, 0, 1, 0x5000));
@@ -111,6 +119,7 @@ void setup_fast_throttle(Config& config, Scenario& scenario) {
   scenario.faults.push_back(throttle);
 }
 
+// @test-ids: TEST_EMERGENCY_SHUTDOWN
 void setup_emergency_shutdown(Config& config, Scenario& scenario) {
   scenario.policy = RecoveryPolicy::Discard;
   const Phase points[] = {Phase::AxiAccepted, Phase::TargetAccepted, Phase::ArchitecturalCommit,
@@ -128,6 +137,7 @@ void setup_emergency_shutdown(Config& config, Scenario& scenario) {
   }
 }
 
+// @test-ids: TEST_DEGRADED_LINK
 void setup_degraded_link(Config& config, Scenario& scenario) {
   config.serialization_cycles = 12;
   for (int i = 0; i < 3; ++i) {
@@ -153,6 +163,7 @@ void setup_degraded_link(Config& config, Scenario& scenario) {
   scenario.faults.push_back(degrade);
 }
 
+// @test-ids: TEST_RANDOM_CAMPAIGN
 void setup_random_campaign(Config& config, Scenario& scenario) {
   scenario.random_faults = true;
   config.random_fault_probability = 0.08;
@@ -160,6 +171,7 @@ void setup_random_campaign(Config& config, Scenario& scenario) {
   for (int i = 0; i < 24; ++i) scenario.issues.push_back(mem(i % 3, 0, i, 0x7000 + i * 4));
 }
 
+// @test-ids: TEST_BASELINE_UNKNOWN
 void check_baseline_unknown(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 1, "expected one transaction");
@@ -177,6 +189,7 @@ void check_baseline_unknown(const Scenario& scenario, const RunResult& run, Verd
   require(verdict, !has_flag(verdict, "AT_MOST_ONCE"), "unexpected duplicate commit");
 }
 
+// @test-ids: TEST_PRECOMMIT
 void check_precommit(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 1, "expected one transaction");
@@ -190,6 +203,7 @@ void check_precommit(const Scenario& scenario, const RunResult& run, Verdict& ve
   require(verdict, run.converged, "link did not return to Active");
 }
 
+// @test-ids: TEST_BLIND_RETRY
 void check_blind_retry(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 1, "expected one logical transaction");
@@ -202,6 +216,7 @@ void check_blind_retry(const Scenario& scenario, const RunResult& run, Verdict& 
 }
 
 // @need-ids: NUVUS_MODEL_FAT_005
+// @test-ids: TEST_FATE_LABEL_COLLISION
 void check_fate_label_collision(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 2, "expected two traces");
@@ -222,6 +237,7 @@ void check_fate_label_collision(const Scenario& scenario, const RunResult& run, 
   require(verdict, !verdict.fate_label_collision_d, "observer D should assign different fate labels");
 }
 
+// @test-ids: TEST_MULTI_GUEST
 void check_multi_guest(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   const Transaction* a = first_guest(run, 0);
@@ -243,6 +259,7 @@ void check_multi_guest(const Scenario& scenario, const RunResult& run, Verdict& 
   require(verdict, run.safe_entry_time_ns >= 0, "safe state was not entered");
 }
 
+// @test-ids: TEST_RETRY_STORM
 void check_retry_storm(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   const Transaction* b = first_guest(run, 1);
@@ -257,6 +274,7 @@ void check_retry_storm(const Scenario& scenario, const RunResult& run, Verdict& 
   require(verdict, !has_flag(verdict, "AT_MOST_ONCE"), "storm duplicated a commit");
 }
 
+// @test-ids: TEST_PRIORITY_SIDEBAND
 void check_priority_sideband(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, run.priority_sideband_ns >= 0 && run.normal_sideband_ns >= 0,
@@ -266,6 +284,7 @@ void check_priority_sideband(const Scenario& scenario, const RunResult& run, Ver
   require(verdict, run.linkerror_events == 0, "sideband experiment entered LinkError");
 }
 
+// @test-ids: TEST_FAST_THROTTLE
 void check_fast_throttle(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() >= 2, "expected two transactions");
@@ -281,6 +300,7 @@ void check_fast_throttle(const Scenario& scenario, const RunResult& run, Verdict
   require(verdict, run.linkerror_events == 0, "throttle entered LinkError");
 }
 
+// @test-ids: TEST_EMERGENCY_SHUTDOWN
 void check_emergency_shutdown(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 4, "expected four shutdown points");
@@ -299,6 +319,7 @@ void check_emergency_shutdown(const Scenario& scenario, const RunResult& run, Ve
   require(verdict, run.counter == 9, "counter != 9 after two commits");
 }
 
+// @test-ids: TEST_DEGRADED_LINK
 void check_degraded_link(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() >= 4, "expected traffic before and after degradation");
@@ -317,6 +338,7 @@ void check_degraded_link(const Scenario& scenario, const RunResult& run, Verdict
   require(verdict, n == 3 && txs[3].latency_ns() > (before / n) * 1.4, "degraded latency did not rise");
 }
 
+// @test-ids: TEST_RANDOM_CAMPAIGN
 void check_random_campaign(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "random campaign issued nothing");

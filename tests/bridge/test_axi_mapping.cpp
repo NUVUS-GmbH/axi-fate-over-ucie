@@ -68,6 +68,7 @@ void roundtrip(std::uint64_t address, unsigned length, unsigned data_bytes, unsi
 
 }  // namespace
 
+// @test-ids: TEST_BRIDGE_AXI_MAPPING
 int sc_main(int, char*[]) {
   // Exact INCR derivation for a 256-bit bus.
   roundtrip(0x1000, 4, 32, 2, 1);

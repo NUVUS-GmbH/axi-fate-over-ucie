@@ -129,6 +129,7 @@ void dump_geometry(const std::string& path) {
 
 }  // namespace
 
+// @test-ids: TEST_AXI_BRIDGE_TRANSPORT_STUDY
 int main(int argc, char** argv) {
   if (argc >= 3 && std::string(argv[1]) == "--dump") {
     dump_geometry(argv[2]);

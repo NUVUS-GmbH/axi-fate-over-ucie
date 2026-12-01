@@ -15,6 +15,7 @@
 namespace ucie::experiments {
 namespace {
 
+// @test-ids: TEST_AX5_WAKEUP_OK
 void setup_ax5_wakeup_ok(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis5_profile_enabled = true;
@@ -26,6 +27,7 @@ void setup_ax5_wakeup_ok(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 2));
 }
 
+// @test-ids: TEST_AX5_WAKEUP_BLOCKED
 void setup_ax5_wakeup_blocked(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis5_profile_enabled = true;
@@ -36,6 +38,7 @@ void setup_ax5_wakeup_blocked(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 2));
 }
 
+// @test-ids: TEST_AX5_PARITY_REJECT
 void setup_ax5_parity_reject(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis5_profile_enabled = true;
@@ -48,6 +51,7 @@ void setup_ax5_parity_reject(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 2));
 }
 
+// @test-ids: TEST_AX5_PARITY_PROPAGATE
 void setup_ax5_parity_propagate(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis5_profile_enabled = true;
@@ -60,6 +64,7 @@ void setup_ax5_parity_propagate(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 2));
 }
 
+// @test-ids: TEST_AX5_BACKPRESSURE
 void setup_ax5_backpressure(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis5_profile_enabled = true;
@@ -69,6 +74,7 @@ void setup_ax5_backpressure(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 3));
 }
 
+// @test-ids: TEST_AX5_RESET_PARTIAL
 void setup_ax5_reset_partial(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis5_profile_enabled = true;
@@ -86,6 +92,7 @@ void setup_ax5_reset_partial(Config& config, Scenario& scenario) {
   scenario.faults.push_back(mid);
 }
 
+// @test-ids: TEST_AX5_WAKEUP_OK
 void check_ax5_wakeup_ok(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax5 wakeup missing");
@@ -99,6 +106,7 @@ void check_ax5_wakeup_ok(const Scenario& scenario, const RunResult& run, Verdict
   }
 }
 
+// @test-ids: TEST_AX5_WAKEUP_BLOCKED
 void check_ax5_wakeup_blocked(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax5 wakeup block missing");
@@ -110,6 +118,7 @@ void check_ax5_wakeup_blocked(const Scenario& scenario, const RunResult& run, Ve
   }
 }
 
+// @test-ids: TEST_AX5_PARITY_REJECT
 void check_ax5_parity_reject(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax5 parity reject missing");
@@ -121,6 +130,7 @@ void check_ax5_parity_reject(const Scenario& scenario, const RunResult& run, Ver
   }
 }
 
+// @test-ids: TEST_AX5_PARITY_PROPAGATE
 void check_ax5_parity_propagate(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax5 parity propagate missing");
@@ -133,6 +143,7 @@ void check_ax5_parity_propagate(const Scenario& scenario, const RunResult& run, 
   }
 }
 
+// @test-ids: TEST_AX5_BACKPRESSURE
 void check_ax5_backpressure(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax5 backpressure missing");
@@ -144,6 +155,7 @@ void check_ax5_backpressure(const Scenario& scenario, const RunResult& run, Verd
   }
 }
 
+// @test-ids: TEST_AX5_RESET_PARTIAL
 void check_ax5_reset_partial(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax5 reset partial missing");

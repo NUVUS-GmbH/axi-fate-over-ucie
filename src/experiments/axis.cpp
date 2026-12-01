@@ -15,16 +15,19 @@
 namespace ucie::experiments {
 namespace {
 
+// @test-ids: TEST_AX_CLEAN_PACKET_IMM
 void setup_ax_clean_packet_imm(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 4));
 }
 
+// @test-ids: TEST_AX_CLEAN_PACKET_PKT
 void setup_ax_clean_packet_pkt(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Pkt, 4));
 }
 
+// @test-ids: TEST_AX_LOSS_MID_PACKET_IMM
 void setup_ax_loss_mid_packet_imm(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.link_error_residency_ns = 50;
@@ -41,6 +44,7 @@ void setup_ax_loss_mid_packet_imm(Config& config, Scenario& scenario) {
   scenario.faults.push_back(mid);
 }
 
+// @test-ids: TEST_AX_LOSS_MID_PACKET_PKT
 void setup_ax_loss_mid_packet_pkt(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.link_error_residency_ns = 50;
@@ -54,6 +58,7 @@ void setup_ax_loss_mid_packet_pkt(Config& config, Scenario& scenario) {
   scenario.faults.push_back(mid);
 }
 
+// @test-ids: TEST_AX_LOSS_BEFORE_FIRST_IMM
 void setup_ax_loss_before_first(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.link_error_residency_ns = 50;
@@ -111,6 +116,7 @@ void setup_ax_pkt_commit_then_local_timeout(Config& config, Scenario& scenario) 
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Pkt, 2));
 }
 
+// @test-ids: TEST_AX_ACK_LOSS_AFTER_DELIVERY
 void setup_ax_ack_loss_after_delivery(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.txn_watchdog_enabled = true;
@@ -150,6 +156,7 @@ void setup_ax_observer_timed_vs_seq(Config& config, Scenario& scenario) {
   scenario.faults.push_back(before);
 }
 
+// @test-ids: TEST_AX_SAFE_RETRY_CANCEL0
 void setup_ax_safe_retry_cancel0(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.link_error_residency_ns = 50;
@@ -179,6 +186,7 @@ void setup_ax_cancel_latency_race(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Pkt, 2));
 }
 
+// @test-ids: TEST_AX_BACKPRESSURE_TREADY
 void setup_ax_backpressure_tready(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   config.axis_tready_delay_cycles = 8;
@@ -186,6 +194,7 @@ void setup_ax_backpressure_tready(Config& config, Scenario& scenario) {
   scenario.issues.push_back(axis_pkt(AxisSinkKind::Imm, 4));
 }
 
+// @test-ids: TEST_AX_CONTINUOUS_TID_STABLE
 void setup_ax_continuous_tid_stable(Config& config, Scenario& scenario) {
   axis_base(config, scenario);
   auto iss = axis_pkt(AxisSinkKind::Imm, 4);
@@ -333,6 +342,7 @@ void setup_ax_packet_id_reuse(Config& config, Scenario& scenario) {
   scenario.issues.push_back(b);
 }
 
+// @test-ids: TEST_AX_CLEAN_PACKET_IMM
 void check_ax_clean_packet_imm(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_clean_imm missing tx");
@@ -349,6 +359,7 @@ void check_ax_clean_packet_imm(const Scenario& scenario, const RunResult& run, V
   }
 }
 
+// @test-ids: TEST_AX_CLEAN_PACKET_PKT
 void check_ax_clean_packet_pkt(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_clean_pkt missing tx");
@@ -363,6 +374,7 @@ void check_ax_clean_packet_pkt(const Scenario& scenario, const RunResult& run, V
   }
 }
 
+// @test-ids: TEST_AX_LOSS_MID_PACKET_IMM
 void check_ax_loss_mid_packet_imm(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_loss_mid_imm missing");
@@ -373,6 +385,7 @@ void check_ax_loss_mid_packet_imm(const Scenario& scenario, const RunResult& run
   }
 }
 
+// @test-ids: TEST_AX_LOSS_MID_PACKET_PKT
 void check_ax_loss_mid_packet_pkt(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_loss_mid_pkt missing");
@@ -384,6 +397,7 @@ void check_ax_loss_mid_packet_pkt(const Scenario& scenario, const RunResult& run
   }
 }
 
+// @test-ids: TEST_AX_LOSS_BEFORE_FIRST_IMM
 void check_ax_loss_before_first(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_loss_before_first missing");
@@ -430,6 +444,7 @@ void check_ax_pkt_commit_then_local_timeout(const Scenario& scenario, const RunR
   }
 }
 
+// @test-ids: TEST_AX_ACK_LOSS_AFTER_DELIVERY
 void check_ax_ack_loss_after_delivery(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_ack_loss missing");
@@ -470,6 +485,7 @@ void check_ax_observer_timed_vs_seq(const Scenario& scenario, const RunResult& r
   }
 }
 
+// @test-ids: TEST_AX_SAFE_RETRY_CANCEL0
 void check_ax_safe_retry_cancel0(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_safe_retry missing");
@@ -492,6 +508,7 @@ void check_ax_cancel_latency_race(const Scenario& scenario, const RunResult& run
   }
 }
 
+// @test-ids: TEST_AX_BACKPRESSURE_TREADY
 void check_ax_backpressure_tready(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_backpressure missing");
@@ -503,6 +520,7 @@ void check_ax_backpressure_tready(const Scenario& scenario, const RunResult& run
   }
 }
 
+// @test-ids: TEST_AX_CONTINUOUS_TID_STABLE
 void check_ax_continuous_tid_stable(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ax_tid_stable missing");

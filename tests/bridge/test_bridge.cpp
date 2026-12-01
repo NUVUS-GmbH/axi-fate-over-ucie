@@ -83,6 +83,7 @@ FaultRequest phase_fault(FaultKind kind, std::int64_t index, TransactionPhase ph
 
 // ---------------------------------------------------------------------------
 
+// @test-ids: TEST_BRIDGE_READ_WRITE
 void read_write() {
   Bench b("rw", BridgeConfig{}, {write_op(0x1000, bytes_le(0x8877665544332211ull, 8)), read_op(0x1000, 8)});
   sc_core::sc_start(1, sc_core::SC_MS);
@@ -104,6 +105,7 @@ void read_write() {
   check(b.r(0).completed > b.r(0).issued, "write took simulated time");
 }
 
+// @test-ids: TEST_BRIDGE_BURST_AND_STROBES
 void burst_and_strobes() {
   std::vector<Operation> ops;
   ops.push_back(write_op(0x1000, pattern(256, 1)));  // 8 x 32-byte beats
@@ -149,6 +151,7 @@ void burst_and_strobes() {
   check(b.r(4).outcome.effective_id == 9 && b.r(0).outcome.effective_id == 0, "effective ID reported");
 }
 
+// @test-ids: TEST_BRIDGE_UNSUPPORTED_ATTRIBUTES
 void unsupported_attributes() {
   std::vector<Operation> ops;
   Operation wrap = read_op(0x1000, 32);
@@ -189,6 +192,7 @@ void unsupported_attributes() {
   check(b.count(EventKind::TransactionRejected) == 5, "rejected events");
 }
 
+// @test-ids: TEST_BRIDGE_OUTSTANDING_AND_ORDERING
 void outstanding_and_ordering() {
   std::vector<Operation> ops;
   for (int i = 0; i < 16; ++i) ops.push_back(write_op(0x4000 + 0x100 * i, pattern(64, i)));
@@ -228,6 +232,7 @@ void outstanding_and_ordering() {
   check(ids.size() == 16, "distinct AxIDs preserved");
 }
 
+// @test-ids: TEST_BRIDGE_NB_TRANSPORT
 void nb_transport() {
   std::vector<Operation> ops;
   for (int i = 0; i < 4; ++i) ops.push_back(write_op(0x6000 + 0x40 * i, pattern(32, i)));
@@ -254,6 +259,7 @@ void nb_transport() {
   check(cpu.live_payloads() == 0, "memory manager balanced (acquire/release)");
 }
 
+// @test-ids: TEST_BRIDGE_EXCLUSIVE_AND_TARGET_ERRORS
 void exclusive_and_target_errors() {
   BridgeConfig cfg;
   cfg.axi.issue_mode = IssueMode::Serialized;
@@ -298,6 +304,7 @@ void exclusive_and_target_errors() {
   check(!b.bridge->get_direct_mem_ptr(gp, dmi), "DMI refused");
 }
 
+// @test-ids: TEST_BRIDGE_REPLAY
 void replay() {
   Bench b("replay", BridgeConfig{}, {write_op(0x1000, pattern(32, 5)), read_op(0x1000, 32)});
   b.bridge->schedule_fault(phase_fault(FaultKind::SingleBitError, 0, TransactionPhase::Transmitting, FlitRole::Request));
@@ -316,6 +323,7 @@ void replay() {
   check(b.count(EventKind::FaultInjected) >= 1, "FaultInjected event");
 }
 
+// @test-ids: TEST_BRIDGE_LINK_ERROR_DISCARD
 void link_error_discard() {
   BridgeConfig cfg;  // RecoveryPolicy::Discard (model default)
   Bench b("le_discard", cfg,
@@ -342,6 +350,7 @@ void link_error_discard() {
   check(sc_core::sc_time_stamp() == sc_core::sc_time(40, sc_core::SC_MS), "host ran to its own end time");
 }
 
+// @test-ids: TEST_BRIDGE_LINK_ERROR_LOCAL_SLVERR
 void link_error_local_slverr() {
   BridgeConfig cfg;
   cfg.recovery.policy = RecoveryPolicy::LocalSlverr;
@@ -359,6 +368,7 @@ void link_error_local_slverr() {
   check(b.bridge->statistics().local_error_responses == 1, "local error statistic");
 }
 
+// @test-ids: TEST_BRIDGE_TRANSACTION_TIMEOUT
 void transaction_timeout() {
   BridgeConfig cfg;
   cfg.timeout.enabled = true;
@@ -391,6 +401,7 @@ void transaction_timeout() {
   check(b.bridge->config().timeout.timeout_ns == 5000, "runtime timeout change");
 }
 
+// @test-ids: TEST_BRIDGE_DUPLICATE_WRITE_PREVENTION
 void duplicate_write_prevention() {
   BridgeConfig cfg;
   cfg.recovery.policy = RecoveryPolicy::AutoRetry;
@@ -420,6 +431,7 @@ void duplicate_write_prevention() {
   check(f.bridge->statistics().duplicate_commits_forwarded == 1, "Forward: counted");
 }
 
+// @test-ids: TEST_BRIDGE_MULTIPLE_INSTANCES
 void multiple_instances() {
   std::vector<Operation> ops;
   for (int i = 0; i < 4; ++i) ops.push_back(write_op(0x1000 + 0x40 * i, pattern(32, i)));
@@ -448,6 +460,7 @@ void multiple_instances() {
         "model modules are children of their bridge");
 }
 
+// @test-ids: TEST_BRIDGE_EXTERNAL_KERNEL_CONTROL
 void external_kernel_control() {
   std::vector<Operation> ops;
   for (int i = 0; i < 4; ++i) {
@@ -477,6 +490,7 @@ void external_kernel_control() {
   check(sc_core::sc_get_status() == sc_core::SC_STOPPED, "stopped by host");
 }
 
+// @test-ids: TEST_BRIDGE_FAULT_SCENARIO_FILE
 void fault_scenario_file() {
   BridgeConfig cfg;
   cfg.axi.issue_mode = IssueMode::Serialized;
@@ -509,6 +523,7 @@ void fault_scenario_file() {
   expect_ok(b, 0, "transaction 0 (replayed)");
 }
 
+// @test-ids: TEST_BRIDGE_SEEDED_RANDOM_FAULTS
 void seeded_random_faults() {
   std::vector<Operation> ops;
   for (int i = 0; i < 40; ++i) ops.push_back(write_op(0x1000 + 0x40 * i, pattern(32, i)));
@@ -535,6 +550,7 @@ void seeded_random_faults() {
   check(differs || sa.crc_failures != scc.crc_failures, "different seed gives a different fault pattern");
 }
 
+// @test-ids: TEST_BRIDGE_CONFIG_VALIDATION
 void config_validation() {
   BridgeConfig bad;
   bad.axi.data_bytes = 48;

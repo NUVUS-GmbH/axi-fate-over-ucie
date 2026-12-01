@@ -164,6 +164,7 @@ void compare(Pair& p) {
 
 }  // namespace
 
+// @test-ids: TEST_BRIDGE_STANDALONE_EQUIVALENCE
 int sc_main(int, char*[]) {
   sc_core::sc_set_time_resolution(1, sc_core::SC_PS);
   std::vector<std::unique_ptr<Pair>> pairs;

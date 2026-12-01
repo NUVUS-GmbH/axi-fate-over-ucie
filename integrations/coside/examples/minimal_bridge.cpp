@@ -13,6 +13,7 @@
 
 using namespace nuvus::aou;
 
+// @test-ids: TEST_COSIDE_EXAMPLE_MINIMAL
 int sc_main(int, char*[]) {
   sc_core::sc_set_time_resolution(1, sc_core::SC_PS);  // host's decision
 

@@ -15,6 +15,7 @@
 namespace ucie::experiments {
 namespace {
 
+// @test-ids: TEST_A5_ATOMIC_STORE_ADD_OK
 void setup_a5_atomic_store_add_ok(Config& config, Scenario& scenario) {
   axi5_base(config, scenario);
   scenario.issues.push_back(atomic_store_add(5));
@@ -27,6 +28,7 @@ void setup_a5_atomic_commit_then_local_slverr(Config& config, Scenario& scenario
   scenario.faults.push_back(corrupt_response(true));
 }
 
+// @test-ids: TEST_A5_ATOMIC_BLIND_RETRY
 void setup_a5_atomic_blind_retry(Config& config, Scenario& scenario) {
   axi5_base(config, scenario);
   config.master_retry = MasterRetryPolicy::BlindRetry;
@@ -135,6 +137,7 @@ void setup_a5_atomic_reset_restart(Config& config, Scenario& scenario) {
   scenario.faults.push_back(rst);
 }
 
+// @test-ids: TEST_A5_POISON_REJECT_NO_COMMIT
 void setup_a5_poison_reject_no_commit(Config& config, Scenario& scenario) {
   axi5_base(config, scenario);
   config.poison_target_policy = PoisonTargetPolicy::RejectWithoutCommitSlverr;
@@ -196,6 +199,7 @@ void setup_a5_poison_partial_then_timeout(Config& config, Scenario& scenario) {
   scenario.issues.push_back(iss);
 }
 
+// @test-ids: TEST_A5_TRACE_NOT_IN_CLASSIFIER
 void setup_a5_trace_not_in_classifier(Config& config, Scenario& scenario) {
   axi5_base(config, scenario);
   config.master_retry = MasterRetryPolicy::Abort;
@@ -212,6 +216,7 @@ void setup_a5_trace_not_in_classifier(Config& config, Scenario& scenario) {
   scenario.faults.push_back(after);
 }
 
+// @test-ids: TEST_A5_SAFE_RETRY_CANCEL0
 void setup_a5_safe_retry_cancel0(Config& config, Scenario& scenario) {
   axi5_base(config, scenario);
   config.cancel_remote_on_local_close = true;
@@ -234,6 +239,7 @@ void setup_a5_exclusive_smoke_out_of_scope(Config& config, Scenario& scenario) {
   scenario.issues.push_back(iss);
 }
 
+// @test-ids: TEST_A5_ATOMIC_STORE_ADD_OK
 void check_a5_atomic_store_add_ok(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "a5_atomic_store_add_ok missing");
@@ -267,6 +273,7 @@ void check_a5_atomic_commit_then_local_slverr(const Scenario& scenario, const Ru
   }
 }
 
+// @test-ids: TEST_A5_ATOMIC_BLIND_RETRY
 void check_a5_atomic_blind_retry(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "a5_atomic_blind_retry missing");
@@ -383,6 +390,7 @@ void check_a5_atomic_reset_restart(const Scenario& scenario, const RunResult& ru
   }
 }
 
+// @test-ids: TEST_A5_POISON_REJECT_NO_COMMIT
 void check_a5_poison_reject_no_commit(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "a5_poison_reject_no_commit missing");
@@ -469,6 +477,7 @@ void check_a5_poison_partial_then_timeout(const Scenario& scenario, const RunRes
   }
 }
 
+// @test-ids: TEST_A5_TRACE_NOT_IN_CLASSIFIER
 void check_a5_trace_not_in_classifier(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() >= 2, "trace compare needs 2");
@@ -483,6 +492,7 @@ void check_a5_trace_not_in_classifier(const Scenario& scenario, const RunResult&
   }
 }
 
+// @test-ids: TEST_A5_SAFE_RETRY_CANCEL0
 void check_a5_safe_retry_cancel0(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "a5_safe_retry_cancel0 missing");

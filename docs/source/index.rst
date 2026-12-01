@@ -24,8 +24,15 @@ Only the HTML built from ``docs/source`` is published. Specification PDFs and
 the study notes under ``docs/study`` are not copied into the generated site. Keeping a file outside the site does not make
 it private if it remains tracked in a public Git repository.
 
-.. src-trace extracts ``@need-ids`` markers into each requirement's ``code_url``.
+.. src-trace extracts ``@need-ids`` markers into each requirement's ``code_url`` and
+   ``@test-ids`` markers into each test item's ``code_url``.
    One-line and multi-line needs are disabled, so the directive adds no page content.
 
 .. src-trace::
    :project: simulator
+
+.. src-trace::
+   :project: tests_cpp
+
+.. src-trace::
+   :project: tests_py

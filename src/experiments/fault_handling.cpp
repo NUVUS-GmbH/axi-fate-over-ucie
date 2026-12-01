@@ -30,6 +30,7 @@ void setup_fh_loss_before_accept(Config& config, Scenario& scenario) {
   scenario.faults.push_back(corrupt_request());
 }
 
+// @test-ids: TEST_FH_COMMIT_THEN_LOCAL_SLVERR
 void setup_fh_commit_then_local_slverr(Config& config, Scenario& scenario) {
   // 3. Target commit, response loss, then local SLVERR (ERR-05).
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -47,6 +48,7 @@ void setup_fh_no_commit_local_slverr(Config& config, Scenario& scenario) {
   scenario.faults.push_back(corrupt_request());
 }
 
+// @test-ids: TEST_FH_WATCHDOG_THEN_LATE_OKAY
 void setup_fh_watchdog_then_late_okay(Config& config, Scenario& scenario) {
   // 5. Local watchdog SLVERR, then late successful target response (WDT-03/04).
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -68,6 +70,7 @@ void setup_fh_watchdog_then_late_okay(Config& config, Scenario& scenario) {
   scenario.faults.push_back(delay);
 }
 
+// @test-ids: TEST_FH_TIMEOUT_THEN_REMOTE_COMMIT
 void setup_fh_timeout_then_remote_commit(Config& config, Scenario& scenario) {
   // 6. Local timeout first; remote commit may still occur afterward.
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -80,6 +83,7 @@ void setup_fh_timeout_then_remote_commit(Config& config, Scenario& scenario) {
   scenario.issues.push_back(mmio(0, 0, -1, 0, Criticality::SafetyCritical));
 }
 
+// @test-ids: TEST_FH_BLIND_RETRY_AFTER_SLVERR
 void setup_fh_blind_retry_after_slverr(Config& config, Scenario& scenario) {
   // 7. Blind software retry after SLVERR when commit already happened.
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -136,6 +140,7 @@ void setup_fh_multi_outstanding_backpressure(Config& config, Scenario& scenario)
   }
 }
 
+// @test-ids: TEST_FH_READ_BURST_ERROR_COMPLETION
 void setup_fh_read_burst_error_completion(Config& config, Scenario& scenario) {
   // 11. Read-burst error completion with remaining beats under READY delay.
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -188,6 +193,7 @@ void setup_fh_race_resp_simultaneous(Config& config, Scenario& scenario) {
   scenario.faults.push_back(err);
 }
 
+// @test-ids: TEST_FH_RACE_RESP_AFTER_TIMEOUT
 void setup_fh_race_resp_after_timeout(Config& config, Scenario& scenario) {
   // 12c. Watchdog wins; late response discarded; LinkError + backpressure.
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -214,6 +220,7 @@ void setup_fh_race_resp_after_timeout(Config& config, Scenario& scenario) {
   scenario.faults.push_back(err);
 }
 
+// @test-ids: TEST_FH_CLASSIFIER_DIAG_COMPARE
 void setup_fh_classifier_diag_compare(Config& config, Scenario& scenario) {
   // 13. With/without diagnostic evaluation.
   // Tx0: commit then local SLVERR → C stays UNKNOWN (handed).
@@ -239,6 +246,7 @@ void setup_fh_classifier_diag_compare(Config& config, Scenario& scenario) {
   scenario.faults.push_back(pre_tx);
 }
 
+// @test-ids: TEST_FH_DIAG_ACK_LOSS_AFTER_DELIVERY
 void setup_fh_diag_ack_loss_after_delivery(Config& config, Scenario& scenario) {
   // Counterexample: request delivered to target, ACK suppressed, commit,
   // then local SLVERR. Missing ACK must NOT yield NOT_COMPLETED for C/D.
@@ -272,6 +280,7 @@ void setup_fh_diag_ack_loss_after_delivery(Config& config, Scenario& scenario) {
   scenario.faults.push_back(delay);
 }
 
+// @test-ids: TEST_FH_OBSERVER_HISTORY_COMPARE
 void setup_fh_observer_history_compare(Config& config, Scenario& scenario) {
   // 14. Commit vs no-commit under ERR-05; histories compared with and without time.
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -292,6 +301,7 @@ void setup_fh_observer_history_compare(Config& config, Scenario& scenario) {
   scenario.faults.push_back(before);
 }
 
+// @test-ids: TEST_FH_SAFE_RETRY_CANCEL_REMOTE
 void setup_fh_safe_retry_cancel_remote(Config& config, Scenario& scenario) {
   // 15. Safe retry under instantaneous shared-state cancel (MODEL ASSUMPTION).
   scenario.policy = RecoveryPolicy::LocalSlverr;
@@ -305,6 +315,7 @@ void setup_fh_safe_retry_cancel_remote(Config& config, Scenario& scenario) {
   scenario.faults.push_back(corrupt_request());
 }
 
+// @test-ids: TEST_FH_CANCEL_LATENCY_RACE
 void setup_fh_cancel_latency_race(Config& config, Scenario& scenario) {
   // 16. Like timeout-then-remote-commit, but cancel is *requested* on local
   // close with large cancel_latency_ns. Remote still commits — proving that
@@ -344,6 +355,7 @@ void check_fh_loss_before_accept(const Scenario& scenario, const RunResult& run,
   }
 }
 
+// @test-ids: TEST_FH_COMMIT_THEN_LOCAL_SLVERR
 void check_fh_commit_then_local_slverr(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "fh_commit_then_local_slverr missing tx");
@@ -379,6 +391,7 @@ void check_fh_no_commit_local_slverr(const Scenario& scenario, const RunResult& 
   }
 }
 
+// @test-ids: TEST_FH_WATCHDOG_THEN_LATE_OKAY
 void check_fh_watchdog_then_late_okay(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "fh_watchdog_then_late_okay missing tx");
@@ -395,6 +408,7 @@ void check_fh_watchdog_then_late_okay(const Scenario& scenario, const RunResult&
   }
 }
 
+// @test-ids: TEST_FH_TIMEOUT_THEN_REMOTE_COMMIT
 void check_fh_timeout_then_remote_commit(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "fh_timeout_then_remote_commit missing tx");
@@ -408,6 +422,7 @@ void check_fh_timeout_then_remote_commit(const Scenario& scenario, const RunResu
   }
 }
 
+// @test-ids: TEST_FH_BLIND_RETRY_AFTER_SLVERR
 void check_fh_blind_retry_after_slverr(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "fh_blind_retry_after_slverr missing tx");
@@ -469,6 +484,7 @@ void check_fh_multi_outstanding_backpressure(const Scenario& scenario, const Run
   require(verdict, backpressured >= 1, "READY backpressure was not exercised");
 }
 
+// @test-ids: TEST_FH_READ_BURST_ERROR_COMPLETION
 void check_fh_read_burst_error_completion(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "read burst missing tx");
@@ -489,6 +505,7 @@ void check_fh_read_burst_error_completion(const Scenario& scenario, const RunRes
   }
 }
 
+// @test-ids: TEST_FH_RACE_RESP_AFTER_TIMEOUT
 void check_fh_race_resp(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "race experiment missing tx");
@@ -522,6 +539,7 @@ void check_fh_race_resp(const Scenario& scenario, const RunResult& run, Verdict&
   }
 }
 
+// @test-ids: TEST_FH_CLASSIFIER_DIAG_COMPARE
 void check_fh_classifier_diag_compare(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() >= 2, "diag compare expected commit + never-handed txs");
@@ -547,6 +565,7 @@ void check_fh_classifier_diag_compare(const Scenario& scenario, const RunResult&
   }
 }
 
+// @test-ids: TEST_FH_DIAG_ACK_LOSS_AFTER_DELIVERY
 void check_fh_diag_ack_loss_after_delivery(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "ack-loss counterexample missing tx");
@@ -567,6 +586,7 @@ void check_fh_diag_ack_loss_after_delivery(const Scenario& scenario, const RunRe
   }
 }
 
+// @test-ids: TEST_FH_OBSERVER_HISTORY_COMPARE
 void check_fh_observer_history_compare(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 2, "observer history compare expected two txs");
@@ -604,6 +624,7 @@ void check_fh_observer_history_compare(const Scenario& scenario, const RunResult
           "observer D fate should separate commit vs no-commit");
 }
 
+// @test-ids: TEST_FH_SAFE_RETRY_CANCEL_REMOTE
 void check_fh_safe_retry_cancel_remote(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "safe retry missing tx");
@@ -620,6 +641,7 @@ void check_fh_safe_retry_cancel_remote(const Scenario& scenario, const RunResult
   }
 }
 
+// @test-ids: TEST_FH_CANCEL_LATENCY_RACE
 void check_fh_cancel_latency_race(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, !txs.empty(), "cancel latency race missing tx");

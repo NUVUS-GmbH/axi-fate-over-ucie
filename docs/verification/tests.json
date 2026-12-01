@@ -1,5 +1,5 @@
 {
-  "note": "One entry per CTest test. 'verifies' lists requirement IDs whose acceptance criteria the test checks. An empty list means no requirement link has been assigned yet, not that the test checks nothing.",
+  "note": "One entry per CTest test. 'verifies' lists requirement IDs whose acceptance criteria the test checks. An empty list means no requirement link has been assigned yet, not that the test checks nothing. Each test's code is linked through '@test-ids:' markers in its source; 'code_link_missing' explains a test whose source cannot carry one.",
   "tests": [
     {
       "name": "aou08_protocol",
@@ -14,7 +14,8 @@
     {
       "name": "layering",
       "kind": "unit test",
-      "verifies": []
+      "verifies": [],
+      "code_link_missing": "Defined in cmake/check_layering.cmake; Sphinx-CodeLinks cannot read CMake comments."
     },
     {
       "name": "core",

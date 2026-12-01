@@ -23,4 +23,45 @@ get_oneline_needs = false
 get_multiline_needs = false
 
 [codelinks.projects.simulator.analyse.need_id_refs]
-markers = ["@need-ids:"]
+# Experiments under src/experiments also carry "@test-ids:" markers for their test items.
+markers = ["@need-ids:", "@test-ids:"]
+
+# Test code: "@test-ids:" markers link each Sphinx-Needs test item to the code
+# that defines it (setup/check functions, test programs, Python checks).
+[codelinks.projects.tests_cpp]
+ref_url_field = "code_url"
+remote_url_pattern = "https://github.com/NUVUS-GmbH/axi-fate-over-ucie/blob/{commit}/{path}#L{line}"
+
+[codelinks.projects.tests_cpp.source_discover]
+src_dir = "../.."
+include = ["tests/**/*.cpp", "integrations/coside/examples/*.cpp"]
+comment_type = "cpp"
+gitignore = true
+
+[codelinks.projects.tests_cpp.analyse]
+comment_type = "cpp"
+get_need_id_refs = true
+get_oneline_needs = false
+get_multiline_needs = false
+
+[codelinks.projects.tests_cpp.analyse.need_id_refs]
+markers = ["@test-ids:"]
+
+[codelinks.projects.tests_py]
+ref_url_field = "code_url"
+remote_url_pattern = "https://github.com/NUVUS-GmbH/axi-fate-over-ucie/blob/{commit}/{path}#L{line}"
+
+[codelinks.projects.tests_py.source_discover]
+src_dir = "../.."
+include = ["tests/*.py", "scripts/check_test_catalog.py", "simulation/experiments/oca_rtl_probe/test_model.py"]
+comment_type = "python"
+gitignore = true
+
+[codelinks.projects.tests_py.analyse]
+comment_type = "python"
+get_need_id_refs = true
+get_oneline_needs = false
+get_multiline_needs = false
+
+[codelinks.projects.tests_py.analyse.need_id_refs]
+markers = ["@test-ids:"]

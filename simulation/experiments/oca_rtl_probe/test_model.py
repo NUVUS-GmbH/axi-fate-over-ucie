@@ -5,6 +5,7 @@ import tempfile
 from pathlib import Path
 from compare import FIELDS, cases, parse, check
 
+# @test-ids: TEST_OCA_PROFILE_CONTRACTS
 with tempfile.TemporaryDirectory(prefix='oca-contracts-') as tmp:
     for case in cases():
         stimulus=Path(tmp)/(case['name']+'.txt')

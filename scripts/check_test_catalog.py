@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# @test-ids: TEST_TEST_CATALOG
 def main(build_dir):
     listing = subprocess.run(["ctest", "--test-dir", build_dir, "-N"], check=True,
                              capture_output=True, text=True).stdout

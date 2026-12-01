@@ -480,6 +480,7 @@ void test_poison_effects() {
 
 }  // namespace
 
+// @test-ids: TEST_AXI_BRIDGE_RECORD_CODEC_STUDY
 int main(int argc, char** argv) {
   std::string out;
   for (int i = 1; i < argc; ++i) {

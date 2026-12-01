@@ -5,6 +5,7 @@ import subprocess
 import sys
 import tempfile
 
+# @test-ids: TEST_AOU08_BINDING_GUARDS
 with tempfile.TemporaryDirectory(prefix="aou08-binding-") as tmp:
     root = pathlib.Path(tmp)
     for width in (32,64,128,256):

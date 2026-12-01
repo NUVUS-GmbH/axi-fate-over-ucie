@@ -4,6 +4,7 @@
 
 namespace ucie::experiments {
 namespace {
+// @test-ids: TEST_AOU08_CLEAN
 void base(Config& c, Scenario& s) {
   c.aou08_basic = true; c.single_inflight_slot = false;
   c.retry_enabled = true; c.crc_enabled = true;
@@ -17,6 +18,7 @@ void base(Config& c, Scenario& s) {
     s.issues.push_back(read);
   }
 }
+// @test-ids: TEST_AOU08_CREDITS
 void credits(Config& c, Scenario& s) {
   base(c,s); c.aou08_capacity = 8; c.target_accept_cycles = 50;
   auto pairs = s.issues; s.issues.clear();
@@ -25,40 +27,48 @@ void credits(Config& c, Scenario& s) {
   }
   for (std::size_t i = 1; i < pairs.size(); i += 2) s.issues.push_back(pairs[i]);
 }
+// @test-ids: TEST_AOU08_WRAP
 void wrap(Config& c, Scenario& s) {
   base(c,s);
   auto pair = s.issues; s.issues.clear();
   for (int i = 0; i < 40; ++i) s.issues.insert(s.issues.end(),pair.begin(),pair.end());
 }
+// @test-ids: TEST_AOU08_AUTO_IDS
 void auto_ids(Config& c,Scenario& s) {
   wrap(c,s);auto duplicate=s.issues;s.issues.insert(s.issues.end(),duplicate.begin(),duplicate.end());
   for(auto& i:s.issues)i.axi_id=-1;
 }
+// @test-ids: TEST_AOU08_REPLAY
 void replay(Config& c, Scenario& s) {
   base(c,s);
   FaultSpec f; f.issue_index = 0; f.trigger = Trigger::Phase; f.phase = Phase::Transmitting;
   f.kind = FaultKind::SingleBit; s.faults.push_back(f);
 }
+// @test-ids: TEST_AOU08_DUPLICATE
 void duplicate(Config& c, Scenario& s) {
   base(c,s);
   FaultSpec f; f.issue_index = 0; f.trigger = Trigger::Phase; f.phase = Phase::Transmitting;
   f.kind = FaultKind::DuplicatedFlit; s.faults.push_back(f);
 }
+// @test-ids: TEST_AOU08_ACK_LOSS
 void ack_loss(Config& c, Scenario& s) {
   base(c,s);
   FaultSpec f; f.issue_index = 0; f.trigger = Trigger::Phase; f.phase = Phase::ResponseTransmitting;
   f.kind = FaultKind::AckNakLoss; f.persistent = false; s.faults.push_back(f);
 }
+// @test-ids: TEST_AOU08_RETRAIN
 void retrain(Config& c, Scenario& s) {
   base(c,s);
   FaultSpec f; f.issue_index = 0; f.trigger = Trigger::Phase; f.phase = Phase::ResponseTransmitting;
   f.kind = FaultKind::ForcedRetrain; s.faults.push_back(f);
 }
+// @test-ids: TEST_AOU08_RECOVERY
 void recovery(Config& c, Scenario& s) {
   base(c,s);
   FaultSpec f; f.issue_index = 0; f.trigger = Trigger::Phase; f.phase = Phase::ArchitecturalCommit;
   f.kind = FaultKind::ForcedLinkError; s.faults.push_back(f);
 }
+// @test-ids: TEST_AOU08_EXTENDED
 void extended(Config& c, Scenario& s) {
   base(c,s); s.issues.clear(); c.aou08_rps=4; c.aou08_capacity=30;
   c.axi_resp_ready_delay_cycles=3;
@@ -77,22 +87,27 @@ void extended(Config& c, Scenario& s) {
     auto r=w; r.op=OpKind::MemoryRead; r.aou.writes.clear(); s.issues.push_back(r);
   }
 }
+// @test-ids: TEST_AOU08_ADDRESS64
 void address64(Config& c,Scenario& s) {
   extended(c,s);s.issues.resize(2);
   for(auto& i:s.issues) {i.address=~std::uint64_t{0}-31;i.burst_len=1;}
   s.issues[0].aou.writes.resize(1);
 }
+// @test-ids: TEST_AOU08_FRAGMENTED
 void fragmented(Config& c, Scenario& s) { extended(c,s);c.aou08_capacity=257; }
+// @test-ids: TEST_AOU08_STROBES
 void strobes(Config& c,Scenario& s) {
   extended(c,s);s.issues.resize(2);auto& w=s.issues[0];auto& r=s.issues[1];
   w.burst_len=r.burst_len=4;w.aou.writes.resize(4);w.aou.full_write=false;
   for(auto& b:w.aou.writes) for(auto& strobe:b.strobes) strobe=0x55;
 }
+// @test-ids: TEST_AOU08_SAME_IDS
 void same_ids(Config& c,Scenario& s) {
   base(c,s);auto pairs=s.issues;s.issues.clear();
   for(unsigned n=0;n<8;++n) {auto w=pairs[2*n];w.wait_for_previous=false;s.issues.push_back(w);}
   for(unsigned n=0;n<8;++n)s.issues.push_back(pairs[2*n+1]);
 }
+// @test-ids: TEST_AOU08_NARROW
 void narrow(Config& c, Scenario& s) {
   base(c,s);s.issues.clear();
   for (unsigned size=0;size<5;++size) {
@@ -101,6 +116,7 @@ void narrow(Config& c, Scenario& s) {
     s.issues.push_back(w);auto r=w;r.op=OpKind::MemoryRead;s.issues.push_back(r);
   }
 }
+// @test-ids: TEST_AOU08_EXCLUSIVE
 void exclusive(Config& c, Scenario& s) {
   base(c,s);s.issues.clear();
   Issue r;r.op=OpKind::MemoryRead;r.address=0x9000;r.axi_id=9;r.wait_for_previous=true;r.aou.lock=true;
@@ -111,7 +127,9 @@ void exclusive(Config& c, Scenario& s) {
   s.issues.push_back(w);
   r.aou.lock=false;s.issues.push_back(r);
 }
+// @test-ids: TEST_AOU08_SHUTDOWN
 void shutdown(Config& c, Scenario& s) { base(c,s);c.aou08_shutdown=true; }
+// @test-ids: TEST_AOU08_ADDRESS64, TEST_AOU08_EXCLUSIVE, TEST_AOU08_EXTENDED, TEST_AOU08_FRAGMENTED, TEST_AOU08_NARROW, TEST_AOU08_STROBES
 void extended_check(const Scenario& s,const RunResult& r,Verdict& v) {
   require(v,r.transactions.size()==s.issues.size(),"all extended requests ran");
   for (std::size_t i=0;i<r.transactions.size();++i) {
@@ -151,6 +169,7 @@ void extended_check(const Scenario& s,const RunResult& r,Verdict& v) {
     require(v,r.transactions.at(5).data==456,"intervening write preserved");
   }
 }
+// @test-ids: TEST_AOU08_ACK_LOSS, TEST_AOU08_AUTO_IDS, TEST_AOU08_CLEAN, TEST_AOU08_CREDITS, TEST_AOU08_DUPLICATE, TEST_AOU08_RECOVERY, TEST_AOU08_REPLAY, TEST_AOU08_RETRAIN, TEST_AOU08_SAME_IDS, TEST_AOU08_SHUTDOWN, TEST_AOU08_WRAP
 void check(const Scenario& s, const RunResult& r, Verdict& v) {
   require(v, r.aou08_activations == (s.name == "aou08_recovery" ? 2u : 1u), "wire activation count");
   if (s.name == "aou08_retrain") require(v, r.retrain_events == 1, "Retrain must fire");

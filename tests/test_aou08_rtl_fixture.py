@@ -1,4 +1,5 @@
 import hashlib,json,pathlib,subprocess,sys
+# @test-ids: TEST_AOU08_RTL_REJECTION_FIXTURE
 root=pathlib.Path(__file__).parent/'fixtures/aou08'
 meta=json.loads((root/'rtl_activation_copacked.json').read_text())
 raw=(root/'rtl_activation_copacked.wire').read_bytes()

@@ -31,7 +31,8 @@ def generate():
     lines = ["Verification tests", "==================", "",
              f"The {len(tests)} CTest tests of this repository, generated from "
              "``docs/verification/tests.json``. A test's *verifies* links name the requirements "
-             "whose acceptance criteria it checks. A passing test is evidence for those criteria "
+             "whose acceptance criteria it checks, and its *code_url* links point to the code that defines "
+             "it (``@test-ids`` markers extracted by Sphinx-CodeLinks). A passing test is evidence for those criteria "
              "under the model's assumptions; it is not proof of protocol compliance.", "",
              f"{linked} of {len(tests)} tests carry requirement links. A test without links has "
              "not been assigned any yet; that does not mean it checks nothing.", "",
@@ -43,7 +44,7 @@ def generate():
              "   :columns: id; title", "   :style: table", "",
              "Tests", "-----", "",
              ".. needtable::", "   :filter: type == 'test'",
-             "   :columns: id; title; kind; verifies", "   :style: datatables", ""]
+             "   :columns: id; title; kind; verifies; code_url", "   :style: datatables", ""]
     for t in tests:
         lines += [f".. test:: {t['name']}", f"   :id: {test_id(t['name'])}", "   :status: defined",
                   f"   :kind: {t['kind']}", "   :scope: ctest"]
@@ -51,6 +52,8 @@ def generate():
             lines.append("   :verifies: " + "; ".join(t["verifies"]))
         lines += ["", f"   {t['kind'].capitalize()}, registered in CTest as ``{t['name']}``. "
                   f"Run with ``ctest --test-dir build -R '^{t['name']}$'``.", ""]
+        if t.get("code_link_missing"):
+            lines += [f"   No source link: {t['code_link_missing']}", ""]
     content = "\n".join(lines)
     path = OUTPUT / "tests.rst"
     if not path.exists() or path.read_text(encoding="utf-8") != content:

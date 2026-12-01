@@ -259,6 +259,7 @@ void sustained_bidirectional_flow() {
 }
 
 }
+// @test-ids: TEST_AOU08_PROTOCOL
 int main() {
   try {fdi_boundary();codec_vectors();geometry_and_packing();credits();activation_and_errors();paired_flow();deactivation();retained_receive_credit();adversarial_and_recovery();transaction_fate_histories();sustained_bidirectional_flow();}
   catch(const std::exception& e){std::cerr<<"UNEXPECTED: "<<e.what()<<'\n';++failures;}

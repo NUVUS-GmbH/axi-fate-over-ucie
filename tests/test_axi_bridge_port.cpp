@@ -330,6 +330,7 @@ void write_oracle(const char* path) {
 
 }  // namespace
 
+// @test-ids: TEST_AXI_BRIDGE_PORT
 int main(int argc, char** argv) {
   write_lost();
   read_retry();

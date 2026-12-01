@@ -15,6 +15,7 @@
 namespace ucie::experiments {
 namespace {
 
+// @test-ids: TEST_GUEST_A_STORM, TEST_SHARED_QUIET
 void setup_shared_workload(Config& config, Scenario& scenario) {
   // Same guests, arbitration, and deadline as retry_storm. guest_a_storm
   // corrupts only Guest A. shared_quiet injects no fault, so B's latency
@@ -23,6 +24,7 @@ void setup_shared_workload(Config& config, Scenario& scenario) {
   if (scenario.experiment == "guest_a_storm") arm_guest_storm(scenario, 0);
 }
 
+// @test-ids: TEST_GUEST_B_ISOLATED
 void setup_guest_b_isolated(Config& config, Scenario& scenario) {
   // Run 1: Guest B alone, no Guest A traffic, no faults.
   scenario.policy = RecoveryPolicy::Discard;
@@ -32,12 +34,14 @@ void setup_guest_b_isolated(Config& config, Scenario& scenario) {
   scenario.issues.push_back(mmio(1, 0, -1, 1, Criticality::SafetyCritical));
 }
 
+// @test-ids: TEST_GUEST_B_STORM
 void setup_guest_b_storm(Config& config, Scenario& scenario) {
   // Run 4: same shared workload, faults confined to Guest B.
   load_shared_ffi_workload(scenario, config, false);
   arm_guest_storm(scenario, 1);
 }
 
+// @test-ids: TEST_MIT_SAFETY_PRIORITY
 void setup_mit_safety_priority(Config& config, Scenario& scenario) {
   // Prefer Guest B at the shared AXI port. Link-level TX bypass is not
   // required for this mitigation and would need per-guest sequence spaces.
@@ -47,12 +51,14 @@ void setup_mit_safety_priority(Config& config, Scenario& scenario) {
   scenario.guest_priority = {0, 10, 0};
 }
 
+// @test-ids: TEST_MIT_PER_GUEST_SLOTS
 void setup_mit_per_guest_slots(Config& config, Scenario& scenario) {
   load_shared_ffi_workload(scenario, config, false);
   arm_guest_storm(scenario, 0);
   scenario.tx_qos.per_guest_tx_slots = true;
 }
 
+// @test-ids: TEST_MIT_REPLAY_BUDGET
 void setup_mit_replay_budget(Config& config, Scenario& scenario) {
   // After Guest A begins recovery traffic, give Guest B a dedicated
   // outstanding slot (per-guest seq) so replay cannot monopolize the link.
@@ -62,6 +68,7 @@ void setup_mit_replay_budget(Config& config, Scenario& scenario) {
   scenario.tx_qos.per_guest_tx_slots = true;
 }
 
+// @test-ids: TEST_MIT_RESERVED_BW
 void setup_mit_reserved_bw(Config& config, Scenario& scenario) {
   // Weighted arbitration reserves a larger share of issue opportunities
   // for the safety-critical guest; per-guest slots bound link occupancy.
@@ -72,12 +79,14 @@ void setup_mit_reserved_bw(Config& config, Scenario& scenario) {
   scenario.tx_qos.per_guest_tx_slots = true;
 }
 
+// @test-ids: TEST_MIT_VIRTUAL_CHANNELS
 void setup_mit_virtual_channels(Config& config, Scenario& scenario) {
   load_shared_ffi_workload(scenario, config, false);
   arm_guest_storm(scenario, 0);
   scenario.tx_qos.virtual_channels = true;
 }
 
+// @test-ids: TEST_GUEST_A_STORM
 void check_guest_a_storm(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   const Transaction* b = first_guest(run, 1);
@@ -95,6 +104,7 @@ void check_guest_a_storm(const Scenario& scenario, const RunResult& run, Verdict
   require(verdict, !has_flag(verdict, "AT_MOST_ONCE"), "guest-scoped storm duplicated a commit");
 }
 
+// @test-ids: TEST_SHARED_QUIET
 void check_shared_quiet(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   const Transaction* b = first_guest(run, 1);
@@ -108,6 +118,7 @@ void check_shared_quiet(const Scenario& scenario, const RunResult& run, Verdict&
   }
 }
 
+// @test-ids: TEST_GUEST_B_ISOLATED
 void check_guest_b_isolated(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 1, "isolated Guest B expected one transaction");
@@ -116,6 +127,7 @@ void check_guest_b_isolated(const Scenario& scenario, const RunResult& run, Verd
   require(verdict, run.crc_failures == 0, "isolated Guest B saw CRC failures");
 }
 
+// @test-ids: TEST_GUEST_B_STORM
 void check_guest_b_storm(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   const Transaction* b = first_guest(run, 1);
@@ -134,6 +146,7 @@ void check_guest_b_storm(const Scenario& scenario, const RunResult& run, Verdict
   require(verdict, a_clean, "guest A was corrupted during guest-B-only storm");
 }
 
+// @test-ids: TEST_MIT_PER_GUEST_SLOTS, TEST_MIT_REPLAY_BUDGET, TEST_MIT_RESERVED_BW, TEST_MIT_SAFETY_PRIORITY, TEST_MIT_VIRTUAL_CHANNELS
 void check_mitigation(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   const Transaction* b = first_guest(run, 1);

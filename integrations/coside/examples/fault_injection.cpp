@@ -18,6 +18,7 @@
 
 using namespace nuvus::aou;
 
+// @test-ids: TEST_COSIDE_EXAMPLE_FAULT_INJECTION
 int sc_main(int argc, char* argv[]) {
   sc_core::sc_set_time_resolution(1, sc_core::SC_PS);
 

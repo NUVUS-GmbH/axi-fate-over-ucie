@@ -29,11 +29,19 @@ class Links(HTMLParser):
                 self.links.append(attrs[name])
 
 
+# Must match the include lists of the tests_cpp and tests_py codelinks projects.
+TEST_SOURCE_GLOBS = ["tests/**/*.cpp", "src/experiments/**/*.cpp", "integrations/coside/examples/*.cpp",
+                     "tests/*.py", "scripts/check_test_catalog.py",
+                     "simulation/experiments/oca_rtl_probe/test_model.py"]
+TEST_SOURCE_ROOTS = ["tests", "integrations/coside/examples", "scripts/check_test_catalog.py",
+                     "simulation/experiments/oca_rtl_probe/test_model.py"]
+
+
 def check_code_links(needs, allow_dirty=False):
     """Compare extracted links with actual marker lines and the committed snapshot."""
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     if not allow_dirty:
-        changed = subprocess.check_output(["git", "diff", "HEAD", "--name-only", "--", "src"], cwd=ROOT)
+        changed = subprocess.check_output(["git", "diff", "HEAD", "--name-only", "--", *TEST_SOURCE_ROOTS, "src"], cwd=ROOT)
         assert not changed, "Commit source changes before validating revision-pinned URLs (or use --allow-dirty-code for local preview)."
     expected = {}
     for path in (ROOT / "src").rglob("*"):
@@ -50,6 +58,21 @@ def check_code_links(needs, allow_dirty=False):
                        f"{revision}/{path.relative_to(ROOT).as_posix()}#L{line}")
                 expected.setdefault(uid, set()).add(url)
     assert expected, "No source requirement markers discovered"
+    tests_found = 0
+    for path in sorted({p for pattern in TEST_SOURCE_GLOBS for p in ROOT.glob(pattern)}):
+        comment = "#" if path.suffix == ".py" else "//"
+        for line, text in enumerate(path.read_text().splitlines(), 1):
+            match = re.match(rf"\s*{comment} @test-ids:\s*(.+)$", text)
+            if not match:
+                continue
+            for uid in match.group(1).split(","):
+                uid = uid.strip()
+                assert uid in needs and needs[uid]["type"] == "test", (path, line, uid)
+                url = ("https://github.com/NUVUS-GmbH/axi-fate-over-ucie/blob/"
+                       f"{revision}/{path.relative_to(ROOT).as_posix()}#L{line}")
+                expected.setdefault(uid, set()).add(url)
+                tests_found += 1
+    assert tests_found, "No test code markers discovered"
     for uid, need in needs.items():
         assert set(need.get("code_url") or []) == expected.get(uid, set()), uid
     return sum(len(urls) for urls in expected.values())
@@ -95,6 +118,7 @@ def check(output, allow_dirty_code=False):
     for entry in catalog["tests"]:
         need = tests["TEST_" + entry["name"].upper()]
         assert set(need["verifies"]) == set(entry["verifies"]), need["id"]
+        assert bool(need.get("code_url")) != bool(entry.get("code_link_missing")), (need["id"], "code link")
         for target in entry["verifies"]:
             assert target in needs and needs[target]["type"] == "req", (need["id"], target)
     pages = {}

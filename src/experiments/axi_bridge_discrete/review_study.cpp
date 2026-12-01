@@ -36,6 +36,7 @@ ucie::axi_bridge::Request write_req(int axi_id, std::uint64_t address) {
 
 }  // namespace
 
+// @test-ids: TEST_AXI_BRIDGE_REVIEW_STUDY
 int main(int argc, char** argv) {
   using namespace ucie::axi_bridge;
   std::string out;

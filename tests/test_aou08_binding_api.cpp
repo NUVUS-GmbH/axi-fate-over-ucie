@@ -1,6 +1,7 @@
 #include "sim/world.hpp"
 #include <iostream>
 #include <stdexcept>
+// @test-ids: TEST_AOU08_BINDING_API
 int sc_main(int,char**) {
   try {
     ucie::Config c;c.aou08_basic=true;c.single_inflight_slot=false;c.aou08_rps=4;

@@ -15,6 +15,7 @@
 namespace ucie::experiments {
 namespace {
 
+// @test-ids: TEST_FMT_STUDY
 void setup_fmt_study(Config& config, Scenario& scenario) {
   apply_format_resources(config);
   arm_format_fault(config, scenario);
@@ -57,6 +58,7 @@ void setup_fmt_study(Config& config, Scenario& scenario) {
   }
 }
 
+// @test-ids: TEST_FMT_STUDY
 void check_fmt_study(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   if (!scenario.format_budget_ok) {
