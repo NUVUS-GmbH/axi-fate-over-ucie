@@ -20,6 +20,7 @@ Scenario make_scenario(const experiments::ExperimentDef& def, Config& config) {
   return scenario;
 }
 
+// @need-ids: NUVUS_MODEL_RUN_002
 Verdict evaluate(const Scenario& scenario, const RunResult& run) {
   Verdict verdict;
   add_violation_strings(run, verdict);

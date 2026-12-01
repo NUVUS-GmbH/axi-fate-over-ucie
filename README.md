@@ -264,7 +264,7 @@ The device commits a write only after the write data has been delivered. That is
 ## Requirements documentation (Sphinx-Needs)
 
 The documentation is built from `docs/source/` with Sphinx and Sphinx-Needs.
-It imports nine spec2needs RST exports (217 requirements). A requirement's
+It imports ten spec2needs RST exports (236 requirements). A requirement's
 review status is not a test result.
 Sphinx-CodeLinks scans ``@need-ids:`` comments in C++ sources and headers and
 attaches revision-pinned GitHub line links to the requirements. The artifact
@@ -274,6 +274,11 @@ The implementation coverage report inventories all parsed C++ function definitio
 shows the fraction associated with requirements, and lists untraced functions.
 It also exports per-function JSON/CSV data. This is traceability coverage, not
 behavioral or test coverage; counting rules and parser limitations are on the report.
+Functions traced only to the derived model objectives (`NUVUS_MODEL_*`) are counted
+separately from functions traced to standards. Every CTest test is a Sphinx-Needs
+`test` item generated from `docs/verification/tests.json`, with `verifies` links to
+the requirements it checks; the `test_catalog` CTest keeps that file in step with
+the registered tests.
 
 ```bash
 python3.12 -m venv .venv-docs

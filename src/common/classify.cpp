@@ -4,6 +4,7 @@
 
 namespace ucie {
 
+// @need-ids: NUVUS_MODEL_FAT_002, NUVUS_MODEL_FAT_003, NUVUS_MODEL_FLT_002
 InitiatorView view_for(ObserverProfile profile, const Transaction& tx) {
   // Copy only initiator-visible fields. GroundTruth is not read.
   InitiatorView v;
@@ -64,6 +65,7 @@ InitiatorView view_for(ObserverProfile profile, const Transaction& tx) {
   return v;
 }
 
+// @need-ids: NUVUS_MODEL_FAT_001, NUVUS_MODEL_FAT_002
 Fate classify(const InitiatorView& obs) {
   if (obs.status_has_axi_id || obs.status_has_commit_bit) {
     throw std::logic_error(
@@ -130,6 +132,7 @@ Fate classify(const InitiatorView& obs) {
   return Fate::Unknown;
 }
 
+// @need-ids: NUVUS_MODEL_FAT_004
 EffectKnowledge classify_effect(const InitiatorView& obs) {
   // Profile contract: an unpoisoned successful MM response (or the modeled
   // AXIS application ACK) certifies the intended effect, not exactly-once.
@@ -143,6 +146,7 @@ EffectKnowledge classify_effect(const InitiatorView& obs) {
                                              : EffectKnowledge::Indeterminate;
 }
 
+// @need-ids: NUVUS_MODEL_FAT_004
 std::vector<InvariantIssue> check_transaction_invariants(const std::vector<Transaction>& txs) {
   std::vector<InvariantIssue> out;
   for (const auto& tx : txs) {

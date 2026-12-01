@@ -65,6 +65,7 @@ double pct(std::vector<double> values, double p) {
 
 }  // namespace
 
+// @need-ids: NUVUS_MODEL_RUN_001
 void write_run_outputs(const World& world, const RunResult& result, const Verdict& verdict,
                        const std::string& dir) {
   if (dir.empty()) return;
@@ -579,6 +580,7 @@ ModelComponents::ModelComponents(World& world)
       faults("faults", world),
       txn_watchdog("txn_watchdog", world) {}
 
+// @need-ids: NUVUS_MODEL_RUN_001
 void collect_run_result(const World& world, RunResult& result) {
   result.aou08_activations = world.aou08.activations;
   result.aou08_frames_tx = world.aou08.frames_tx;
@@ -651,6 +653,7 @@ void ChipletSystem::watchdog() {
   }
 }
 
+// @need-ids: NUVUS_MODEL_EMB_001
 void ChipletSystem::campaign() {
   // @need-ids: SYSTEMC_EVT_002
   sc_core::wait(world_.quiescent | world_.watchdog_ev);

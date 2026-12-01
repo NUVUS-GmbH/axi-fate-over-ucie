@@ -3,7 +3,7 @@
   "service": "https://spec2needs.vercel.app/api/mcp",
   "method": "export_requirements",
   "snapshot_kind": "local-content-hash",
-  "snapshot_note": "download_requirements_rst failed querying requirement_snapshots; these are live exports pinned locally, not server-versioned snapshots. ucie20 and axi_issue_l were re-exported on 2026-11-29 with export_requirements after new requirements were added; their per-spec retrieved_on overrides the top-level date. project_v05 received eight requirements on 2026-11-29: they are written in the current export layout at their sorted positions, while its earlier 54 blocks keep the older layout. axis_issue_b received STR_015 on 2026-11-29 in the current layout; its 14 earlier blocks keep the older layout. pcie60 was created and exported on 2026-11-29 in the current layout. AoU 0.8 was added on 2026-11-29 using immutable server snapshot version 1; its per-spec method and version override the legacy export method. The sha256 field hashes the complete local RST file; service_content_hash preserves the service hash. systemc was created and exported on 2026-11-29 in the current layout. systemc received TLM_001..TLM_009 on 2026-12-01, exported with export_requirements in the current layout and appended after the earlier nine blocks.",
+  "snapshot_note": "download_requirements_rst failed querying requirement_snapshots; these are live exports pinned locally, not server-versioned snapshots. ucie20 and axi_issue_l were re-exported on 2026-11-29 with export_requirements after new requirements were added; their per-spec retrieved_on overrides the top-level date. project_v05 received eight requirements on 2026-11-29: they are written in the current export layout at their sorted positions, while its earlier 54 blocks keep the older layout. axis_issue_b received STR_015 on 2026-11-29 in the current layout; its 14 earlier blocks keep the older layout. pcie60 was created and exported on 2026-11-29 in the current layout. AoU 0.8 was added on 2026-11-29 using immutable server snapshot version 1; its per-spec method and version override the legacy export method. The sha256 field hashes the complete local RST file; service_content_hash preserves the service hash. systemc was created and exported on 2026-11-29 in the current layout. systemc received TLM_001..TLM_009 on 2026-12-01, exported with export_requirements in the current layout and appended after the earlier nine blocks. nuvus_model (NUVUS model objectives) was added on 2026-12-01 as immutable server snapshot version 1; it has no datasheet and its requirements are derived from the repository's own documentation, not from a standard.",
   "implementation_revision": "9f3e696ad79475f11e79b1e9f2c1648b034230da",
   "specs": [
     {
@@ -106,6 +106,21 @@
       "requirement_count": 18,
       "sha256": "1514b90de79bac7c933fc88a9b76e847e55d8cbadf2bb1b937e2801eaac194b4",
       "retrieved_on": "2026-12-01"
+    },
+    {
+      "slug": "nuvus_model",
+      "title": "NUVUS model objectives",
+      "project_id": "2ab65a68-121b-4950-9c65-6624351831d5",
+      "source_name": "Repository README and docs/integration (no datasheet)",
+      "description": "Derived requirements stating what this simulation is for: fate classification, ground truth, deterministic fault injection, recovery policies, run records and verdicts, and embedding in other SystemC simulations. They come from the repository's own statements of purpose, not from a standard, and make no compliance claim.",
+      "file": "nuvus_model.rst",
+      "requirement_count": 19,
+      "sha256": "071024aeb81861ee27bef37ee682eae2e33c553f5a5ae227847013e5143831e1",
+      "retrieved_on": "2026-12-01",
+      "method": "download_requirements_rst",
+      "snapshot_version": 1,
+      "snapshot_uri": "spec2needs://specs/2ab65a68-121b-4950-9c65-6624351831d5/requirements/1.rst",
+      "service_content_hash": "30e3c2536084473fde544c53e3906ce7a34a7b01034eff457c4e0f4dc865102e"
     }
   ]
 }

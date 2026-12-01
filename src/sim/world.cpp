@@ -22,6 +22,7 @@ bool is_control(FlitRole role) {
 
 }  // namespace
 
+// @need-ids: NUVUS_MODEL_FLT_003
 World::World(const Config& config, RunSpec run_in)
     : cfg(config),
       run(std::move(run_in)),
@@ -180,6 +181,7 @@ bool World::remote_may_continue(const Transaction& tx) const {
   return tx.bridge.allow_remote_continue;
 }
 
+// @need-ids: NUVUS_MODEL_FAT_003
 void World::record_observer_event(Transaction& tx, const std::string& event) {
   // Allowed observations by profile (prefix convention):
   //   AXI:     address/data/resp handshakes and response *codes* (not internal source)
@@ -213,6 +215,7 @@ void World::record_observer_event(Transaction& tx, const std::string& event) {
   }
 }
 
+// @need-ids: NUVUS_MODEL_FAT_001
 void World::classify_now(Transaction& tx) {
   if (tx.visible.status_has_axi_id || tx.visible.status_has_commit_bit) {
     internal_errors.push_back("standardized status carried an AXI id or a commit bit");
@@ -591,6 +594,7 @@ World::LateDisposition World::handle_incoming_response(Transaction& tx, const Fl
   return LateDisposition::Accept;
 }
 
+// @need-ids: NUVUS_MODEL_FAT_001, NUVUS_MODEL_POL_001
 void World::abandon(Transaction& tx, bool fdi, bool explicit_unknown) {
   if (tx.visible.classified || tx.visible.axi_completed_ok || tx.visible.axi_completed_err) return;
   if (fdi) {
@@ -1273,6 +1277,7 @@ void World::on_phase(Transaction& tx, Phase phase) {
   }
 }
 
+// @need-ids: NUVUS_MODEL_FLT_001, NUVUS_MODEL_FLT_003
 void World::apply_tx(Flit& flit) {
   if (!is_payload(flit.role)) return;
   // [REFERENCE-SLIDE] CRC may be disabled for overhead comparison only.
@@ -1468,6 +1473,7 @@ void World::stamp_format_times(Transaction& tx, const char* which) {
   tx.axis.transport_flits = tx.transport_flits;
 }
 
+// @need-ids: NUVUS_MODEL_FLT_001
 void World::apply_timed_fault(FaultSpec& spec) {
   spec.fired = true;
   if (!link.fault_time_set) {

@@ -15,6 +15,7 @@ review status is not proof that the simulator implements it.
    requirements/index
    aou_compliance
    _generated/implementation_coverage
+   _generated/tests
 
 Publication boundary
 --------------------

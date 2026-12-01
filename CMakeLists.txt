@@ -257,6 +257,13 @@ if(NUVUS_AOU_BUILD_EXAMPLES)
   add_subdirectory(integrations/coside/examples)
 endif()
 
+# The verification catalog (docs/verification/tests.json) lists the tests of
+# the full configuration; check it only when every test is registered.
+if(NUVUS_AOU_BUILD_STANDALONE AND NUVUS_AOU_BUILD_TESTS AND NUVUS_AOU_BUILD_EXAMPLES)
+  add_test(NAME test_catalog COMMAND ${Python3_EXECUTABLE}
+    ${PROJECT_SOURCE_DIR}/scripts/check_test_catalog.py ${PROJECT_BINARY_DIR})
+endif()
+
 # ---------------------------------------------------------------------------
 # Install: public headers, libraries, CMake package
 # ---------------------------------------------------------------------------

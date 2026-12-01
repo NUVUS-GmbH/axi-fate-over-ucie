@@ -5,9 +5,11 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent / "_ext"))
 from requirements_catalog import generate
 from implementation_coverage import generate as generate_coverage
+from test_catalog import generate as generate_tests
 
 generate()
 generate_coverage()
+generate_tests()
 
 project = "UCIe / AXI requirements and verification"
 author = "nuvus GmbH"
@@ -38,9 +40,11 @@ needs_build_json = True
 needs_types = [
     dict(directive="impl", title="Implementation", prefix="IMPL_", color="#D9E8FA", style="node"),
     dict(directive="req", title="Requirement", prefix="REQ_", color="#BFD8D2", style="node"),
+    dict(directive="test", title="Test", prefix="TEST_", color="#F2E2C4", style="node"),
 ]
 needs_links = {
     "requirements": dict(incoming="Associated implementation", outgoing="References requirements"),
+    "verifies": dict(incoming="Verified by", outgoing="Verifies"),
 }
 needs_fields = {name: {"schema": {"type": "string"}, "default": ""}
-                for name in ["source_id", "source_file", "scope"]}
+                for name in ["source_id", "source_file", "scope", "kind"]}

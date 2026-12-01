@@ -201,6 +201,7 @@ void check_blind_retry(const Scenario& scenario, const RunResult& run, Verdict& 
   require(verdict, has_flag(verdict, "FALSE_SAFE_RETRY"), "missing FALSE_SAFE_RETRY");
 }
 
+// @need-ids: NUVUS_MODEL_FAT_005
 void check_fate_label_collision(const Scenario& scenario, const RunResult& run, Verdict& verdict) {
   const auto& txs = run.transactions;
   require(verdict, txs.size() == 2, "expected two traces");

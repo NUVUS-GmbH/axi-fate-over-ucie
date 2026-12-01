@@ -12,6 +12,7 @@
 
 namespace nuvus::aou {
 
+// @need-ids: NUVUS_MODEL_RUN_003, NUVUS_MODEL_POL_002
 std::vector<std::string> BridgeConfig::validate() const {
   std::vector<std::string> e;
   auto need = [&](bool ok, const char* what) {
@@ -130,7 +131,7 @@ ucie::TraceLevel to_model(TraceLevel level) {
   return ucie::TraceLevel::Summary;
 }
 
-// @need-ids: AOU08_PKG_001, PROJECT_V05_DD_003
+// @need-ids: AOU08_PKG_001, PROJECT_V05_DD_003, NUVUS_MODEL_POL_002, NUVUS_MODEL_RUN_003
 ucie::Config make_model_config(const BridgeConfig& b, std::vector<std::string>& notes) {
   const auto problems = b.validate();
   if (!problems.empty()) throw std::invalid_argument("invalid BridgeConfig: " + joined(problems));
@@ -374,6 +375,7 @@ ucie::FaultSpec make_fault_spec(const FaultRequest& r) {
   return s;
 }
 
+// @need-ids: NUVUS_MODEL_EMB_004
 std::vector<FaultRequest> parse_fault_scenario(const std::string& path) {
   std::ifstream in(path);
   if (!in) throw std::invalid_argument("cannot open fault scenario: " + path);

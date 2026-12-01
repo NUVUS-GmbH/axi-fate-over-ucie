@@ -95,6 +95,7 @@ FaultInjector::FaultInjector(sc_core::sc_module_name name, World& world) : sc_mo
   SC_THREAD(run);
 }
 
+// @need-ids: NUVUS_MODEL_FLT_001
 void FaultInjector::run() {
   // Indices, not pointers: an embedding may append phase-triggered faults to
   // run.faults while this process waits, which can reallocate the vector.

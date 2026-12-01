@@ -140,6 +140,7 @@ std::string TargetModel::commit_atomic_store(Transaction& tx) {
   return line;
 }
 
+// @need-ids: NUVUS_MODEL_GT_001
 std::string TargetModel::commit(Transaction& tx) {
   // Caller has already waited the configured commit latency. This statement
   // is the architectural commit point. [MODEL] That latency is not a UCIe value.

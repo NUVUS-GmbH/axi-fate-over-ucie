@@ -33,7 +33,7 @@ std::uint64_t incr_span(std::uint64_t address, unsigned size, unsigned beats) {
   return aligned + std::uint64_t(beats) * unit - address;
 }
 
-// @need-ids: AXI_ISSUE_L_AXI_003, AXI_ISSUE_L_AXI_020, SYSTEMC_TLM_002, SYSTEMC_TLM_004
+// @need-ids: AXI_ISSUE_L_AXI_003, AXI_ISSUE_L_AXI_020, SYSTEMC_TLM_002, SYSTEMC_TLM_004, NUVUS_MODEL_RUN_003
 MappedRequest map_request(const tlm::tlm_generic_payload& gp, const AxiExtension* ext, const MappingParams& p) {
   const auto command = gp.get_command();
   if (command == tlm::TLM_IGNORE_COMMAND)

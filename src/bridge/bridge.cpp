@@ -84,6 +84,7 @@ EventKind classify_event(const std::string& e) {
 
 class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
  public:
+  // @need-ids: NUVUS_MODEL_EMB_001, NUVUS_MODEL_EMB_002
   Impl(AxiOverUcieBridge& owner, const BridgeConfig& config)
       : owner_(owner),
         config_(config),
@@ -125,6 +126,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
   }
 
   // ---- faults ----
+  // @need-ids: NUVUS_MODEL_FLT_001, NUVUS_MODEL_EMB_004
   std::uint64_t schedule_fault(const FaultRequest& request) {
     ucie::FaultSpec spec = detail::make_fault_spec(request);
     const std::uint64_t id = faults_scheduled_++;
@@ -139,6 +141,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     }
     return id;
   }
+  // @need-ids: NUVUS_MODEL_EMB_004
   std::size_t load_fault_scenario(const std::string& path) {
     const auto requests = detail::parse_fault_scenario(path);
     for (const auto& r : requests) schedule_fault(r);
@@ -148,15 +151,18 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
   std::uint64_t next_index() const { return contexts_.size(); }
 
   // ---- observation ----
+  // @need-ids: NUVUS_MODEL_EMB_004
   std::size_t add_event_cb(EventCallback cb, bool trace) {
     event_cbs_.emplace_back(std::move(cb), trace);
     return event_cbs_.size() - 1;
   }
+  // @need-ids: NUVUS_MODEL_EMB_004
   std::size_t add_completion_cb(CompletionCallback cb) {
     completion_cbs_.push_back(std::move(cb));
     return completion_cbs_.size() - 1;
   }
 
+  // @need-ids: NUVUS_MODEL_EMB_004
   TransactionRecord record(const Context& c) const {
     TransactionRecord r;
     r.index = c.index;
@@ -199,6 +205,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     for (const auto& c : contexts_) out.push_back(record(*c));
     return out;
   }
+  // @need-ids: NUVUS_MODEL_EMB_004
   BridgeStatistics statistics() const {
     BridgeStatistics s = stats_;
     s.outstanding = outstanding_;
@@ -263,7 +270,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
   }
 
   // ---- far side (ucie::ExternalTarget) ----
-  // @need-ids: AXI_ISSUE_L_AXI_017, PROJECT_V05_ERR_003, SYSTEMC_TLM_008
+  // @need-ids: AXI_ISSUE_L_AXI_017, PROJECT_V05_ERR_003, SYSTEMC_TLM_008, NUVUS_MODEL_POL_002
   ucie::ExternalTargetOutcome execute(ucie::Transaction& tx) override {
     Context& ctx = *contexts_.at(static_cast<std::size_t>(tx.issue_index));
     if (ctx.target_accesses > 0) {
@@ -374,7 +381,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
  private:
   const char* intern(const std::string& text) { return reasons_.insert(text).first->c_str(); }
 
-  // @need-ids: SYSTEMC_TLM_002
+  // @need-ids: SYSTEMC_TLM_002, NUVUS_MODEL_RUN_003
   void reject(tlm::tlm_generic_payload& gp, AxiExtension* ext, tlm::tlm_response_status status,
               const std::string& reason) {
     gp.set_response_status(status);
@@ -386,6 +393,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     emit(EventKind::TransactionRejected, "rejected", false, 0, reason);
   }
 
+  // @need-ids: NUVUS_MODEL_RUN_003, NUVUS_MODEL_EMB_003
   Context* admit(tlm::tlm_generic_payload& gp, bool nb) {
     AxiExtension* ext = gp.get_extension<AxiExtension>();
     if (ext != nullptr) ext->clear_outcome();
@@ -580,6 +588,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     }
   }
 
+  // @need-ids: NUVUS_MODEL_FLT_001
   void fault_scheduler() {
     while (true) {
       if (timed_faults_.empty()) {

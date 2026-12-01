@@ -89,6 +89,14 @@ def check(output, allow_dirty_code=False):
     for n in needs.values():
         for target in n.get("requirements", []):
             assert target in needs and needs[target]["type"] == "req", (n["id"], target)
+    catalog = json.loads((ROOT / "docs/verification/tests.json").read_text())
+    tests = {uid: n for uid, n in needs.items() if n["type"] == "test"}
+    assert set(tests) == {"TEST_" + t["name"].upper() for t in catalog["tests"]}, "Stale test catalog"
+    for entry in catalog["tests"]:
+        need = tests["TEST_" + entry["name"].upper()]
+        assert set(need["verifies"]) == set(entry["verifies"]), need["id"]
+        for target in entry["verifies"]:
+            assert target in needs and needs[target]["type"] == "req", (need["id"], target)
     pages = {}
     for path in output.rglob("*"):
         if not path.is_file():
@@ -119,7 +127,11 @@ def check(output, allow_dirty_code=False):
     print(f"PASS: {len(requirements)} requirements, {len(needs)} total records, "
           f"{len(pages)} HTML pages; {code_links} source-line links and the publication boundary checked.")
     print(f"Implementation traceability: {coverage['traced_functions']}/{coverage['total_functions']} "
-          f"functions ({coverage['percent']}%); {coverage['untraced_functions']} untraced.")
+          f"functions ({coverage['percent']}%); {coverage['standards_traced_functions']} to standards, "
+          f"{coverage['objective_only_functions']} to model objectives only; "
+          f"{coverage['untraced_functions']} untraced.")
+    print(f"Verification: {len(tests)} test items, "
+          f"{sum(1 for n in tests.values() if n['verifies'])} with requirement links.")
 
 
 if __name__ == "__main__":

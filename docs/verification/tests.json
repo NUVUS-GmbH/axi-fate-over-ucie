@@ -1,0 +1,600 @@
+{
+  "note": "One entry per CTest test. 'verifies' lists requirement IDs whose acceptance criteria the test checks. An empty list means no requirement link has been assigned yet, not that the test checks nothing.",
+  "tests": [
+    {
+      "name": "aou08_protocol",
+      "kind": "unit test",
+      "verifies": []
+    },
+    {
+      "name": "aou08_binding_api",
+      "kind": "unit test",
+      "verifies": []
+    },
+    {
+      "name": "layering",
+      "kind": "unit test",
+      "verifies": []
+    },
+    {
+      "name": "core",
+      "kind": "unit test",
+      "verifies": []
+    },
+    {
+      "name": "axi_bridge_transport_study",
+      "kind": "discrete study",
+      "verifies": []
+    },
+    {
+      "name": "axi_bridge_record_codec_study",
+      "kind": "discrete study",
+      "verifies": []
+    },
+    {
+      "name": "axi_bridge_completion_study",
+      "kind": "discrete study",
+      "verifies": []
+    },
+    {
+      "name": "axi_bridge_manager_policy_study",
+      "kind": "discrete study",
+      "verifies": []
+    },
+    {
+      "name": "axi_bridge_review_study",
+      "kind": "discrete study",
+      "verifies": []
+    },
+    {
+      "name": "axi_bridge_port",
+      "kind": "unit test",
+      "verifies": []
+    },
+    {
+      "name": "baseline_unknown",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_001",
+        "NUVUS_MODEL_GT_001",
+        "NUVUS_MODEL_POL_001"
+      ]
+    },
+    {
+      "name": "precommit",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_GT_001"
+      ]
+    },
+    {
+      "name": "blind_retry",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_004",
+        "NUVUS_MODEL_GT_001",
+        "NUVUS_MODEL_POL_002"
+      ]
+    },
+    {
+      "name": "fate_label_collision",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_005"
+      ]
+    },
+    {
+      "name": "multi_guest",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "retry_storm",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "guest_a_storm",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "shared_quiet",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "guest_b_isolated",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "guest_b_storm",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "mit_safety_priority",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "mit_per_guest_slots",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "mit_replay_budget",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "mit_reserved_bw",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "mit_virtual_channels",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "priority_sideband",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fast_throttle",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "emergency_shutdown",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "degraded_link",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "random_campaign",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_commit_then_local_slverr",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_001",
+        "NUVUS_MODEL_FLT_001",
+        "NUVUS_MODEL_POL_001"
+      ]
+    },
+    {
+      "name": "fh_watchdog_then_late_okay",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_timeout_then_remote_commit",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_001",
+        "NUVUS_MODEL_FAT_002"
+      ]
+    },
+    {
+      "name": "fh_blind_retry_after_slverr",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_read_burst_error_completion",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_classifier_diag_compare",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_002",
+        "NUVUS_MODEL_FAT_003"
+      ]
+    },
+    {
+      "name": "fh_diag_ack_loss_after_delivery",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_observer_history_compare",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_003"
+      ]
+    },
+    {
+      "name": "fh_safe_retry_cancel_remote",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_cancel_latency_race",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_clean_packet_imm",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_clean_packet_pkt",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_loss_mid_packet_imm",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_loss_mid_packet_pkt",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_loss_before_first_imm",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_backpressure_tready",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_continuous_tid_stable",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_ack_loss_after_delivery",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax_safe_retry_cancel0",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fh_race_resp_after_timeout",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "a5_atomic_store_add_ok",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "a5_atomic_blind_retry",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "a5_poison_reject_no_commit",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "a5_trace_not_in_classifier",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FAT_003"
+      ]
+    },
+    {
+      "name": "a5_safe_retry_cancel0",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "fmt_study",
+      "kind": "discrete study",
+      "verifies": []
+    },
+    {
+      "name": "ax5_wakeup_ok",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax5_wakeup_blocked",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax5_parity_reject",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax5_parity_propagate",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax5_backpressure",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "ax5_reset_partial",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "oca_profile_contracts",
+      "kind": "Python check",
+      "verifies": []
+    },
+    {
+      "name": "aou08_clean",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_credits",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_replay",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_duplicate",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_ack_loss",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_wrap",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_recovery",
+      "kind": "ucie_sim experiment",
+      "verifies": [
+        "NUVUS_MODEL_FLT_001"
+      ]
+    },
+    {
+      "name": "aou08_retrain",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_extended",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_narrow",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_exclusive",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_shutdown",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_fragmented",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_strobes",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_same_ids",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_address64",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_auto_ids",
+      "kind": "ucie_sim experiment",
+      "verifies": []
+    },
+    {
+      "name": "aou08_binding_guards",
+      "kind": "Python check",
+      "verifies": [
+        "NUVUS_MODEL_RUN_003"
+      ]
+    },
+    {
+      "name": "aou08_rtl_rejection_fixture",
+      "kind": "Python check",
+      "verifies": []
+    },
+    {
+      "name": "bridge_axi_mapping",
+      "kind": "unit test",
+      "verifies": [
+        "AXI_ISSUE_L_AXI_003",
+        "AXI_ISSUE_L_AXI_020",
+        "SYSTEMC_TLM_003",
+        "SYSTEMC_TLM_004"
+      ]
+    },
+    {
+      "name": "bridge_read_write",
+      "kind": "bridge integration test",
+      "verifies": [
+        "SYSTEMC_TLM_001"
+      ]
+    },
+    {
+      "name": "bridge_burst_and_strobes",
+      "kind": "bridge integration test",
+      "verifies": [
+        "AXI_ISSUE_L_AXI_003",
+        "AXI_ISSUE_L_AXI_017",
+        "AXI_ISSUE_L_AXI_020",
+        "SYSTEMC_TLM_003"
+      ]
+    },
+    {
+      "name": "bridge_unsupported_attributes",
+      "kind": "bridge integration test",
+      "verifies": [
+        "SYSTEMC_TLM_002",
+        "SYSTEMC_TLM_004",
+        "NUVUS_MODEL_RUN_003"
+      ]
+    },
+    {
+      "name": "bridge_outstanding_and_ordering",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
+      "name": "bridge_nb_transport",
+      "kind": "bridge integration test",
+      "verifies": [
+        "SYSTEMC_TLM_005",
+        "SYSTEMC_TLM_006",
+        "SYSTEMC_TLM_007"
+      ]
+    },
+    {
+      "name": "bridge_exclusive_and_target_errors",
+      "kind": "bridge integration test",
+      "verifies": [
+        "SYSTEMC_TLM_002",
+        "SYSTEMC_TLM_009"
+      ]
+    },
+    {
+      "name": "bridge_replay",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
+      "name": "bridge_link_error_discard",
+      "kind": "bridge integration test",
+      "verifies": [
+        "SYSTEMC_TLM_002",
+        "NUVUS_MODEL_FAT_001",
+        "NUVUS_MODEL_POL_001"
+      ]
+    },
+    {
+      "name": "bridge_link_error_local_slverr",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_POL_001"
+      ]
+    },
+    {
+      "name": "bridge_transaction_timeout",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
+      "name": "bridge_duplicate_write_prevention",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_GT_001",
+        "NUVUS_MODEL_POL_002"
+      ]
+    },
+    {
+      "name": "bridge_multiple_instances",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_EMB_002"
+      ]
+    },
+    {
+      "name": "bridge_external_kernel_control",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_EMB_001"
+      ]
+    },
+    {
+      "name": "bridge_fault_scenario_file",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_FLT_001",
+        "NUVUS_MODEL_EMB_004"
+      ]
+    },
+    {
+      "name": "bridge_seeded_random_faults",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_FLT_003",
+        "NUVUS_MODEL_EMB_004"
+      ]
+    },
+    {
+      "name": "bridge_config_validation",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_POL_002",
+        "NUVUS_MODEL_RUN_003"
+      ]
+    },
+    {
+      "name": "bridge_standalone_equivalence",
+      "kind": "bridge integration test",
+      "verifies": [
+        "NUVUS_MODEL_EMB_003",
+        "NUVUS_MODEL_FAT_001"
+      ]
+    },
+    {
+      "name": "coside_example_minimal",
+      "kind": "integration example",
+      "verifies": []
+    },
+    {
+      "name": "coside_example_fault_injection",
+      "kind": "integration example",
+      "verifies": [
+        "NUVUS_MODEL_EMB_004"
+      ]
+    },
+    {
+      "name": "test_catalog",
+      "kind": "catalog check",
+      "verifies": []
+    }
+  ]
+}

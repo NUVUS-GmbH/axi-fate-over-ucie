@@ -89,6 +89,23 @@ void outer() {
         self.assertEqual(report["traced_functions"], 1)
         self.assertFalse(report["functions"][0]["requirements"])
 
+    def test_objective_only_functions_are_counted_apart_from_standards(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "src").mkdir()
+            (root / "src/sample.cpp").write_text("""
+// @need-ids: REQ_A, NUVUS_MODEL_X
+int both() { return 1; }
+// @need-ids: NUVUS_MODEL_X
+int objective_only() { return 2; }
+int untraced() { return 3; }
+""")
+            report = analyse(root, {"REQ_A", "NUVUS_MODEL_X"}, "abc123")
+        self.assertEqual(report["traced_functions"], 2)
+        self.assertEqual(report["standards_traced_functions"], 1)
+        self.assertEqual(report["objective_only_functions"], 1)
+        self.assertEqual(report["percent_standards"], 33.33)
+
     def test_empty_scope_has_no_percentage(self):
         report = self.inspect("int only_a_declaration();")
         self.assertEqual(report["total_functions"], 0)

@@ -11,6 +11,8 @@ import tree_sitter_cpp
 
 ROOT = Path(__file__).resolve().parents[3]
 MARKER = re.compile(r"@need-ids:\s*([^\n]+)")
+# Requirements derived from the repository's own objectives, not from a standard.
+OBJECTIVE_PREFIX = "NUVUS_MODEL_"
 
 
 def walk(node):
@@ -112,12 +114,18 @@ def analyse(root, requirement_ids, revision):
     if len(ids) != len(set(ids)):
         raise ValueError("Duplicate implementation identity; disambiguate conditional definitions before reporting coverage")
     traced = sum(entry["status"] == "traced" for entry in functions)
+    standards = sum(entry["status"] == "traced" and
+                    any(not uid.startswith(OBJECTIVE_PREFIX) for uid in entry["requirements"])
+                    for entry in functions)
     return dict(schema_version=1, revision=revision, scope="src/**/*.cpp and src/**/*.hpp",
                 measure="parsed function definitions associated with at least one requirement",
                 total_functions=len(functions), traced_functions=traced,
                 untraced_functions=sum(entry["status"] == "untraced" for entry in functions),
                 uncertain_functions=sum(entry["parse_uncertain"] for entry in functions),
                 percent=round(100 * traced / len(functions), 2) if functions else None,
+                standards_traced_functions=standards,
+                objective_only_functions=traced - standards,
+                percent_standards=round(100 * standards / len(functions), 2) if functions else None,
                 total_files=len(files), files_with_traced_functions=sum(f["traced"] > 0 for f in files),
                 marker_count=marker_count, unassigned_markers=unassigned,
                 requirements_with_functions=len({uid for entry in functions if entry["status"] == "traced"
@@ -152,8 +160,14 @@ def generate():
         writer.writerow(row)
     write_changed(downloads / "implementation.csv", stream.getvalue())
     summary = ["Implementation-to-requirement coverage", "======================================", "",
-               f"**{result['traced_functions']} / {result['total_functions']} parsed function definitions "
-               f"({result['percent']}%) have associated requirement IDs.**", "",
+               f"**{result['standards_traced_functions']} / {result['total_functions']} parsed function "
+               f"definitions ({result['percent_standards']}%) are associated with requirements from "
+               "standards and project specifications.**", "",
+               f"A further {result['objective_only_functions']} definitions are associated only with the "
+               "derived model objectives (``NUVUS_MODEL_*``), which state what this simulation is for and "
+               "carry no compliance meaning. Together, "
+               f"{result['traced_functions']} / {result['total_functions']} ({result['percent']}%) have "
+               "associated requirement IDs.", "",
                f"{result['untraced_functions']} definitions have no associated requirements; "
                f"{result['uncertain_functions']} definitions have parser uncertainty. "
                f"{result['files_with_traced_functions']} / {result['total_files']} source files "
