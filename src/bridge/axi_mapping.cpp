@@ -4,6 +4,7 @@
 namespace nuvus::aou::detail {
 namespace {
 
+// @need-ids: SYSTEMC_TLM_003
 bool enabled(const tlm::tlm_generic_payload& gp, std::uint64_t offset) {
   const unsigned char* be = gp.get_byte_enable_ptr();
   const unsigned length = gp.get_byte_enable_length();
@@ -32,7 +33,7 @@ std::uint64_t incr_span(std::uint64_t address, unsigned size, unsigned beats) {
   return aligned + std::uint64_t(beats) * unit - address;
 }
 
-// @need-ids: AXI_ISSUE_L_AXI_003, AXI_ISSUE_L_AXI_020
+// @need-ids: AXI_ISSUE_L_AXI_003, AXI_ISSUE_L_AXI_020, SYSTEMC_TLM_002, SYSTEMC_TLM_004
 MappedRequest map_request(const tlm::tlm_generic_payload& gp, const AxiExtension* ext, const MappingParams& p) {
   const auto command = gp.get_command();
   if (command == tlm::TLM_IGNORE_COMMAND)
@@ -122,6 +123,7 @@ MappedRequest map_request(const tlm::tlm_generic_payload& gp, const AxiExtension
   return out;
 }
 
+// @need-ids: SYSTEMC_TLM_003
 void copy_read_data(const AxiRequest& r, const std::vector<aou08::Message>& beats, tlm::tlm_generic_payload& gp) {
   unsigned char* data = gp.get_data_ptr();
   const std::uint64_t length = gp.get_data_length();
@@ -140,7 +142,7 @@ void copy_read_data(const AxiRequest& r, const std::vector<aou08::Message>& beat
   }
 }
 
-// @need-ids: AXI_ISSUE_L_AXI_017, AXI_ISSUE_L_AXI_020
+// @need-ids: AXI_ISSUE_L_AXI_017, AXI_ISSUE_L_AXI_020, SYSTEMC_TLM_003
 FarPayload build_far_payload(const aou08::Message& req, const std::vector<aou08::Message>& writes, bool is_write) {
   FarPayload out;
   out.address = req.address;

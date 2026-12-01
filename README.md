@@ -264,7 +264,7 @@ The device commits a write only after the write data has been delivered. That is
 ## Requirements documentation (Sphinx-Needs)
 
 The documentation is built from `docs/source/` with Sphinx and Sphinx-Needs.
-It imports six spec2needs RST exports (147 requirements). A requirement's
+It imports nine spec2needs RST exports (217 requirements). A requirement's
 review status is not a test result.
 Sphinx-CodeLinks scans ``@need-ids:`` comments in C++ sources and headers and
 attaches revision-pinned GitHub line links to the requirements. The artifact

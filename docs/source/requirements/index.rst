@@ -1,7 +1,7 @@
 Datasheet requirements
 ======================
 
-The nine source snapshots contain 208 requirements. Their source review statuses,
+The nine source snapshots contain 217 requirements. Their source review statuses,
 acceptance criteria, rationale, and page references are preserved. These are
 selected requirements in spec2needs, not exhaustive coverage of the datasheets.
 

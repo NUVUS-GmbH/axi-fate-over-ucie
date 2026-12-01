@@ -3,7 +3,7 @@
   "service": "https://spec2needs.vercel.app/api/mcp",
   "method": "export_requirements",
   "snapshot_kind": "local-content-hash",
-  "snapshot_note": "download_requirements_rst failed querying requirement_snapshots; these are live exports pinned locally, not server-versioned snapshots. ucie20 and axi_issue_l were re-exported on 2026-11-29 with export_requirements after new requirements were added; their per-spec retrieved_on overrides the top-level date. project_v05 received eight requirements on 2026-11-29: they are written in the current export layout at their sorted positions, while its earlier 54 blocks keep the older layout. axis_issue_b received STR_015 on 2026-11-29 in the current layout; its 14 earlier blocks keep the older layout. pcie60 was created and exported on 2026-11-29 in the current layout. AoU 0.8 was added on 2026-11-29 using immutable server snapshot version 1; its per-spec method and version override the legacy export method. The sha256 field hashes the complete local RST file; service_content_hash preserves the service hash. systemc was created and exported on 2026-11-29 in the current layout.",
+  "snapshot_note": "download_requirements_rst failed querying requirement_snapshots; these are live exports pinned locally, not server-versioned snapshots. ucie20 and axi_issue_l were re-exported on 2026-11-29 with export_requirements after new requirements were added; their per-spec retrieved_on overrides the top-level date. project_v05 received eight requirements on 2026-11-29: they are written in the current export layout at their sorted positions, while its earlier 54 blocks keep the older layout. axis_issue_b received STR_015 on 2026-11-29 in the current layout; its 14 earlier blocks keep the older layout. pcie60 was created and exported on 2026-11-29 in the current layout. AoU 0.8 was added on 2026-11-29 using immutable server snapshot version 1; its per-spec method and version override the legacy export method. The sha256 field hashes the complete local RST file; service_content_hash preserves the service hash. systemc was created and exported on 2026-11-29 in the current layout. systemc received TLM_001..TLM_009 on 2026-12-01, exported with export_requirements in the current layout and appended after the earlier nine blocks.",
   "implementation_revision": "9f3e696ad79475f11e79b1e9f2c1648b034230da",
   "specs": [
     {
@@ -101,11 +101,11 @@
       "title": "SystemC IEEE 1666-2023",
       "project_id": "b9c79618-cc87-4e67-a721-c77f3a5e535d",
       "source_name": "1666-2023",
-      "description": "Kernel rules the simulator relies on as a SystemC application: time resolution, thread processes, wait and event notification, sc_start/sc_stop, and sc_unwind_exception.",
+      "description": "Kernel rules the simulator relies on as a SystemC application (time resolution, thread processes, wait and event notification, sc_start/sc_stop, sc_unwind_exception) and the TLM-2.0 base-protocol rules the AXI-over-UCIe bridge implements (TLM_001..TLM_009).",
       "file": "systemc.rst",
-      "requirement_count": 9,
-      "sha256": "46816d16cf46196a4f87c1a66a2bbe6ab6b9b08ccdf5e8a08a5b3a50d77ee4f0",
-      "retrieved_on": "2026-11-29"
+      "requirement_count": 18,
+      "sha256": "1514b90de79bac7c933fc88a9b76e847e55d8cbadf2bb1b937e2801eaac194b4",
+      "retrieved_on": "2026-12-01"
     }
   ]
 }

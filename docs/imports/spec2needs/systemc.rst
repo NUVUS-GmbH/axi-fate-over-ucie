@@ -180,3 +180,177 @@ SystemC IEEE 1666-2023 Requirements
 
    - sc_set_time_resolution is called once in sc_main, before configuration and module construction create any non-zero sc_time.
    - The resolution is a power of 10 (1 ps).
+
+.. req:: b_transport May Wait and Completes the Transaction on Return
+   :id: TLM_001
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;b_transport;11.2.2.4
+
+   An implementation of b_transport may call wait, directly or indirectly. The call to b_transport marks the first timing point of the transaction and the return marks the final timing point, so the transaction is complete when b_transport returns.
+
+   **Need:** `TLM_001 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_001>`__
+
+   **Source:** `page 455 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=455>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=455>`__).
+   **Source:** `page 455 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=455>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=455>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 11.2.2.4. The AXI-over-UCIe bridge carries each blocking transaction over the timed link model, so its b_transport waits until the transaction has a final fate and only then returns.
+
+   **Acceptance Criteria:**
+
+   - b_transport synchronises the annotated delay and returns only after the transaction is finished.
+   - The response status and data are final when b_transport returns.
+
+.. req:: The Target Sets TLM_OK_RESPONSE Only on Success, Otherwise a Standard Error Response
+   :id: TLM_002
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;generic-payload;response-status;14.17
+
+   A component acting as target shall set the response status to TLM_OK_RESPONSE if it executed the command successfully. Otherwise it shall set one of the standard error responses of Table 56, chosen by the cause of the error.
+
+   **Need:** `TLM_002 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_002>`__
+
+   **Source:** `page 513 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=513>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=513>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 14.17. Towards its initiator the bridge acts as the target. It reports OKAY/EXOKAY as TLM_OK_RESPONSE, DECERR as TLM_ADDRESS_ERROR_RESPONSE, and SLVERR, local errors and transactions without a response as error responses, never as OK.
+
+   **Acceptance Criteria:**
+
+   - A transaction without an AXI response completes with an error response status, not TLM_OK_RESPONSE.
+   - Requests the bridge cannot carry are answered with the error response matching the cause.
+
+.. req:: Byte Enables Mask Writes and Reads and Repeat over the Data Array
+   :id: TLM_003
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;generic-payload;byte-enable;14.13;14.14
+
+   If the byte enable pointer is non-null, the target shall implement the byte enable semantics or generate a standard error response. On a write, disabled bytes shall have no effect; on a read, disabled bytes of the data array shall not be modified. The byte enable for data array index i is the element i % byte_enable_length.
+
+   **Need:** `TLM_003 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_003>`__
+
+   **Source:** `page 511 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=511>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=511>`__).
+   **Source:** `page 511 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=511>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=511>`__).
+   **Source:** `page 511 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=511>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=511>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 14.13 and 14.14. The bridge converts TLM byte enables into AXI write strobes and back, so a byte that is disabled at the initiator is neither written at the far-side target nor overwritten in the initiator's read buffer.
+
+   **Acceptance Criteria:**
+
+   - A disabled write byte produces a cleared WSTRB bit and a disabled byte enable at the far-side target.
+   - A disabled read byte is left unchanged in the initiator's data array.
+   - A short byte enable pattern is applied repeatedly.
+
+.. req:: An Unsupported Streaming Width Gets a Burst Error Response
+   :id: TLM_004
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;generic-payload;streaming-width;14.15
+
+   If the target is unable to execute the transaction with the given streaming width, it shall generate a standard error response; the recommended status is TLM_BURST_ERROR_RESPONSE.
+
+   **Need:** `TLM_004 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_004>`__
+
+   **Source:** `page 512 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=512>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=512>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 14.15. The AoU 0.8 Basic Profile carries INCR bursts only, so the bridge refuses streaming transactions instead of silently carrying them as incrementing bursts.
+
+   **Acceptance Criteria:**
+
+   - A transaction whose streaming width is below its data length is answered with TLM_BURST_ERROR_RESPONSE.
+   - Such a transaction never reaches the far-side target.
+
+.. req:: Response Exclusion: No New BEGIN_RESP Before END_RESP of the Previous Response
+   :id: TLM_005
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;base-protocol;nb_transport;15.2.6
+
+   For the base protocol, a target or interconnect component shall not send BEGIN_RESP for a new transaction through a given socket until it has received END_RESP for the immediately preceding transaction, or the previous transaction was completed over that hop by returning TLM_COMPLETED.
+
+   **Need:** `TLM_005 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_005>`__
+
+   **Source:** `page 542 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=542>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=542>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 15.2.6. The bridge accepts several non-blocking requests at once and returns their responses one at a time on the backward path.
+
+   **Acceptance Criteria:**
+
+   - With several transactions in flight, the bridge sends the next BEGIN_RESP only after END_RESP or TLM_COMPLETED for the previous one.
+
+.. req:: Use Only Permitted Base-Protocol Phase Transitions
+   :id: TLM_006
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;base-protocol;phase;15.2.4
+
+   Phase transitions over a hop shall follow Table 57 of the base protocol, for example answering BEGIN_REQ on the forward path with END_REQ and TLM_UPDATED, and answering END_RESP with TLM_COMPLETED. An illegal or out-of-order phase transition is an error on the part of the sender.
+
+   **Need:** `TLM_006 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_006>`__
+
+   **Source:** `page 536 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=536>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=536>`__).
+   **Source:** `page 536 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=536>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=536>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 15.2.3 and 15.2.4. The bridge's nb_transport_fw and backward-path responder implement the target side of the base protocol.
+
+   **Acceptance Criteria:**
+
+   - BEGIN_REQ is answered with END_REQ and TLM_UPDATED.
+   - END_RESP is answered with TLM_COMPLETED.
+   - Any other forward phase is reported as an error.
+
+.. req:: Pair Every acquire of a Non-Blocking Transaction with a release
+   :id: TLM_007
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;memory-manager;nb_transport;15.2.3
+
+   A transaction object passed to nb_transport shall have a memory manager. Any component that calls acquire on a generic payload transaction object should call release at or before the completion of the transaction.
+
+   **Need:** `TLM_007 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_007>`__
+
+   **Source:** `page 536 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=536>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=536>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 15.2.3 and 14.5. The bridge keeps non-blocking payloads across many delta cycles while the link carries them, so it holds a reference and drops it after the response phase ends.
+
+   **Acceptance Criteria:**
+
+   - Each acquired non-blocking payload is released exactly once after its response phase ends.
+   - The initiator's memory manager is balanced at the end of the simulation.
+
+.. req:: Clear Own Extensions Before Returning from b_transport Without a Memory Manager
+   :id: TLM_008
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;extension;14.5
+
+   In the absence of a memory manager, the component that allocates or sets an extension should delete or clear that extension before returning control from b_transport, get_direct_mem_ptr or transport_dbg.
+
+   **Need:** `TLM_008 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_008>`__
+
+   **Source:** `page 503 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=503>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=503>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 14.5. The bridge builds the far-side payload on its own stack, attaches the AXI extension and calls b_transport on the far-side target; the extension must not outlive that call.
+
+   **Acceptance Criteria:**
+
+   - The AXI extension on the far-side payload is cleared on every exit from the far-side call, including exceptions.
+
+.. req:: Forward Debug Transactions Along the Forward Path
+   :id: TLM_009
+   :status: draft
+   :tags: interface;IEEE-1666-2023;tlm;debug-transport;11.4
+
+   An interconnect component passing a debug transaction along the forward path should decode and, where necessary, modify the address exactly as it would for the transport interface of the same socket.
+
+   **Need:** `TLM_009 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?need=TLM_009>`__
+
+   **Source:** `page 480 <https://spec2needs.nuvus.de/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d?page=480>`__ (`PDF <https://spec2needs.nuvus.de/api/projects/b9c79618-cc87-4e67-a721-c77f3a5e535d/documents/028b7e88-91d1-4793-bbd1-c2fdcb5600f1/file#page=480>`__).
+
+   **Rationale:**
+   IEEE 1666-2023 11.4. The bridge does not translate addresses on the transport path, so it forwards transport_dbg to the far-side target unchanged and without simulated time or link effects.
+
+   **Acceptance Criteria:**
+
+   - transport_dbg reaches the far-side target with the original address and returns its byte count.

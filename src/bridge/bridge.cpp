@@ -227,6 +227,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
   }
 
   // ---- TLM forward path ----
+  // @need-ids: SYSTEMC_TLM_001
   void b_transport(tlm::tlm_generic_payload& gp, sc_core::sc_time& delay) {
     // Synchronize to the annotated time; the model is timed, not loosely timed.
     if (delay > sc_core::SC_ZERO_TIME) {
@@ -239,6 +240,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     ctx->gp = nullptr;
   }
 
+  // @need-ids: SYSTEMC_TLM_006, SYSTEMC_TLM_007
   tlm::tlm_sync_enum nb_transport_fw(tlm::tlm_generic_payload& gp, tlm::tlm_phase& phase, sc_core::sc_time& delay) {
     if (phase == tlm::BEGIN_REQ) {
       if (gp.has_mm()) gp.acquire();
@@ -261,7 +263,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
   }
 
   // ---- far side (ucie::ExternalTarget) ----
-  // @need-ids: AXI_ISSUE_L_AXI_017, PROJECT_V05_ERR_003
+  // @need-ids: AXI_ISSUE_L_AXI_017, PROJECT_V05_ERR_003, SYSTEMC_TLM_008
   ucie::ExternalTargetOutcome execute(ucie::Transaction& tx) override {
     Context& ctx = *contexts_.at(static_cast<std::size_t>(tx.issue_index));
     if (ctx.target_accesses > 0) {
@@ -356,6 +358,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     return out;
   }
 
+  // @need-ids: SYSTEMC_TLM_009
   unsigned transport_dbg(tlm::tlm_generic_payload& gp) { return owner_.initiator_socket->transport_dbg(gp); }
 
   void end_of_elaboration() {
@@ -371,6 +374,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
  private:
   const char* intern(const std::string& text) { return reasons_.insert(text).first->c_str(); }
 
+  // @need-ids: SYSTEMC_TLM_002
   void reject(tlm::tlm_generic_payload& gp, AxiExtension* ext, tlm::tlm_response_status status,
               const std::string& reason) {
     gp.set_response_status(status);
@@ -466,7 +470,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     }
   }
 
-  // @need-ids: AXI_ISSUE_L_AXI_004
+  // @need-ids: AXI_ISSUE_L_AXI_004, SYSTEMC_TLM_002
   void finish(Context& ctx, ucie::Transaction& tx) {
     ctx.finished = true;
     --outstanding_;
@@ -551,6 +555,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     }
   }
 
+  // @need-ids: SYSTEMC_TLM_005, SYSTEMC_TLM_006, SYSTEMC_TLM_007
   void responder() {
     while (true) {
       if (nb_responses_.empty()) {
