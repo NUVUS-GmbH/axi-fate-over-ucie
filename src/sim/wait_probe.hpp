@@ -11,7 +11,9 @@
 
 namespace ucie {
 
-struct World;
+struct LinkStatus;
+struct TransactionReadIf;
+struct ResourceStats;
 
 enum class WaitCause : std::uint8_t {
   None,
@@ -42,11 +44,11 @@ class WaitProbe {
 
   bool watches(std::uint32_t guest) const;
   // Why a flit of the watched guest cannot take the TX slot on this side now.
-  WaitCause slot_block_cause(const World& w, int side) const;
+  WaitCause slot_block_cause(const LinkStatus& link, const ResourceStats& resources, bool retry_pending) const;
   // Charge [start_ns, end_ns) to the oldest open transaction of the watched guest.
-  void record(const std::vector<Transaction>& txns, WaitCause cause, double start_ns, double end_ns);
+  void record(const TransactionReadIf& txns, WaitCause cause, double start_ns, double end_ns);
 
-  // Indexed like World::txns. Shorter than txns when later slots never waited.
+  // Indexed like the transaction table. Shorter than txns when later slots never waited.
   const std::vector<WaitBreakdown>& per_transaction() const { return per_tx_; }
   // Sum over every transaction of the watched guest.
   WaitBreakdown watched_total(const std::vector<Transaction>& txns) const;

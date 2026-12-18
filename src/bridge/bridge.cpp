@@ -215,7 +215,7 @@ class AxiOverUcieBridge::Impl : public ucie::ExternalTarget {
     s.retrain_events = world_.link.retrain_events;
     s.linkreset_events = world_.link.linkreset_events;
     s.linkerror_events = world_.link.linkerror_events;
-    s.watchdog_fires = world_.txn_watchdog_fires;
+    s.watchdog_fires = world_.watchdog_stats.txn_watchdog_fires;
     s.late_responses_discarded = world_.late_responses_discarded;
     s.internal_errors = world_.internal_errors.size();
     s.credit_problems = world_.credit_problems.size();

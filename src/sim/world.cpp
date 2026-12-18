@@ -31,7 +31,7 @@ World::World(const Config& config, RunSpec run_in)
   const std::size_t pool = std::max({std::size_t{1024}, run.issues.size(), run.transaction_capacity});
   txns.reserve(pool);
   partial.reserve(pool);
-  arbiter.set_policy(run.arbitration);
+  reissue.configure(pool);
   link.preserve_retry = run.retrain_preserves_retry;
   target.counter = run.counter_start;
   target.duplicate_suppress = cfg.target_duplicate_suppress;
@@ -548,7 +548,7 @@ void World::accept_axis_segment(Transaction& tx, const Flit& flit) {
   progress.notify(sc_core::SC_ZERO_TIME);
 }
 
-World::LateDisposition World::handle_incoming_response(Transaction& tx, const Flit& flit) {
+LateDisposition World::handle_incoming_response(Transaction& tx, const Flit& flit) {
   // @need-ids: PROJECT_V08_WDT_004
   // WDT-04: after local close, discard late responses for this lifecycle.
   if (cfg.discard_late_responses && tx.bridge.local_closed) {
@@ -1275,6 +1275,28 @@ void World::on_phase(Transaction& tx, Phase phase) {
     link.fault_time_set = true;
     link.fault_time_ns = now_ns();
   }
+}
+
+// @need-ids: NUVUS_MODEL_FLT_001, NUVUS_MODEL_FLT_003
+bool World::suppress_ack() {
+  if (!arm.suppress_ack) return false;
+  if (!arm.persistent) arm.suppress_ack = false;
+  return true;
+}
+
+void World::on_retry(const Transaction* tx) {
+  if (!tx) return;
+  for (auto& spec : run.faults) {
+    if (spec.fired || spec.trigger != Trigger::Condition || tx->retry_count < spec.retry_at) continue;
+    spec.fired = true;
+    link.fail_retrain = spec.fail_retrain;
+    request(RecoveryCmd::Retrain);
+  }
+}
+
+void World::clear_corruption() {
+  arm.persistent = false;
+  arm.oneshot = 0;
 }
 
 // @need-ids: NUVUS_MODEL_FLT_001, NUVUS_MODEL_FLT_003

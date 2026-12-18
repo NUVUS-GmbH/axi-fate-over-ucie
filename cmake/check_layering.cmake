@@ -1,5 +1,21 @@
 # Fails if protocol or simulator code includes an experiment header.
 # Usage: cmake -DSRC=<repo>/src -P check_layering.cmake
+# Components may use the protocol types and ports, never the default host.
+# Include every process translation unit even if a test links only a subset.
+foreach(f IN LISTS PROCESSES)
+  get_filename_component(process "${SRC}/../${f}" ABSOLUTE)
+  list(APPEND component_files "${process}")
+endforeach()
+foreach(header components interfaces run_spec wait_probe)
+  list(APPEND component_files "${SRC}/sim/${header}.hpp")
+endforeach()
+foreach(f IN LISTS component_files)
+  file(STRINGS "${f}" dependencies REGEX "^[^/]*(World|#include.*(world|modules|bridge_runtime|aou_runtime)[.]hpp)")
+  if(dependencies)
+    message(FATAL_ERROR "Simulator dependency in component ${f}: ${dependencies}")
+  endif()
+endforeach()
+
 file(GLOB_RECURSE sources RELATIVE ${SRC} ${SRC}/*.cpp ${SRC}/*.hpp)
 set(bad "")
 foreach(f IN LISTS sources)

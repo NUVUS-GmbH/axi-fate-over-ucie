@@ -1,10 +1,10 @@
-#include "sim/modules.hpp"
+#include "sim/components.hpp"
 
 #include <algorithm>
 
 namespace ucie {
 
-Sideband::Sideband(sc_core::sc_module_name name, World& world) : sc_module(name), w_(world) {
+Sideband::Sideband(sc_core::sc_module_name name, State state) : sc_module(name), state_(std::move(state)) {
   // @need-ids: SYSTEMC_PRC_001
   SC_THREAD(run);
 }
@@ -15,52 +15,56 @@ void Sideband::deliver(SidebandRecord msg, int mainband_ahead) {
   // @need-ids: UCIE30_PSP_001, UCIE30_PSP_002
   // flit. UCIe 3.0's priority sideband packet is not an AXI completion and
   // carries no commit bit (transaction-level study, Rev 3.0 §4.1.5.2).
-  sc_core::sc_time latency(msg.priority ? w_.cfg.priority_sideband_ns : w_.cfg.sideband_message_ns, sc_core::SC_NS);
-  if (!msg.priority && mainband_ahead > 0) latency += w_.serialization() * mainband_ahead;
+  sc_core::sc_time latency(msg.priority ? state_.cfg.priority_sideband_ns : state_.cfg.sideband_message_ns,
+                           sc_core::SC_NS);
+  if (!msg.priority && mainband_ahead > 0) latency += timing->serialization() * mainband_ahead;
   sc_core::wait(latency);
-  msg.t_rx_ns = w_.now_ns();
+  msg.t_rx_ns = timing->now_ns();
   msg.latency_ns = msg.t_rx_ns - msg.t_gen_ns;
-  if (msg.priority && w_.priority_sideband_ns < 0) w_.priority_sideband_ns = msg.latency_ns;
-  if (!msg.priority && msg.reason == "management" && w_.normal_sideband_ns < 0) {
-    w_.normal_sideband_ns = msg.latency_ns;
+  if (msg.priority && state_.sideband_stats.priority_sideband_ns < 0)
+    state_.sideband_stats.priority_sideband_ns = msg.latency_ns;
+  if (!msg.priority && msg.reason == "management" && state_.sideband_stats.normal_sideband_ns < 0) {
+    state_.sideband_stats.normal_sideband_ns = msg.latency_ns;
   }
-  w_.sideband_log.push_back(msg);
-  w_.sideband_peak = std::max(w_.sideband_peak, w_.sb_out.size() + 1);
+  state_.sideband_stats.sideband_log.push_back(msg);
+  state_.sideband_stats.sideband_peak = std::max(state_.sideband_stats.sideband_peak, sb_out->size() + 1);
   if (msg.latency_ns >= 0) {
-    w_.sideband_max_latency_ns = std::max(w_.sideband_max_latency_ns, msg.latency_ns);
+    state_.sideband_stats.sideband_max_latency_ns =
+        std::max(state_.sideband_stats.sideband_max_latency_ns, msg.latency_ns);
   }
-  w_.sample("sideband", w_.sb_out.size());
-  w_.log(TraceLevel::Transactions, "sideband_rx", "Sideband", nullptr,
-         std::string(msg.priority ? "priority" : "normal") + " sideband delivered (" + msg.reason + ")");
-  w_.sb_in.push(msg);
+  diagnostics->sample("sideband", sb_out->size());
+  diagnostics->log(TraceLevel::Transactions, "sideband_rx", "Sideband", nullptr,
+                   std::string(msg.priority ? "priority" : "normal") + " sideband delivered (" + msg.reason + ")");
+  sb_in->push(msg);
 }
 
 void Sideband::run() {
-  if (w_.run.sideband_saturation) {
-    while (w_.send_q[0].size() < 4 && w_.link.state != LinkState::LinkError) {
-      sc_core::wait(w_.send_q[0].data_event() | w_.progress);
+  if (state_.sideband_saturation) {
+    while (send_q->size() < 4 && link_control->status().state != LinkState::LinkError) {
+      sc_core::wait(send_q->data_event() | state_.progress);
     }
-    const int ahead = static_cast<int>(w_.send_q[0].size() + w_.replay_q[0].size());
+    const int ahead = static_cast<int>(send_q->size() + replay_q->size());
     SidebandRecord fast;
     fast.priority = true;
     fast.reason = "safety";
-    fast.t_gen_ns = w_.now_ns();
+    fast.t_gen_ns = timing->now_ns();
     SidebandRecord slow;
     slow.priority = false;
     slow.reason = "management";
     slow.t_gen_ns = fast.t_gen_ns;
-    for (auto& tx : w_.txns) tx.visible.priority_sideband = true;
+    for (std::size_t i = 0; i < transactions->size(); ++i) transactions->at(i).visible.priority_sideband = true;
     deliver(fast, 0);
     deliver(slow, std::max(ahead, 1));
   }
   while (true) {
     SidebandRecord msg;
-    if (!w_.sb_out.pop(msg)) continue;
+    if (!sb_out->pop(msg)) continue;
     deliver(msg, 0);
   }
 }
 
-SafetyManager::SafetyManager(sc_core::sc_module_name name, World& world) : sc_module(name), w_(world) {
+SafetyManager::SafetyManager(sc_core::sc_module_name name, State state)
+    : sc_module(name), state_(std::move(state)) {
   // @need-ids: SYSTEMC_PRC_001
   SC_THREAD(run);
 }
@@ -68,29 +72,34 @@ SafetyManager::SafetyManager(sc_core::sc_module_name name, World& world) : sc_mo
 void SafetyManager::run() {
   while (true) {
     SidebandRecord msg;
-    if (!w_.sb_in.pop(msg)) continue;
-    if (w_.safe_notify_ns < 0) w_.safe_notify_ns = w_.now_ns();
+    if (!sb_in->pop(msg)) continue;
+    if (state_.safety_stats.safe_notify_ns < 0) state_.safety_stats.safe_notify_ns = timing->now_ns();
     SafetyAction action = SafetyAction::Record;
-    if (msg.reason == "LinkError") action = w_.run.on_link_error;
-    else if (msg.reason == "EmergencyShutdown") action = w_.run.on_shutdown;
-    else if (msg.reason == "deadline") action = w_.run.on_deadline;
-    else if (msg.reason == "throttle") action = w_.run.on_thermal;
-    w_.log(TraceLevel::Summary, "safety", "Safety", nullptr,
-           "safety manager received " + msg.reason + " and records the configured action");
-    if (action == SafetyAction::SafeState && !w_.safe_entered) {
+    if (msg.reason == "LinkError")
+      action = state_.on_link_error;
+    else if (msg.reason == "EmergencyShutdown")
+      action = state_.on_shutdown;
+    else if (msg.reason == "deadline")
+      action = state_.on_deadline;
+    else if (msg.reason == "throttle")
+      action = state_.on_thermal;
+    diagnostics->log(TraceLevel::Summary, "safety", "Safety", nullptr,
+                     "safety manager received " + msg.reason + " and records the configured action");
+    if (action == SafetyAction::SafeState && !state_.safety_stats.safe_entered) {
       // [MODEL] One clock for the manager to enter the safe state after the
       // message. The policy is the scenario's, not a required UCIe behavior.
-      sc_core::wait(w_.cycles(1));
-      w_.safe_entered = true;
-      w_.safe_entry_ns = w_.now_ns();
-      w_.log(TraceLevel::Summary, "safe_state", "Safety", nullptr, "safe state entered");
+      sc_core::wait(timing->cycles(1));
+      state_.safety_stats.safe_entered = true;
+      state_.safety_stats.safe_entry_ns = timing->now_ns();
+      diagnostics->log(TraceLevel::Summary, "safe_state", "Safety", nullptr, "safe state entered");
     } else if (action == SafetyAction::Degraded) {
-      w_.link.rate_scale *= 2;
+      link_control->degrade();
     }
   }
 }
 
-FaultInjector::FaultInjector(sc_core::sc_module_name name, World& world) : sc_module(name), w_(world) {
+FaultInjector::FaultInjector(sc_core::sc_module_name name, State state)
+    : sc_module(name), state_(std::move(state)) {
   // @need-ids: SYSTEMC_PRC_001
   SC_THREAD(run);
 }
@@ -100,16 +109,16 @@ void FaultInjector::run() {
   // Indices, not pointers: an embedding may append phase-triggered faults to
   // run.faults while this process waits, which can reallocate the vector.
   std::vector<std::size_t> timed;
-  for (std::size_t i = 0; i < w_.run.faults.size(); ++i) {
-    if (w_.run.faults[i].trigger == Trigger::AbsoluteTime) timed.push_back(i);
+  for (std::size_t i = 0; i < state_.faults.size(); ++i) {
+    if (state_.faults[i].trigger == Trigger::AbsoluteTime) timed.push_back(i);
   }
   if (timed.empty()) return;
-  sc_core::wait(w_.up_ev);
+  sc_core::wait(state_.up_ev);
   for (const std::size_t index : timed) {
-    if (w_.run.faults[index].fired) continue;
-    const double due = w_.origin_ns + w_.run.faults[index].at_ns;
-    if (w_.now_ns() < due) sc_core::wait(due - w_.now_ns(), sc_core::SC_NS);
-    w_.apply_timed_fault(w_.run.faults[index]);
+    if (state_.faults[index].fired) continue;
+    const double due = state_.origin_ns + state_.faults[index].at_ns;
+    if (timing->now_ns() < due) sc_core::wait(due - timing->now_ns(), sc_core::SC_NS);
+    fault_schedule->apply_timed_fault(state_.faults[index]);
   }
 }
 

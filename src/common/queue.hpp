@@ -8,12 +8,37 @@
 
 #include <cstddef>
 #include <deque>
+#include <functional>
+#include <cstdint>
 #include <utility>
 
 namespace ucie {
 
+// Blocking operations may suspend the calling process. False means a
+// destructive flush interrupted the operation. Nonblocking calls never wait.
+struct QueueStatus : virtual sc_core::sc_interface {
+  virtual std::size_t size() const = 0;
+  virtual const sc_core::sc_event& data_event() const = 0;
+};
+struct QueueReset : virtual sc_core::sc_interface {
+  virtual void flush() = 0;
+};
 template <typename T>
-class TimedQueue {
+struct QueueRead : virtual QueueStatus {
+  virtual bool pop(T& out) = 0;
+  virtual bool try_pop(T& out) = 0;
+  virtual bool try_peek(T& out) const = 0;
+  virtual bool try_pop_if(T& out, const std::function<bool(const T&)>& pred) = 0;
+};
+template <typename T>
+struct QueueWrite : virtual QueueStatus {
+  virtual bool push(T item) = 0;
+};
+template <typename T>
+struct QueueDuplex : QueueRead<T>, QueueWrite<T> {};
+
+template <typename T>
+class TimedQueue : public QueueDuplex<T>, public QueueReset {
  public:
   TimedQueue() = default;
   explicit TimedQueue(std::size_t capacity) : capacity_(capacity < 1 ? 1 : capacity) {}
@@ -23,15 +48,15 @@ class TimedQueue {
   TimedQueue(const TimedQueue&) = delete;
   TimedQueue& operator=(const TimedQueue&) = delete;
 
-  std::size_t size() const { return q_.size(); }
+  std::size_t size() const override { return q_.size(); }
   std::size_t capacity() const { return capacity_; }
   std::size_t max_occupancy() const { return max_; }
   std::uint64_t blocked_pushes() const { return blocked_; }
   sc_core::sc_time blocked_time() const { return blocked_time_; }
-  sc_core::sc_event& data_event() { return can_pop_; }
+  const sc_core::sc_event& data_event() const override { return can_pop_; }
   bool over_capacity() const { return max_ > capacity_; }
 
-  bool try_pop(T& out) {
+  bool try_pop(T& out) override {
     if (q_.empty()) return false;
     out = std::move(q_.front());
     q_.pop_front();
@@ -40,15 +65,14 @@ class TimedQueue {
     return true;
   }
 
-  bool try_peek(T& out) const {
+  bool try_peek(T& out) const override {
     if (q_.empty()) return false;
     out = q_.front();
     return true;
   }
 
   // Pop the first element that satisfies pred, preserving relative order of the rest.
-  template <typename Pred>
-  bool try_pop_if(T& out, Pred pred) {
+  bool try_pop_if(T& out, const std::function<bool(const T&)>& pred) override {
     for (auto it = q_.begin(); it != q_.end(); ++it) {
       if (pred(*it)) {
         out = std::move(*it);
@@ -61,7 +85,7 @@ class TimedQueue {
     return false;
   }
 
-  bool pop(T& out) {
+  bool pop(T& out) override {
     const auto gen = epoch_;
     while (q_.empty()) {
       // @need-ids: SYSTEMC_PRC_002, SYSTEMC_EVT_002
@@ -76,7 +100,7 @@ class TimedQueue {
     return true;
   }
 
-  bool push(T item) {
+  bool push(T item) override {
     const auto gen = epoch_;
     // @need-ids: SYSTEMC_PRC_002, SYSTEMC_EVT_002, SYSTEMC_SIM_003
     const auto start = sc_core::sc_time_stamp();
@@ -94,7 +118,7 @@ class TimedQueue {
     return true;
   }
 
-  void flush() {
+  void flush() override {
     q_.clear();
     ++epoch_;
     // @need-ids: SYSTEMC_EVT_001

@@ -14,6 +14,7 @@ included, should be able to host it the same way.
 
 | Document | Contents |
 |---|---|
+| [components.md](components.md) | Individual SystemC modules, port contracts, host services and a standalone example |
 | [tlm_interface.md](tlm_interface.md) | Sockets, AXI mapping, `AxiExtension`, response mapping, supported AXI subset, limitations |
 | [configuration.md](configuration.md) | `BridgeConfig` parameters, elaboration-time vs. runtime, YAML overlay, SystemC CCI evaluation |
 | [fault_injection_and_diagnostics.md](fault_injection_and_diagnostics.md) | Fault API and scenario files, events, transaction records, statistics, fate monitoring |
@@ -31,7 +32,7 @@ included, should be able to host it the same way.
  |  TLM -> AXI mapping (src/bridge/axi_mapping.cpp): exact INCR burst, WSTRB, AxID/LOCK/... |
  |  admission -> ucie::Issue appended to World::run.issues (open workload)                  |
  |                                                                                          |
- |  Existing model, unchanged protocol code (src/sim, src/axi, src/aou, src/ucie):          |
+ |  SystemC components and default services (src/sim, src/axi, src/aou, src/ucie):          |
  |    Hypervisor -> AxiInterconnect -> AxiMaster (AXI handshakes, ERR-05/07, WDT-03/04)      |
  |    AouEndpoint / AouRuntime A (AoU 0.8 Basic Profile encode, granule credits)            |
  |    UcieAdapter A <-> UcieLink <-> UcieAdapter B (Format 6 flits, CRC, ACK/NAK, replay)   |

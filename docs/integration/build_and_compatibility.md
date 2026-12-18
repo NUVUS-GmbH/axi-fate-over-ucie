@@ -5,6 +5,7 @@
 | Target | Kind | Contents |
 |---|---|---|
 | `ucie_core` | static, PIC | protocol codecs and pure models (no SystemC) |
+| `ucie_components` / `nuvus_aou::components` | static, PIC | [Individual SystemC modules](components.md) and wait probe, linked with the core and SystemC |
 | `ucie_system` | static, PIC | SystemC simulator modules (`World`, `ModelComponents`, `ChipletSystem`); no `sc_main` |
 | `nuvus_aou_bridge` / `nuvus_aou::bridge` | static or shared | `AxiOverUcieBridge` and its public headers |
 | `ucie_experiments`, `ucie_sim`, studies, `oca_profile_sim` | standalone | unchanged experiment infrastructure (own `sc_main`) |

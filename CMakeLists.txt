@@ -48,10 +48,9 @@ target_include_directories(ucie_core PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_D
 # The AoU wire codec and model headers use SystemC/TLM-free code only, but the
 # simulator library below needs SystemC.
 
-add_library(ucie_system STATIC
-  src/sim/world.cpp
-  src/sim/aou_runtime.cpp
-  src/sim/system.cpp
+# Compile once. Keep the existing standalone archive self-contained for
+# manual COSIDE links and also ship the processes without the simulator.
+add_library(ucie_processes OBJECT
   src/virtualization/hypervisor.cpp
   src/axi/axi_master.cpp
   src/axi/axi_interconnect.cpp
@@ -62,8 +61,25 @@ add_library(ucie_system STATIC
   src/ucie/ucie_link.cpp
   src/ucie/link_state_machine.cpp
   src/ucie/sideband.cpp
-  src/sim/bridge_runtime.cpp
   src/sim/wait_probe.cpp
+)
+target_link_libraries(ucie_processes PRIVATE ucie_core nuvus_aou_systemc)
+
+add_library(ucie_components STATIC $<TARGET_OBJECTS:ucie_processes>)
+add_library(nuvus_aou::components ALIAS ucie_components)
+set_target_properties(ucie_components PROPERTIES EXPORT_NAME components)
+target_compile_features(ucie_components PUBLIC cxx_std_17)
+target_link_libraries(ucie_components PUBLIC ucie_core nuvus_aou_systemc)
+target_include_directories(ucie_components PUBLIC
+  $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>
+  $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/nuvus/aou/components>)
+
+add_library(ucie_system STATIC
+  src/sim/world.cpp
+  src/sim/aou_runtime.cpp
+  src/sim/system.cpp
+  src/sim/bridge_runtime.cpp
+  $<TARGET_OBJECTS:ucie_processes>
 )
 target_include_directories(ucie_system PUBLIC $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/src>)
 target_link_libraries(ucie_system PUBLIC ucie_core nuvus_aou_systemc)
@@ -156,11 +172,16 @@ endif()
 # ---------------------------------------------------------------------------
 if(NUVUS_AOU_BUILD_TESTS)
 enable_testing()
+add_executable(ucie_component_tests tests/test_components.cpp)
+target_link_libraries(ucie_component_tests PRIVATE nuvus_aou::components)
+add_test(NAME independent_components COMMAND ucie_component_tests)
 if(NUVUS_AOU_BUILD_STANDALONE)
 add_test(NAME aou08_protocol COMMAND aou08_protocol_tests)
 add_test(NAME aou08_binding_api COMMAND aou08_binding_api_tests)
 # Only src/experiments and src/main.cpp may include experiment headers.
+get_target_property(_process_sources ucie_processes SOURCES)
 add_test(NAME layering COMMAND ${CMAKE_COMMAND} -DSRC=${PROJECT_SOURCE_DIR}/src
+  "-DPROCESSES=${_process_sources}"
   -P ${PROJECT_SOURCE_DIR}/cmake/check_layering.cmake)
 add_test(NAME core COMMAND ucie_core_tests)
 add_test(NAME axi_bridge_transport_study COMMAND ucie_axi_bridge_transport_study)
@@ -269,7 +290,12 @@ endif()
 # ---------------------------------------------------------------------------
 include(CMakePackageConfigHelpers)
 install(DIRECTORY include/nuvus DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
-install(TARGETS nuvus_aou_bridge ucie_system ucie_core
+set(_component_headers ${CMAKE_INSTALL_INCLUDEDIR}/nuvus/aou/components)
+install(DIRECTORY src/axi src/aou08 src/common src/faults src/ucie
+  DESTINATION ${_component_headers} FILES_MATCHING PATTERN "*.hpp")
+install(FILES src/sim/components.hpp src/sim/interfaces.hpp src/sim/run_spec.hpp src/sim/wait_probe.hpp
+  DESTINATION ${_component_headers}/sim)
+install(TARGETS nuvus_aou_bridge ucie_system ucie_core ucie_components
   EXPORT nuvus_aouTargets
   ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
   LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}

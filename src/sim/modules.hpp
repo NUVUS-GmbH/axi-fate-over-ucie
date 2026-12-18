@@ -1,163 +1,52 @@
 #pragma once
 
-// SystemC modules for one initiator chiplet, one link, and one target chiplet.
-//
-// Cycle-quantized [MODEL] waits, aligned to clock_period_ns:
-//   AXI handshake, AoU pack, arbitration, buffer, serialization, propagation,
-//   target accept / commit / response, completion handshake.
-// Timed abstractions, not claimed to be cycle-accurate:
-//   replay timeout (spec flit count times the modeled flit time),
-//   Retrain dwell, LinkReset dwell, LinkError residency, sideband latency,
-//   reactivation. LinkError residency and the sideband timeout default to the
-//   UCIe durations cited in config.hpp. Retrain and reactivation lengths are
-//   configuration, not a universal specification number.
-
+#include "sim/components.hpp"
 #include "sim/world.hpp"
-#include "ucie/flit_format.hpp"
-#include "aou08/fdi.hpp"
-
-#include <systemc>
-
-#include <deque>
-#include <optional>
-#include <string>
 
 namespace ucie {
 
-class Hypervisor : public sc_core::sc_module {
+// Keep the built-in device model usable in plain C++ as well as SystemC.
+class DeviceChannel : public DeviceIf, public DeviceResetIf {
  public:
-  Hypervisor(sc_core::sc_module_name name, World& world);
+  explicit DeviceChannel(TargetModel& model) : model_(model) {}
+  std::string commit(Transaction& tx) override { return model_.commit(tx); }
+  std::string axis_commit_imm_beat(Transaction& tx, int beat, double ns) override {
+    return model_.axis_commit_imm_beat(tx, beat, ns);
+  }
+  std::string axis_commit_pkt_effect(Transaction& tx, double ns) override {
+    return model_.axis_commit_pkt_effect(tx, ns);
+  }
+  void axis_dup_on_reset() override { model_.axis_dup_on_reset(); }
+
  private:
-  void run();
-  World& w_;
+  TargetModel& model_;
 };
 
-class AxiInterconnect : public sc_core::sc_module {
+// Default implementation of the optional AXI bridge policy.
+class BridgePolicy : public MasterBridgeIf, public TargetBridgeIf {
  public:
-  AxiInterconnect(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  World& w_;
-};
+  explicit BridgePolicy(World& world) : world_(world) {}
+  void accept(Transaction&, std::uint32_t slot, std::uint64_t epoch) override;
+  void complete(Transaction&) override;
+  void policy_tick() override;
+  void service_abort(Transaction&, bool timed) override;
+  void arm_target_response(Transaction&, Flit&) override;
 
-class AxiMaster : public sc_core::sc_module {
- public:
-  AxiMaster(sc_core::sc_module_name name, World& world);
  private:
-  void accept();
-  void complete();
-  void policy();
-  World& w_;
-};
-
-class AouEndpoint : public sc_core::sc_module {
- public:
-  AouEndpoint(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  void receive_a();
-  void receive_b();
-  World& w_;
-};
-
-class UcieAdapter : public sc_core::sc_module {
- public:
-  UcieAdapter(sc_core::sc_module_name name, World& world, int side);
- private:
-  void tx();
-  void tx_format();
-  void tx_aou08();
-  void transmit_transport(Flit flit, bool replay, std::uint64_t epoch);
-  bool take_transport(Flit& out, std::uint64_t epoch);
-  void deliver_slice(const ProtoSlice& slice);
-  void rx();
-  void monitor();
-  World& w_;
-  int side_;
-  DensePacker packer_{[] {
-    FormatLayout layout;
-    streaming_layout(6, layout);
-    return layout;
-  }()};
-  bool packer_ready_ = false;
-  std::deque<Flit> ready_;
-  double packer_hold_since_ns_ = -1;
-};
-
-class UcieLink : public sc_core::sc_module {
- public:
-  UcieLink(sc_core::sc_module_name name, World& world);
- private:
-  void forward_ab();
-  void forward_ba();
-  void forward(int from);
-  World& w_;
-};
-
-class AxiTarget : public sc_core::sc_module {
- public:
-  AxiTarget(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  World& w_;
-};
-
-class LinkStateMachine : public sc_core::sc_module {
- public:
-  LinkStateMachine(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  void enter_link_error(const std::string& reason);
-  void enter_link_reset();
-  void do_retrain();
-  void emergency();
-  void reactivate();
-  World& w_;
-};
-
-class Sideband : public sc_core::sc_module {
- public:
-  Sideband(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  void deliver(SidebandRecord msg, int mainband_ahead);
-  World& w_;
-};
-
-class SafetyManager : public sc_core::sc_module {
- public:
-  SafetyManager(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  World& w_;
-};
-
-class FaultInjector : public sc_core::sc_module {
- public:
-  FaultInjector(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  World& w_;
-};
-
-// Per-transaction AXI watchdog (WDT-03). Distinct from ChipletSystem::watchdog
-// (global simulation timeout).
-class TxnWatchdog : public sc_core::sc_module {
- public:
-  TxnWatchdog(sc_core::sc_module_name name, World& world);
- private:
-  void run();
-  World& w_;
+  World& world_;
 };
 
 // The complete set of SystemC processes of one initiator chiplet, one link and
-// one target chiplet, all operating on one World. A plain aggregate, not a
+// one target chiplet, bound to the default host. A plain aggregate, not a
 // module: its members become children of the module whose constructor builds
 // it, so ChipletSystem keeps its historical hierarchy names
 // (ucie.hypervisor, ucie.adapter_a, ...). Shared by the standalone
 // ChipletSystem and the embeddable AxiOverUcieBridge.
 struct ModelComponents {
   explicit ModelComponents(World& world);
+  TransactionTable transactions;
+  DeviceChannel device;
+  BridgePolicy policy;
   Hypervisor hypervisor;
   AxiInterconnect interconnect;
   AxiMaster axi;

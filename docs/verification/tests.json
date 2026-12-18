@@ -2,6 +2,11 @@
   "note": "One entry per CTest test. 'verifies' lists requirement IDs whose acceptance criteria the test checks. An empty list means no requirement link has been assigned yet, not that the test checks nothing. Each test's code is linked through '@test-ids:' markers in its source; 'code_link_missing' explains a test whose source cannot carry one.",
   "tests": [
     {
+      "name": "independent_components",
+      "kind": "integration test",
+      "verifies": []
+    },
+    {
       "name": "aou08_protocol",
       "kind": "unit test",
       "verifies": []

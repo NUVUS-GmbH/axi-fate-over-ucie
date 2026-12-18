@@ -36,6 +36,15 @@ control of the kernel. See [docs/integration/](docs/integration/README.md) and
 the COSIDE package in [integrations/coside/](integrations/coside/README.md)
 (COSIDE compatibility not yet verified in a real installation).
 
+### Using individual SystemC modules
+
+Link `nuvus_aou::components` and include `sim/components.hpp` to instantiate
+individual modules in your own SystemC host. The component archive contains
+no `World`, experiment runner or kernel entry point. The
+[component guide](docs/integration/components.md) describes the ports,
+channel lifetimes and profile services. The [small host](tests/test_components.cpp)
+drives five modules with its own clock, observer and target device.
+
 ## Timed SystemC simulator (primary)
 
 `ucie_sim` is the timed model of the fate question. It is not a

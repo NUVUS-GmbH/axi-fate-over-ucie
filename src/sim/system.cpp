@@ -188,9 +188,9 @@ void write_run_outputs(const World& world, const RunResult& result, const Verdic
   js << "  ],\n";
   js << "  \"l1_events\": " << result.l1_events << ",\n";
   js << "  \"error_log_entries\": " << result.error_log_entries << ",\n";
-  js << "  \"txn_watchdog_fires\": " << world.txn_watchdog_fires << ",\n";
+  js << "  \"txn_watchdog_fires\": " << world.watchdog_stats.txn_watchdog_fires << ",\n";
   js << "  \"late_responses_discarded\": " << world.late_responses_discarded << ",\n";
-  js << "  \"txn_watchdog_escalated\": " << (world.txn_watchdog_escalated ? "true" : "false") << ",\n";
+  js << "  \"txn_watchdog_escalated\": " << (world.watchdog_stats.txn_watchdog_escalated ? "true" : "false") << ",\n";
   js << "  \"recovery_policy\": \"" << static_cast<int>(world.run.policy) << "\",\n";
   js << "  \"fate_equal_abc\": "
      << ((result.transactions.empty() ||
@@ -232,9 +232,9 @@ void write_run_outputs(const World& world, const RunResult& result, const Verdic
   js << "  \"format_link_width\": " << world.cfg.format_link_width << ",\n";
   js << "  \"format_speed_gts\": " << world.cfg.format_speed_gts << ",\n";
   js << "  \"format_outstanding\": " << world.cfg.format_outstanding << ",\n";
-  js << "  \"format_flits_sent\": " << world.format_flits_sent << ",\n";
-  js << "  \"format_protocol_bytes\": " << world.format_protocol_bytes << ",\n";
-  js << "  \"format_pad_bytes\": " << world.format_pad_bytes << ",\n";
+  js << "  \"format_flits_sent\": " << world.format_stats.format_flits_sent << ",\n";
+  js << "  \"format_protocol_bytes\": " << world.format_stats.format_protocol_bytes << ",\n";
+  js << "  \"format_pad_bytes\": " << world.format_stats.format_pad_bytes << ",\n";
   js << "  \"format_optional_bytes\": \"" << json_escape(world.cfg.format_optional_bytes) << "\",\n";
   js << "  \"format_bridge_encoding\": \"" << json_escape(world.cfg.format_bridge_encoding) << "\",\n";
   js << "  \"format_profile\": \"" << json_escape(world.cfg.format_profile_name) << "\",\n";
@@ -245,8 +245,8 @@ void write_run_outputs(const World& world, const RunResult& result, const Verdic
   js << "  \"format_optional_ignored_per_slot\": " << world.cfg.format_optional_ignored_per_slot << ",\n";
   js << "  \"format_first_half_accepted\": " << world.cfg.format_first_half_accepted << ",\n";
   js << "  \"format_v05_provision_header\": " << world.cfg.format_record_provision_header << ",\n";
-  js << "  \"format_optional_ignored_bytes\": " << world.format_optional_ignored_bytes << ",\n";
-  js << "  \"format_metadata_bytes\": " << world.format_metadata_bytes << ",\n";
+  js << "  \"format_optional_ignored_bytes\": " << world.format_stats.format_optional_ignored_bytes << ",\n";
+  js << "  \"format_metadata_bytes\": " << world.format_stats.format_metadata_bytes << ",\n";
   js << "  \"fdi_protocol_retrain_requests\": " << world.fdi_protocol_retrain_requests << ",\n";
   js << "  \"credit_model\": \"" << (world.cfg.aou08_basic ? "aou08_per_rp_per_type_granules" : "study_one_per_transport_flit") << "\",\n";
   js << "  \"aou08_error\": \"" << json_escape(world.aou08.endpoints[0].error()) << "\",\n";
@@ -565,20 +565,173 @@ void write_run_outputs(const World& world, const RunResult& result, const Verdic
   js << "]\n}\n";
 }
 
+void BridgePolicy::accept(Transaction& tx, std::uint32_t slot, std::uint64_t epoch) {
+  axi_bridge_accept(world_, tx, slot, epoch);
+}
+void BridgePolicy::complete(Transaction& tx) {
+  axi_bridge_complete(world_, tx);
+}
+void BridgePolicy::policy_tick() {
+  axi_bridge_policy_tick(world_);
+}
+void BridgePolicy::service_abort(Transaction& tx, bool timed) {
+  axi_bridge_service_abort(world_, tx, timed);
+}
+void BridgePolicy::arm_target_response(Transaction& tx, Flit& response) {
+  axi_bridge_arm_target_response(world_, tx, response);
+}
+
+static UcieAdapter::State adapter_state(World& world, int side) {
+  return {world.run.tx_qos,    world.cfg,
+          world.credit[side],  world.credits_consumed[side],
+          world.format_stats,  world.reserved_countdown,
+          world.resources,     world.retry[side],
+          world.rx_peak[side], world.timer_ev[side],
+          world.tx_peak[side], world.waits};
+}
+
 ModelComponents::ModelComponents(World& world)
-    : hypervisor("hypervisor", world),
-      interconnect("interconnect", world),
-      axi("axi", world),
-      aou("aou_a", world),
-      adapter_a("adapter_a", world, 0),
-      adapter_b("adapter_b", world, 1),
-      link("link", world),
-      target("target", world),
-      lsm("lsm", world),
-      sideband("sideband", world),
-      safety("safety", world),
-      faults("faults", world),
-      txn_watchdog("txn_watchdog", world) {}
+    : transactions(world.txns),
+      device(world.target),
+      policy(world),
+      hypervisor("hypervisor",
+                 {world.run.guest_outstanding, world.run.issues, world.run.open_workload, world.all_issued,
+                  world.cfg, world.origin_ns, world.progress, world.quiescent, world.up_ev}),
+      interconnect("interconnect", {world.run.arbitration, world.run.guest_priority, world.run.guest_weight,
+                                    world.cfg, world.waits}),
+      axi("axi", {world.run.policy, world.cfg, world.late_responses_discarded, world.progress}),
+      aou("aou_a", {world.cfg}),
+      adapter_a("adapter_a", adapter_state(world, 0), 0),
+      adapter_b("adapter_b", adapter_state(world, 1), 1),
+      link("link", {[&world] { return world.propagation(); },
+                    [&world](std::uint64_t id) {
+                      world.log(TraceLevel::Transactions, "drop", "Link", world.find(id), "flit dropped");
+                    }}),
+      target("target", {world.cfg, world.run.axi_bridge_stimulus.sync_abort_at_commit}),
+      lsm("lsm", {world.cfg, world.deadlock, world.in_l1, world.l1_events, world.link, world.progress, world.retry,
+                  world.sideband_stats, world.up_ev, world.watchdog_ev}),
+      sideband("sideband", {world.run.sideband_saturation, world.cfg, world.sideband_stats, world.progress}),
+      safety("safety", {world.run.on_deadline, world.run.on_link_error, world.run.on_shutdown,
+                        world.run.on_thermal, world.safety_stats}),
+      faults("faults", {world.run.faults, world.origin_ns, world.up_ev}),
+      txn_watchdog("txn_watchdog", {world.cfg, world.progress, world.watchdog_stats}) {
+  for (int i = 0; i < 3; ++i) hypervisor.guest_q[i].bind(world.guest_q[i]);
+  hypervisor.transactions.bind(transactions);
+  hypervisor.reissue.bind(world.reissue);
+  hypervisor.link_control.bind(world.link);
+  hypervisor.timing.bind(world);
+  hypervisor.diagnostics.bind(world);
+  hypervisor.admission.bind(world);
+  hypervisor.remote_access.bind(world);
+
+  for (int i = 0; i < 3; ++i) interconnect.guest_q[i].bind(world.guest_q[i]);
+  interconnect.axi_q.bind(world.axi_q);
+  interconnect.transactions.bind(transactions);
+  interconnect.timing.bind(world);
+
+  axi.axi_q.bind(world.axi_q);
+  axi.aou_q.bind(world.aou_q);
+  axi.completion_q.bind(world.completion_q);
+  axi.transactions.bind(transactions);
+  axi.link_control.bind(world.link);
+  axi.timing.bind(world);
+  axi.diagnostics.bind(world);
+  axi.observation.bind(world);
+  axi.completion.bind(world);
+  axi.remote_access.bind(world);
+  axi.bridge.bind(policy);
+
+  aou.aou_q.bind(world.aou_q);
+  aou.send_q.bind(world.send_q[0]);
+  aou.transactions.bind(transactions);
+  aou.link_control.bind(world.link);
+  aou.timing.bind(world);
+  aou.diagnostics.bind(world);
+  aou.observation.bind(world);
+  aou.aou08.bind(world.aou08);
+
+  auto bind_adapter = [&](UcieAdapter& adapter, int side) {
+    adapter.send_q.bind(world.send_q[side]);
+    adapter.replay_q.bind(world.replay_q[side]);
+    adapter.ctrl_q.bind(world.ctrl_q[side]);
+    adapter.wire.bind(world.wire[side]);
+    adapter.arrive.bind(world.arrive[side]);
+    adapter.completion_q.bind(world.completion_q);
+    adapter.target_q.bind(world.target_q);
+    for (int i = 0; i < 3; ++i) adapter.guest_q[i].bind(world.guest_q[i]);
+    adapter.transactions.bind(transactions);
+    adapter.reassembly.bind(world);
+    adapter.link_control.bind(world.link);
+    adapter.timing.bind(world);
+    adapter.diagnostics.bind(world);
+    adapter.observation.bind(world);
+    adapter.remote_access.bind(world);
+    adapter.requests.bind(world);
+    adapter.faults.bind(world);
+    adapter.lookup.bind(world);
+    adapter.transport.bind(world);
+    adapter.scheduling.bind(world);
+    adapter.delivery.bind(world);
+    adapter.aou08.bind(world.aou08);
+  };
+  bind_adapter(adapter_a, 0);
+  bind_adapter(adapter_b, 1);
+
+  link.link_control.bind(world.link);
+  for (int i = 0; i < 2; ++i) link.wire[i].bind(world.wire[i]);
+  for (int i = 0; i < 2; ++i) link.arrive[i].bind(world.arrive[i]);
+
+  target.target_q.bind(world.target_q);
+  target.send_q.bind(world.send_q[1]);
+  target.transactions.bind(transactions);
+  target.link_control.bind(world.link);
+  target.device.bind(device);
+  target.timing.bind(world);
+  target.diagnostics.bind(world);
+  target.observation.bind(world);
+  target.remote_access.bind(world);
+  target.aou08.bind(world.aou08);
+  target.bridge.bind(policy);
+
+  for (int i = 0; i < 2; ++i) lsm.wire[i].bind(world.wire[i]);
+  for (int i = 0; i < 2; ++i) lsm.arrive[i].bind(world.arrive[i]);
+  for (int i = 0; i < 2; ++i) lsm.replay_q[i].bind(world.replay_q[i]);
+  lsm.sb_out.bind(world.sb_out);
+  lsm.transactions.bind(transactions);
+  lsm.reissue.bind(world.reissue);
+  lsm.reassembly.bind(world);
+  lsm.device.bind(device);
+  lsm.timing.bind(world);
+  lsm.diagnostics.bind(world);
+  lsm.recovery.bind(world);
+  lsm.faults.bind(world);
+  lsm.lookup.bind(world);
+  lsm.aou08.bind(world.aou08);
+
+  sideband.sb_out.bind(world.sb_out);
+  sideband.sb_in.bind(world.sb_in);
+  sideband.send_q.bind(world.send_q[0]);
+  sideband.replay_q.bind(world.replay_q[0]);
+  sideband.transactions.bind(transactions);
+  sideband.link_control.bind(world.link);
+  sideband.timing.bind(world);
+  sideband.diagnostics.bind(world);
+
+  safety.sb_in.bind(world.sb_in);
+  safety.link_control.bind(world.link);
+  safety.timing.bind(world);
+  safety.diagnostics.bind(world);
+
+  faults.timing.bind(world);
+  faults.fault_schedule.bind(world);
+
+  txn_watchdog.transactions.bind(transactions);
+  txn_watchdog.link_control.bind(world.link);
+  txn_watchdog.timing.bind(world);
+  txn_watchdog.diagnostics.bind(world);
+  txn_watchdog.requests.bind(world);
+  txn_watchdog.timeout.bind(world);
+}
 
 // @need-ids: NUVUS_MODEL_RUN_001
 void collect_run_result(const World& world, RunResult& result) {
@@ -609,18 +762,18 @@ void collect_run_result(const World& world, RunResult& result) {
   result.detection_time_ns = world.link.detection_time_ns;
   result.link_error_time_ns = world.link.link_error_time_ns;
   result.recovery_time_ns = world.link.recovery_time_ns;
-  result.safe_notify_time_ns = world.safe_notify_ns;
-  result.safe_entry_time_ns = world.safe_entry_ns;
-  result.priority_sideband_ns = world.priority_sideband_ns;
-  result.normal_sideband_ns = world.normal_sideband_ns;
+  result.safe_notify_time_ns = world.safety_stats.safe_notify_ns;
+  result.safe_entry_time_ns = world.safety_stats.safe_entry_ns;
+  result.priority_sideband_ns = world.sideband_stats.priority_sideband_ns;
+  result.normal_sideband_ns = world.sideband_stats.normal_sideband_ns;
   result.rate_scale = world.link.rate_scale;
   result.credit_problems = world.credit_problems;
   result.internal_errors = world.internal_errors;
-  result.sideband = world.sideband_log;
+  result.sideband = world.sideband_stats.sideband_log;
   result.tx_peak = std::max(world.tx_peak[0], world.tx_peak[1]);
   result.rx_peak = std::max(world.rx_peak[0], world.rx_peak[1]);
-  result.sideband_peak = world.sideband_peak;
-  result.sideband_max_latency_ns = world.sideband_max_latency_ns;
+  result.sideband_peak = world.sideband_stats.sideband_peak;
+  result.sideband_max_latency_ns = world.sideband_stats.sideband_max_latency_ns;
   result.credits_consumed = world.credits_consumed[0] + world.credits_consumed[1];
   if (world.cfg.aou08_basic) result.credits_consumed = world.aou08.granules_consumed;
   result.credits_returned = world.credits_returned[0] + world.credits_returned[1];
@@ -628,9 +781,9 @@ void collect_run_result(const World& world, RunResult& result) {
   result.l1_events = world.l1_events;
   result.error_log_entries = static_cast<int>(world.error_log.size());
   axi_bridge_fill_result(world, result);
-  result.txn_watchdog_fires = world.txn_watchdog_fires;
+  result.txn_watchdog_fires = world.watchdog_stats.txn_watchdog_fires;
   result.late_responses_discarded = world.late_responses_discarded;
-  result.txn_watchdog_escalated = world.txn_watchdog_escalated;
+  result.txn_watchdog_escalated = world.watchdog_stats.txn_watchdog_escalated;
 }
 
 ChipletSystem::ChipletSystem(sc_core::sc_module_name name, Config config, RunSpec run, std::string output)

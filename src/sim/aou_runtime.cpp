@@ -404,7 +404,7 @@ void AouRuntime::dispatch(int side) {
         response.bridge_token=tx.bridge.token; response.bridge_generation=tx.bridge.generation;
         response.resp=static_cast<AxiResp>(m.response); response.rlast=m.last;
         const auto disposition=w_.handle_incoming_response(tx,response);
-        if (disposition==World::LateDisposition::Accept && !tx.visible.classified) {
+        if (disposition==LateDisposition::Accept && !tx.visible.classified) {
           tx.visible.response_at_local_aou=true;
           w_.note(tx,Phase::ResponseReceived,"AoU","decoded complete Basic Profile response burst");
           w_.completion_q.push(slot);

@@ -1,42 +1,44 @@
-#include "sim/modules.hpp"
+#include "sim/components.hpp"
 
 namespace ucie {
 
-AouEndpoint::AouEndpoint(sc_core::sc_module_name name, World& world) : sc_module(name), w_(world) {
+AouEndpoint::AouEndpoint(sc_core::sc_module_name name, State state) : sc_module(name), state_(std::move(state)) {
   // @need-ids: SYSTEMC_PRC_001
   SC_THREAD(run);
   SC_THREAD(receive_a);
   SC_THREAD(receive_b);
 }
 
-// Basic Profile mode delegates packing and credits to AouRuntime. The legacy
+// Basic Profile mode delegates packing and credits to the bound request service. The legacy
 // experiment branch below retains its separate abstract message mapping.
 // @need-ids: AOU08_PKG_001, AOU08_PKG_002, AOU08_PKG_003, AOU08_PKG_004, AOU08_PKG_005, AOU08_CRD_001, AOU08_CRD_008, AOU08_ACT_001, AOU08_ACT_004
 void AouEndpoint::run() {
   while (true) {
     std::uint32_t slot = 0;
-    if (!w_.aou_q.pop(slot)) continue;
-    if (slot >= w_.txns.size()) continue;
-    auto& tx = w_.slot(slot);
-    const auto epoch = w_.link.epoch;
+    if (!aou_q->pop(slot)) continue;
+    if (slot >= transactions->size()) continue;
+    auto& tx = transactions->at(slot);
+    const auto epoch = link_control->status().epoch;
     // Hold local packing while the protocol is unavailable; destructive
     // recovery invalidates the old queue entry through its epoch.
-    while (w_.link.aou_a != AouState::Enabled && w_.link.epoch == epoch)
-      sc_core::wait(w_.link.state_ev | w_.link.flushed);
-    if (w_.link.epoch != epoch || tx.visible.classified) continue;
+    while (link_control->status().aou_a != AouState::Enabled && link_control->status().epoch == epoch)
+      sc_core::wait(link_control->status().state_ev | link_control->status().flushed);
+    if (link_control->status().epoch != epoch || tx.visible.classified) continue;
     // [MODEL] AoU packing latency. One message per flit. The granule encoding
     // is not modeled. [ASSUMPTION] Credits are one per message.
     // Bridge-AXIS-P1: one StreamSegment flit per locally accepted transfer.
     // This is a named MODEL PROFILE bridge policy — not an AoU-spec claim
     // (AoU v0.8 is now sourced; normative encoding remains an implementation gap).
-    sc_core::wait(w_.cycles(w_.cfg.aou_pack_cycles));
-    if (w_.link.epoch != epoch || tx.visible.classified ||
-        w_.link.aou_a != AouState::Enabled) continue;
-    w_.note(tx, Phase::AouPacked, "AoU", "AoU packet ready");
-    if (tx.visible.classified || w_.link.destructive || w_.link.epoch != epoch) continue;
+    sc_core::wait(timing->cycles(state_.cfg.aou_pack_cycles));
+    if (link_control->status().epoch != epoch || tx.visible.classified ||
+        link_control->status().aou_a != AouState::Enabled)
+      continue;
+    observation->note(tx, Phase::AouPacked, "AoU", "AoU packet ready");
+    if (tx.visible.classified || link_control->status().destructive || link_control->status().epoch != epoch)
+      continue;
 
-    if (w_.cfg.aou08_basic) {
-      w_.aou08.submit(slot);
+    if (state_.cfg.aou08_basic) {
+      aou08->submit(slot);
       continue;
     }
     if (tx.axis.enabled) {
@@ -64,8 +66,8 @@ void AouEndpoint::run() {
       seg.packet_op_id = tx.axis.packet_op_id;
       seg.bridge_token = tx.bridge.token;
       seg.bridge_generation = tx.bridge.generation;
-      if (!w_.send_q[0].push(seg)) continue;
-      w_.sample("tx_a", w_.send_q[0].size());
+      if (!send_q->push(seg)) continue;
+      diagnostics->sample("tx_a", send_q->size());
       continue;
     }
 
@@ -83,10 +85,10 @@ void AouEndpoint::run() {
       request.awtrace = tx.axi5.awtrace;
       request.operand = tx.axi5.operand != 0 ? tx.axi5.operand : tx.data;
     }
-    if (!w_.send_q[0].push(request)) continue;
-    w_.sample("tx_a", w_.send_q[0].size());
+    if (!send_q->push(request)) continue;
+    diagnostics->sample("tx_a", send_q->size());
     if (!tx.is_write) continue;
-    if (w_.link.epoch != epoch || tx.visible.classified) continue;
+    if (link_control->status().epoch != epoch || tx.visible.classified) continue;
     Flit data = request;
     data.role = FlitRole::WriteData;
     if (tx.axi5.enabled) {
@@ -94,12 +96,16 @@ void AouEndpoint::run() {
       data.wtrace = tx.axi5.wtrace;
       data.operand = tx.axi5.operand != 0 ? tx.axi5.operand : tx.data;
     }
-    w_.send_q[0].push(data);
-    w_.sample("tx_a", w_.send_q[0].size());
+    send_q->push(data);
+    diagnostics->sample("tx_a", send_q->size());
   }
 }
 
-void AouEndpoint::receive_a() { if (w_.cfg.aou08_basic) w_.aou08.dispatch(0); }
-void AouEndpoint::receive_b() { if (w_.cfg.aou08_basic) w_.aou08.dispatch(1); }
+void AouEndpoint::receive_a() {
+  if (state_.cfg.aou08_basic) aou08->dispatch(0);
+}
+void AouEndpoint::receive_b() {
+  if (state_.cfg.aou08_basic) aou08->dispatch(1);
+}
 
 }  // namespace ucie

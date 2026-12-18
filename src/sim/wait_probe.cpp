@@ -1,6 +1,6 @@
 #include "sim/wait_probe.hpp"
 
-#include "sim/world.hpp"
+#include "sim/interfaces.hpp"
 
 namespace ucie {
 
@@ -11,24 +11,24 @@ bool WaitProbe::watches(std::uint32_t guest) const {
   return watched_ >= 0 && guest == static_cast<std::uint32_t>(watched_);
 }
 
-WaitCause WaitProbe::slot_block_cause(const World& w, int side) const {
-  if (w.link.destructive || w.link.state != LinkState::Active) return WaitCause::Recovery;
-  const int owner = w.resources.tx_slot_owner;
+WaitCause WaitProbe::slot_block_cause(const LinkStatus& link, const ResourceStats& resources, bool retry_pending) const {
+  if (link.destructive || link.state != LinkState::Active) return WaitCause::Recovery;
+  const int owner = resources.tx_slot_owner;
   if (owner >= 0 && owner == interfering_) {
-    return w.resources.tx_slot_is_replay ? WaitCause::InterferingReplay : WaitCause::InterferingTraffic;
+    return resources.tx_slot_is_replay ? WaitCause::InterferingReplay : WaitCause::InterferingTraffic;
   }
   if (owner >= 0 && owner == watched_) return WaitCause::OwnReplay;
   // Fallback when owner tracking is momentarily unset.
-  if (!w.retry[side].empty()) return WaitCause::InterferingTraffic;
+  if (retry_pending) return WaitCause::InterferingTraffic;
   return WaitCause::None;
 }
 
-void WaitProbe::record(const std::vector<Transaction>& txns, WaitCause cause, double start_ns, double end_ns) {
+void WaitProbe::record(const TransactionReadIf& txns, WaitCause cause, double start_ns, double end_ns) {
   if (end_ns <= start_ns) return;
   const double dt = end_ns - start_ns;
   std::size_t index = txns.size();
   for (std::size_t i = 0; i < txns.size(); ++i) {
-    if (watches(txns[i].guest_id) && !txns[i].visible.classified) {
+    if (watches(txns.read(i).guest_id) && !txns.read(i).visible.classified) {
       index = i;
       break;
     }
