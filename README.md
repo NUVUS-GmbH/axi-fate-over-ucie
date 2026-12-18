@@ -36,6 +36,11 @@ control of the kernel. See [docs/integration/](docs/integration/README.md) and
 the COSIDE package in [integrations/coside/](integrations/coside/README.md)
 (COSIDE compatibility not yet verified in a real installation).
 
+For a graphical symbol, [CosideAdapter](integrations/coside/import/module_interface.md)
+exposes hierarchical TLM sockets and scalar parameters. Its
+[standalone testbench](integrations/coside/testbench/README.md) also builds
+against an installed package.
+
 ### Using individual SystemC modules
 
 Link `nuvus_aou::components` and include `sim/components.hpp` to instantiate

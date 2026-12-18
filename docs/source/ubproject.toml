@@ -34,7 +34,7 @@ remote_url_pattern = "https://github.com/NUVUS-GmbH/axi-fate-over-ucie/blob/{com
 
 [codelinks.projects.tests_cpp.source_discover]
 src_dir = "../.."
-include = ["tests/**/*.cpp", "integrations/coside/examples/*.cpp"]
+include = ["tests/**/*.cpp", "integrations/coside/examples/*.cpp", "integrations/coside/testbench/*.cpp"]
 comment_type = "cpp"
 gitignore = true
 

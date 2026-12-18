@@ -586,6 +586,26 @@
       ]
     },
     {
+      "name": "coside_adapter_transport",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
+      "name": "coside_adapter_watchdog",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
+      "name": "coside_adapter_faults",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
+      "name": "coside_adapter_invalid",
+      "kind": "bridge integration test",
+      "verifies": []
+    },
+    {
       "name": "coside_example_minimal",
       "kind": "integration example",
       "verifies": []

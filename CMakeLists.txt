@@ -92,6 +92,7 @@ else()
 endif()
 add_library(nuvus_aou_bridge ${_nuvus_bridge_kind}
   src/bridge/bridge.cpp
+  src/bridge/coside_adapter.cpp
   src/bridge/axi_mapping.cpp
   src/bridge/config.cpp
   src/bridge/types.cpp
@@ -269,6 +270,7 @@ add_test(NAME aou08_rtl_rejection_fixture COMMAND ${Python3_EXECUTABLE}
 endif()  # NUVUS_AOU_BUILD_STANDALONE
 
 include(${PROJECT_SOURCE_DIR}/tests/bridge/tests.cmake)
+add_subdirectory(integrations/coside/testbench)
 endif()  # NUVUS_AOU_BUILD_TESTS
 
 # ---------------------------------------------------------------------------

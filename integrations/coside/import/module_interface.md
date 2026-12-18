@@ -1,57 +1,56 @@
-# Module interface (for symbol creation / header import)
+# COSIDE symbol interface
 
-This is a description for a person or tool creating the COSIDE symbol. It is
-not a COSIDE file format.
+Import the installed header `nuvus/aou/coside_adapter.hpp` and select
+`nuvus::aou::CosideAdapter`. Link `nuvus_aou::bridge` or use the manual
+[link settings](../README.md). This document describes the C++ interface.
+Native COSIDE symbol generation still requires verification in COSIDE.
 
-```
-module      nuvus::aou::AxiOverUcieBridge          (sc_core::sc_module)
-header      nuvus/aou/axi_over_ucie_bridge.hpp
-library     nuvus_aou_bridge   (+ ucie_system, ucie_core when static)  + systemc
-defines     NUVUS_AOU_TLM_BUSWIDTH=<n>   (default 32)
-constructor AxiOverUcieBridge(sc_core::sc_module_name name,
-                              const nuvus::aou::BridgeConfig& config = {})
+| Public socket | Type | External connection |
+|---|---|---|
+| `target_socket` | `tlm::tlm_target_socket<NUVUS_AOU_TLM_BUSWIDTH>` | initiator on chiplet A |
+| `initiator_socket` | `tlm::tlm_initiator_socket<NUVUS_AOU_TLM_BUSWIDTH>` | target on chiplet B |
 
-port  target_socket      tlm::tlm_target_socket<NUVUS_AOU_TLM_BUSWIDTH>     in   (AXI/TLM from the initiator)
-port  initiator_socket   tlm::tlm_initiator_socket<NUVUS_AOU_TLM_BUSWIDTH>  out  (AXI/TLM to the far-side target)
-```
+Bind both sockets once. The adapter binds its target socket to the child
+target and the child's initiator to its outer initiator. TLM handles the
+backward path. Binding child sockets again would bypass this hierarchy.
+The default socket width is 32 bits and must match the compiled library.
+The model is internally timed and has no clock or reset pins.
 
-No signal ports, no clock or reset ports (the model is internally timed from
-`link.clock_period_ns`). No `sc_main`.
+## Constructor parameters in order
 
-## Parameter wrapper template
+The first argument is `sc_core::sc_module_name name`. The remaining arguments
+are elaboration parameters. Trailing arguments may be omitted.
 
-If the symbol must carry scalar parameters, a thin wrapper keeps the bridge
-unchanged (example, adapt names and types to what COSIDE generates):
+| Parameter | C++ type | Default | Meaning |
+|---|---|---|---|
+| `data_bytes` | `unsigned` | 32 | AXI data width in bytes, 32, 64 or 128, independent of socket width |
+| `local_slverr` | `bool` | true | Local SLVERR on destructive link failure. False selects Discard. |
+| `timeout_ns` | `double` | 0 | Finite nonnegative watchdog interval. Zero disables it. |
+| `seed` | `unsigned long long` | 1 | Fault generator seed |
+| `model_yaml` | `std::string` | empty | Optional model overlay path |
+| `fault_scenario` | `std::string` | empty | Optional fault scenario path |
+| `trace_level` | `unsigned` | 2 | 0 None, 1 Errors, 2 Summary, 3 Transactions, 4 Full |
+| `clock_period_ns` | `double` | 1 | Positive finite model clock period in ns |
+| `max_outstanding` | `unsigned` | 8 | Admission limit, 1 to 1024 |
+| `serialized` | `bool` | false | True waits for classification and link idle between issues |
+
+The adapter defaults to LocalSlverr as in the original symbol proposal.
+The direct `AxiOverUcieBridge` constructor still defaults to Discard.
+The model YAML overlay takes precedence over corresponding model settings,
+subject to the bridge's structural requirements. Use absolute paths if the
+simulator changes working directory. The fault file is loaded once during
+construction. The adapter never enables unsafe reissue.
 
 ```cpp
-#include "nuvus/aou/axi_over_ucie_bridge.hpp"
+#include "nuvus/aou/coside_adapter.hpp"
 
-class NuvusAouBridgeSymbol : public sc_core::sc_module {
- public:
-  nuvus::aou::AxiOverUcieBridge bridge;
-  NuvusAouBridgeSymbol(sc_core::sc_module_name name, unsigned data_bytes = 32,
-                       bool local_slverr = true, double timeout_ns = 0,
-                       unsigned long long seed = 1, std::string model_yaml = "",
-                       std::string fault_scenario = "")
-      : sc_module(name), bridge("bridge", make(data_bytes, local_slverr, timeout_ns, seed,
-                                               model_yaml, fault_scenario)) {}
-  // Expose bridge.target_socket / bridge.initiator_socket on the symbol, or
-  // bind through hierarchical sockets if COSIDE needs ports on this level.
- private:
-  static nuvus::aou::BridgeConfig make(unsigned data_bytes, bool local_slverr, double timeout_ns,
-                                       unsigned long long seed, const std::string& yaml,
-                                       const std::string& scenario) {
-    nuvus::aou::BridgeConfig c;
-    c.axi.data_bytes = data_bytes;
-    if (local_slverr) c.recovery.policy = nuvus::aou::RecoveryPolicy::LocalSlverr;
-    c.timeout.enabled = timeout_ns > 0;
-    if (timeout_ns > 0) c.timeout.timeout_ns = timeout_ns;
-    c.faults.seed = seed;
-    c.model_yaml = yaml;
-    c.faults.scenario_file = scenario;
-    return c;
-  }
-};
+// In the host's elaboration code
+nuvus::aou::CosideAdapter dut("dut", 32, true, 50000.0, 7);
+cpu.socket.bind(dut.target_socket);
+dut.initiator_socket.bind(memory.socket);
 ```
 
-This wrapper is not compiled or tested in this repository.
+The host controls simulation time. Access diagnostics and runtime controls
+through `dut.bridge`, for example `dut.bridge.statistics()` and
+`dut.bridge.on_transaction_complete(...)`. For the complete typed
+configuration API, instantiate `AxiOverUcieBridge` directly.
